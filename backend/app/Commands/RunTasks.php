@@ -14,16 +14,17 @@ final class RunTasks extends BaseCommand
 {
     protected $group       = 'Chine Express';
     protected $name        = 'tasks:run';
-    protected $description = 'Fait expirer les devis, suit le taux du yuan et envoie les e-mails et messages WhatsApp en attente.';
+    protected $description = 'Rappelle puis fait expirer les devis, suit le taux du yuan et envoie les e-mails et messages WhatsApp en attente.';
 
     public function run(array $params): int
     {
         ExchangeRateService::create()->followYuan();
         $quotes    = QuoteService::create()->expireOverdue();
+        $reminders = QuoteService::create()->remindExpiring();
         $proposals = SourcingService::create()->expireOverdue();
         $messages  = NotificationService::create()->dispatchQueue();
 
-        CLI::write("Devis expirés : {$quotes}. Propositions expirées : {$proposals}. Messages envoyés : {$messages['sent']}, en échec : {$messages['failed']}.");
+        CLI::write("Devis expirés : {$quotes}. Rappels : {$reminders}. Propositions expirées : {$proposals}. Messages envoyés : {$messages['sent']}, reportés : {$messages['postponed']}, en échec : {$messages['failed']}.");
 
         return EXIT_SUCCESS;
     }

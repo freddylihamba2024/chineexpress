@@ -66,6 +66,14 @@ final class SettingController extends ApiController
         return $this->change(Setting::QuoteValidityDays, (int) $this->validated(AdministrationRules::VALIDITY_DAYS)['days']);
     }
 
+    #[OA\Put(path: '/admin/settings/service-fee', operationId: 'setServiceFee', summary: 'Frais de service prévus dans un devis', tags: ['Paramètres'])]
+    #[Body(AdministrationRules::SERVICE_FEE)]
+    #[Reply('Setting[]')]
+    public function serviceFee(): ResponseInterface
+    {
+        return $this->change(Setting::ServiceFee, array_map(strval(...), $this->validated(AdministrationRules::SERVICE_FEE)));
+    }
+
     #[OA\Put(path: '/admin/settings/transport-payment', operationId: 'setTransportPayment', summary: 'Exiger ou non le paiement du transport avant la remise', tags: ['Paramètres'])]
     #[Body(AdministrationRules::TRANSPORT_FIRST)]
     #[Reply('Setting[]')]

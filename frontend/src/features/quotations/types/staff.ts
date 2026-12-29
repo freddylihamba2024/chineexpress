@@ -30,6 +30,14 @@ export interface InquiryItem {
   note: string | null
 }
 
+/** Prix en USD par pièce, absents de l'espace partenaire. */
+export interface StaffInquiryItem extends InquiryItem {
+  /** Vu par le client à l'envoi ; null hors catalogue, sans prix, ou pour une demande antérieure à cet enregistrement. */
+  shown_price: string | null
+  /** Aujourd'hui au catalogue, pour la même quantité. */
+  catalog_price: string | null
+}
+
 export interface PartnerInquiryRow {
   id: number
   inquiry_number: string
@@ -58,7 +66,7 @@ export interface StaffInquiryRow extends PartnerInquiryRow {
 export interface StaffInquiry extends StaffInquiryRow {
   message: string | null
   destination_address: Address | null
-  items: InquiryItem[]
+  items: StaffInquiryItem[]
   files: PrivateFile[]
   /** Null sans la permission de voir les propositions. */
   supplier_quotes: SupplierQuote[] | null
@@ -88,6 +96,9 @@ export interface StaffQuote extends StaffQuoteRow {
   terms: string | null
   payment_terms: string | null
   estimated_delay_days: number | null
+  fee_reason: string | null
+  /** Brouillon seulement. */
+  expected_service_fee: string | null
   items: {
     id: number
     inquiry_item_id: number
@@ -99,5 +110,7 @@ export interface StaffQuote extends StaffQuoteRow {
     supplier_name: string | null
     supplier_unit_price: string | null
     supplier_currency: string | null
+    shown_price: string | null
+    requested_quantity: number | null
   }[]
 }

@@ -32,6 +32,7 @@ $routes->post('admin/supplier-quotes/(:num)/files', [InquiryController::class, '
 $routes->put('admin/supplier-quotes/(:num)/status', [InquiryController::class, 'decide'], ['filter' => 'auth:supplier_quotes.validate']);
 
 $routes->get('admin/quotes', [QuoteController::class, 'index'], ['filter' => 'auth:quotes.view']);
+$routes->get('admin/quotes/service-fee', [QuoteController::class, 'serviceFee'], ['filter' => 'auth:quotes.view']);
 $routes->get('admin/quotes/(:num)', [QuoteController::class, 'show'], ['filter' => 'auth:quotes.view']);
 $routes->post('admin/quotes', [QuoteController::class, 'create'], ['filter' => 'auth:quotes.create']);
 $routes->put('admin/quotes/(:num)', [QuoteController::class, 'update'], ['filter' => 'auth:quotes.update']);

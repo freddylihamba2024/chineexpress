@@ -3,7 +3,7 @@ import { Badge } from '@/components/ui/Badge'
 import { ListPage } from '@/components/workspace/ListPage'
 import { labelOptions } from '@/constants/statuses'
 import { formatDateTime } from '@/utils/date'
-import { describe, entities, recordUrl } from '../journal'
+import { describe, entities, fieldNames, recordUrl } from '../journal'
 import type { LogEntry } from '../types'
 
 const text = (value: unknown) => (value === null || value === undefined || value === '' ? '—' : typeof value === 'object' ? JSON.stringify(value) : String(value))
@@ -31,7 +31,7 @@ export function JournalPage() {
               <details className="mt-gutter-xs">
                 <summary className="flex min-h-11 cursor-pointer items-center text-express-orange-text">Voir le détail</summary>
                 <dl className="flex flex-col gap-gutter-xs">
-                  {names.map((name) => <div key={name}><dt className="inline font-semibold">{name} : </dt><dd className="inline break-all">{old_values ? `${text(old_values[name])} → ` : ''}{text(new_values?.[name])}</dd></div>)}
+                  {names.map((name) => <div key={name}><dt className="inline font-semibold">{fieldNames[name] ?? name} : </dt><dd className="inline break-all">{old_values ? `${text(old_values[name])} → ` : ''}{text(new_values?.[name])}</dd></div>)}
                 </dl>
               </details>
             )}

@@ -2,11 +2,13 @@
 
 namespace Tests\integration;
 
+use App\Libraries\CurrentUser;
 use App\Modules\Notifications\Models\NotificationModel;
 use App\Modules\Products\Services\ProductService;
 use App\Modules\Products\Services\VariantService;
 use App\Modules\Quotations\Services\InquiryEmailService;
 use App\Modules\Quotations\Services\InquiryService;
+use App\Modules\Quotations\Services\SourcingService;
 use App\Modules\Users\Enums\Role;
 use App\Modules\Users\Services\AccountService;
 use CodeIgniter\Test\CIUnitTestCase;
@@ -82,6 +84,38 @@ final class InquiryEmailTest extends CIUnitTestCase
         $this->assertStringContainsString('Bleu &lt;b&gt;ciel&lt;/b&gt;', $email->html);
         $this->assertStringNotContainsString('<b>ciel', $email->html);
         $this->assertStringContainsString("850,00 USD", $email->text);
+    }
+
+    public function testShownPriceIsKeptForTheTeamAndHiddenFromThePartner(): void
+    {
+        $adminId   = $this->member(Role::SuperAdmin, '+243999000001', null);
+        $partnerId = $this->member(Role::ChinaPartner, '+243999000003', null);
+        $productId = ProductService::create()->add([
+            'name' => 'Lampe', 'sku' => 'LAMPE-2', 'brand' => null, 'category_id' => null, 'short_description' => null, 'description' => null,
+        ], $adminId);
+        $variant   = ['name' => 'Noire', 'sku' => 'LAMPE-2-N', 'attributes' => null, 'indicative_price' => '10', 'minimum_order_quantity' => 1, 'weight_kg' => null, 'is_active' => true];
+        $variantId = VariantService::create()->add($productId, $variant);
+        VariantService::create()->setPriceTiers($variantId, [['min_quantity' => 50, 'unit_price' => '8.50']]);
+        db_connect()->table('products')->where('id', $productId)->update(['publication_status' => 'published']);
+
+        $id = $this->submit([
+            $this->line(['product_id' => $productId, 'variant_id' => $variantId, 'quantity' => 100]),
+            $this->line(['product_name' => 'Tissu']),
+        ]);
+
+        // Le catalogue change après la demande.
+        db_connect()->table('product_price_tiers')->where('variant_id', $variantId)->update(['unit_price' => '9.10']);
+
+        $items = InquiryService::create()->detailsForStaff($id, new CurrentUser($adminId, [], [], 'session'))['items'];
+        $this->assertSame(['8.50', null], array_column($items, 'shown_price'));
+        $this->assertSame(['9.10', null], array_column($items, 'catalog_price'));
+        $this->assertStringContainsString('850,00', str_replace("\u{00A0}", ' ', InquiryEmailService::create()->submitted($id)->html));
+
+        InquiryService::create()->assign($id, null, $partnerId);
+        $seen = json_encode(SourcingService::create()->detailsForPartner($id, $partnerId), JSON_THROW_ON_ERROR);
+        $this->assertStringNotContainsString('8.50', $seen);
+        $this->assertStringNotContainsString('shown_price', $seen);
+        $this->assertStringNotContainsString('catalog_price', $seen);
     }
 
     public function testCustomerReceivesOneConfirmationWithoutTeamLink(): void

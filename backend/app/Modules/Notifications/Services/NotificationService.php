@@ -18,6 +18,9 @@ use Throwable;
  */
 final class NotificationService
 {
+    /** Minutes d'attente avant chaque nouvel essai. Le message est abandonné après le dernier. */
+    private const RETRY_AFTER = [5, 30, 120, 720];
+
     public function __construct(private readonly NotificationModel $notifications, private readonly AuditService $audit)
     {
     }
@@ -27,10 +30,13 @@ final class NotificationService
         return new self(model(NotificationModel::class), AuditService::create());
     }
 
-    /** @param string $targetType Objet à ouvrir : inquiry, quote, order, payment, purchase, conversation */
-    public function notify(int $userId, string $title, string $body, string $targetType, int $targetId): void
+    /**
+     * @param string             $targetType Objet à ouvrir : inquiry, quote, order, payment, purchase, conversation
+     * @param EmailTemplate|null $template   Mise en forme de l'e-mail ; sans elle, le titre et le texte suffisent
+     */
+    public function notify(int $userId, string $title, string $body, string $targetType, int $targetId, ?EmailTemplate $template = null): void
     {
-        $this->deliver($userId, $title, $body, ['type' => $targetType, 'id' => $targetId]);
+        $this->deliver($userId, $title, $body, ['type' => $targetType, 'id' => $targetId], $template);
     }
 
     public function notifyTeam(string $permission, string $title, string $body, string $targetType, int $targetId): void
@@ -94,10 +100,10 @@ final class NotificationService
         $this->notifications->markRead($userId, $id);
     }
 
-    /** @return array{sent: int, failed: int} */
+    /** @return array{sent: int, postponed: int, failed: int} Reportés : un nouvel essai est prévu */
     public function dispatchQueue(int $limit = 100): array
     {
-        $count = ['sent' => 0, 'failed' => 0];
+        $count = ['sent' => 0, 'postponed' => 0, 'failed' => 0];
 
         if (! $this->notifications->acquireSendLock()) {
             return $count;
@@ -105,12 +111,21 @@ final class NotificationService
 
         try {
             foreach ($this->notifications->queued($limit) as $row) {
+                $id       = (int) $row['id'];
+                $data     = Cast::json($row['data']) ?? [];
+                $template = EmailTemplate::tryFrom($data['template'] ?? '');
+
+                if ($template !== null && ! $template->isStillUseful((int) $data['id'])) {
+                    $this->notifications->discard($id);
+
+                    continue;
+                }
+
                 $sent = $row['channel'] === 'email'
-                    ? $this->sendEmail($row)
+                    ? $this->sendEmail($row, $template, (int) ($data['id'] ?? 0))
                     : (new WhatsApp())->sendNotification($row['phone'], $row['title'], $row['body']);
 
-                $this->notifications->markDispatched((int) $row['id'], $sent);
-                $count[$sent ? 'sent' : 'failed']++;
+                $count[$this->settle($id, $sent, (int) $row['attempts'])]++;
             }
         } finally {
             $this->notifications->releaseSendLock();
@@ -119,18 +134,42 @@ final class NotificationService
         return $count;
     }
 
-    /** @param array<string, mixed> $row */
-    private function sendEmail(array $row): bool
+    /**
+     * @param int $attempts Essais déjà faits avant celui-ci
+     *
+     * @return 'failed'|'postponed'|'sent'
+     */
+    private function settle(int $id, bool $sent, int $attempts): string
     {
-        $data     = Cast::json($row['data']) ?? [];
-        $template = EmailTemplate::tryFrom($data['template'] ?? '');
+        if ($sent) {
+            $this->notifications->markSent($id);
 
+            return 'sent';
+        }
+
+        $wait = self::RETRY_AFTER[$attempts] ?? null;
+
+        if ($wait !== null) {
+            $this->notifications->postpone($id, $wait);
+
+            return 'postponed';
+        }
+
+        $this->notifications->markFailed($id);
+        log_message('error', "Notification n° {$id} abandonnée après " . ($attempts + 1) . ' essais.');
+
+        return 'failed';
+    }
+
+    /** @param array<string, mixed> $row */
+    private function sendEmail(array $row, ?EmailTemplate $template, int $targetId): bool
+    {
         if ($template !== null) {
             try {
-                return (new Mailer())->sendMessage((string) $row['email'], $template->compose((int) $data['id']));
+                return (new Mailer())->sendMessage((string) $row['email'], $template->compose($targetId));
             } catch (Throwable $e) {
                 // Un message simple vaut mieux qu'une file bloquée ou qu'une demande ignorée.
-                log_message('error', "E-mail {$template->value} n° {$data['id']} envoyé sans mise en forme : {$e}");
+                log_message('error', "E-mail {$template->value} n° {$targetId} envoyé sans mise en forme : {$e}");
             }
         }
 
@@ -138,16 +177,17 @@ final class NotificationService
     }
 
     /** @param array{type: string, id: int}|null $target */
-    private function deliver(int $userId, string $title, string $body, ?array $target): void
+    private function deliver(int $userId, string $title, string $body, ?array $target, ?EmailTemplate $template = null): void
     {
         $this->notifications->addInApp($userId, $title, $body, $target);
+        $queued = $template === null ? $target : ($target ?? []) + ['template' => $template->value];
 
         if (Mailer::isAvailable()) {
-            $this->notifications->queueEmail($userId, $title, $body, $target);
+            $this->notifications->queueEmail($userId, $title, $body, $queued);
         }
 
         if (WhatsApp::canNotify()) {
-            $this->notifications->queueWhatsApp($userId, $title, $body, $target);
+            $this->notifications->queueWhatsApp($userId, $title, $body, $queued);
         }
     }
 }

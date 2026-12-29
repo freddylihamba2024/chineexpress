@@ -14,6 +14,7 @@ use App\Modules\Customers\Services\AddressService;
 use App\Modules\Notifications\Enums\EmailTemplate;
 use App\Modules\Notifications\Services\NotificationService;
 use App\Modules\Products\Services\CatalogService;
+use App\Modules\Products\Services\VariantService;
 use App\Modules\Quotations\DTO\InquiryData;
 use App\Modules\Quotations\Enums\InquiryStatus;
 use App\Modules\Quotations\Models\InquiryModel;
@@ -81,7 +82,7 @@ final class InquiryService
     {
         $row = $this->find($id);
 
-        return InquiryData::staffRow($row) + $this->content($row) + [
+        return InquiryData::staffRow($row) + ['items' => array_map($this->staffItem(...), $this->inquiries->items($id))] + $this->content($row) + [
             'files'           => $this->files->forStaff(AttachedTo::Inquiry, $id),
             'supplier_quotes' => $viewer->can('supplier_quotes.view') ? SourcingService::create()->quotesOf($id) : null,
         ];
@@ -253,7 +254,22 @@ final class InquiryService
             'requested_quantity'       => $quantity,
             'requested_specifications' => $item['specifications'],
             'customer_note'            => Cast::text($item['note']),
+            'unit_price_snapshot'      => $product['unit_price'] ?? null,
         ];
+    }
+
+    /**
+     * @param array<string, mixed> $row
+     *
+     * @return array<string, mixed>
+     */
+    private function staffItem(array $row): array
+    {
+        $price = $row['product_id'] === null || $row['variant_id'] === null
+            ? null
+            : VariantService::create()->priceFor((int) $row['product_id'], (int) $row['variant_id'], (int) $row['requested_quantity']);
+
+        return InquiryData::staffItem($row, $price);
     }
 
     /**

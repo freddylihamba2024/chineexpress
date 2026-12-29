@@ -7,6 +7,7 @@ final class QuoteRules
     /** Montants en USD. Le transport estimé est affiché à part et n'entre pas dans le total. */
     public const SAVE = [
         'service_fee'          => ['label' => 'frais de service', 'rules' => 'permit_empty|money'],
+        'fee_reason'           => ['label' => 'motif de la réduction', 'rules' => 'permit_empty|string|max_length[500]'],
         'other_fees'           => ['label' => 'frais complémentaires', 'rules' => 'permit_empty|money'],
         'shipping_estimate'    => ['label' => 'transport estimé', 'rules' => 'permit_empty|money'],
         'payment_terms'        => ['label' => 'conditions de paiement', 'rules' => 'permit_empty|string|max_length[500]'],

@@ -6,7 +6,7 @@ import { quoteStatuses } from '@/constants/statuses'
 import { useCan } from '@/features/auth/hooks/useCan'
 import { post, put } from '@/services/request'
 import { formatDate } from '@/utils/date'
-import { formatMoney } from '@/utils/money'
+import { formatMoney, toCents } from '@/utils/money'
 import { QuoteForm } from '../components/QuoteForm'
 import type { StaffQuote } from '../types/staff'
 
@@ -42,7 +42,9 @@ function EditQuote({ quote }: { quote: StaffQuote }) {
       <QuoteForm
         label="Enregistrer"
         initial={{
-          service_fee: quote.service_fee,
+          // Un montant égal à la règle reste automatique : il suit les articles.
+          service_fee: quote.service_fee === quote.expected_service_fee ? '' : quote.service_fee,
+          fee_reason: quote.fee_reason ?? '',
           other_fees: quote.other_fees,
           shipping_estimate: quote.shipping_estimate ?? '',
           estimated_delay_days: String(quote.estimated_delay_days ?? ''),
@@ -59,6 +61,7 @@ function EditQuote({ quote }: { quote: StaffQuote }) {
         }))}
         costs={Object.fromEntries(known.map((item) => [String(item.supplier_quote_id), { price: item.supplier_unit_price!, currency: item.supplier_currency ?? 'USD', supplier: item.supplier_name ?? '' }]))}
         names={Object.fromEntries(quote.items.map((item) => [String(item.inquiry_item_id), item.description]))}
+        references={Object.fromEntries(quote.items.flatMap(({ inquiry_item_id, shown_price, requested_quantity }) => (shown_price === null || requested_quantity === null ? [] : [[String(inquiry_item_id), { price: shown_price, quantity: requested_quantity, shown: true }]])))}
         submit={(body) => put<StaffQuote>(`/admin/quotes/${quote.id}`, body)}
       />
     </Panel>
@@ -73,6 +76,10 @@ export function QuotePage() {
     <RecordView<StaffQuote> url={`/admin/quotes/${id}`} title={({ quote_number }) => quote_number} back={back}>
       {(quote) => {
         const draft = quote.status === 'draft'
+        const lowFee = quote.expected_service_fee !== null && toCents(quote.service_fee) < toCents(quote.expected_service_fee)
+        const lowPrices = draft ? quote.items.filter(({ unit_price, shown_price }) => shown_price !== null && toCents(unit_price) < toCents(shown_price)) : []
+        const reduced = lowFee || lowPrices.length > 0
+        const maySend = !reduced || can('quotes.discount')
         return (
           <>
             <PageHead
@@ -89,6 +96,7 @@ export function QuotePage() {
                       rows={[
                         ['Marchandise', usd(quote.merchandise_subtotal)],
                         ['Frais de service', usd(quote.service_fee)],
+                        ['Motif de la réduction', quote.fee_reason],
                         ['Autres frais', usd(quote.other_fees)],
                         ['Total hors transport', <strong key="total">{usd(quote.total_amount)}</strong>],
                         ['Transport estimé, à part', quote.shipping_estimate && usd(quote.shipping_estimate)],
@@ -100,7 +108,14 @@ export function QuotePage() {
                   {can('quotes.validate') && (draft || quote.status === 'sent') && (
                     <Panel title="Actions" {...(draft && { help: 'Enregistrez vos modifications avant d’envoyer.' })}>
                       <div className="flex flex-col gap-gutter-sm">
-                        {draft && <Action open="Envoyer au client" openVariant="primary" question={`Envoyer ce devis de ${usd(quote.total_amount)} à ${quote.customer_name} ? Il ne sera plus modifiable.`} label="Oui, envoyer" variant="primary" submit={() => post(`/admin/quotes/${quote.id}/send`)} />}
+                        {reduced && (
+                          <div className="rounded bg-soft-gray p-gutter-md break-words">
+                            {lowFee && <p>Frais de service : {usd(quote.service_fee)} au lieu de {usd(quote.expected_service_fee!)}</p>}
+                            {lowPrices.map((item) => <p key={item.id}>{item.description} : {usd(item.unit_price)} au lieu de {usd(item.shown_price!)}</p>)}
+                            {!maySend && <p className="mt-gutter-xs font-semibold">Un super administrateur doit envoyer ce devis.</p>}
+                          </div>
+                        )}
+                        {draft && maySend && <Action open="Envoyer au client" openVariant="primary" question={`Envoyer ce devis de ${usd(quote.total_amount)} à ${quote.customer_name} ? Il ne sera plus modifiable.`} label="Oui, envoyer" variant="primary" submit={() => post(`/admin/quotes/${quote.id}/send`)} />}
                         <Action open="Retirer" question="Retirer ce devis ? Le client ne pourra plus l’accepter." label="Oui, retirer" variant="danger" submit={() => post(`/admin/quotes/${quote.id}/withdraw`)} />
                       </div>
                     </Panel>

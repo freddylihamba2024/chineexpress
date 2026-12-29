@@ -133,18 +133,33 @@ class NotificationModel extends BaseModel
     public function queued(int $limit): array
     {
         return $this->db->query(
-            "SELECT n.id, n.channel, n.title, n.body, n.data, u.first_name, u.email, u.phone
+            "SELECT n.id, n.channel, n.title, n.body, n.data, n.attempts, u.first_name, u.email, u.phone
                FROM notifications n JOIN users u ON u.id = n.user_id
-              WHERE n.status = 'queued' ORDER BY n.id LIMIT ?",
+              WHERE n.status = 'queued' AND (n.next_attempt_at IS NULL OR n.next_attempt_at <= UTC_TIMESTAMP()) ORDER BY n.id LIMIT ?",
             [$limit],
         )->getResultArray();
     }
 
-    public function markDispatched(int $id, bool $sent): void
+    public function markSent(int $id): void
     {
-        $this->db->query(
-            'UPDATE notifications SET status = ?, sent_at = IF(?, UTC_TIMESTAMP(), NULL) WHERE id = ?',
-            [$sent ? 'sent' : 'failed', $sent ? 1 : 0, $id],
-        );
+        $this->db->query("UPDATE notifications SET status = 'sent', sent_at = UTC_TIMESTAMP(), attempts = attempts + 1, next_attempt_at = NULL WHERE id = ?", [$id]);
+    }
+
+    /** Le message reste en file et repart après ce délai. */
+    public function postpone(int $id, int $minutes): void
+    {
+        $this->db->query('UPDATE notifications SET attempts = attempts + 1, next_attempt_at = UTC_TIMESTAMP() + INTERVAL ? MINUTE WHERE id = ?', [$minutes, $id]);
+    }
+
+    /** Abandon définitif, après le dernier essai. */
+    public function markFailed(int $id): void
+    {
+        $this->db->query("UPDATE notifications SET status = 'failed', attempts = attempts + 1, next_attempt_at = NULL WHERE id = ?", [$id]);
+    }
+
+    /** Retire de la file un message devenu inutile avant son envoi. */
+    public function discard(int $id): void
+    {
+        $this->db->query("DELETE FROM notifications WHERE id = ? AND status = 'queued'", [$id]);
     }
 }

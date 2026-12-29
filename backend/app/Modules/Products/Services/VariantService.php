@@ -21,6 +21,37 @@ final class VariantService
         return new self(model(VariantModel::class), AuditService::create());
     }
 
+    /** Prix par pièce affiché au catalogue pour cette quantité ; null si la variante n'a pas de prix ou n'est plus en vente. */
+    public function priceFor(int $productId, int $variantId, int $quantity): ?string
+    {
+        foreach ($this->listFor($productId, true) as $variant) {
+            if ($variant['id'] === $variantId) {
+                return self::priceOf($variant, $quantity);
+            }
+        }
+
+        return null;
+    }
+
+    /**
+     * Prix du palier atteint par cette quantité.
+     *
+     * @param array<string, mixed> $variant
+     */
+    public static function priceOf(array $variant, int $quantity): ?string
+    {
+        $price = $variant['indicative_price'];
+
+        // Les paliers sont rangés par quantité croissante.
+        foreach ($price === null ? [] : $variant['price_tiers'] as $tier) {
+            if ($tier['min_quantity'] <= $quantity) {
+                $price = $tier['unit_price'];
+            }
+        }
+
+        return $price;
+    }
+
     /** @return list<array<string, mixed>> */
     public function listFor(int $productId, bool $activeOnly = false): array
     {

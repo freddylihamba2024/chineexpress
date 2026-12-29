@@ -28,6 +28,7 @@ $routes->put('admin/settings/contact', [SettingController::class, 'contact'], ['
 $routes->put('admin/settings/payment-instructions', [SettingController::class, 'paymentInstructions'], ['filter' => 'auth:settings.update']);
 $routes->put('admin/settings/deposit', [SettingController::class, 'deposit'], ['filter' => 'auth:settings.update']);
 $routes->put('admin/settings/quote-validity', [SettingController::class, 'quoteValidity'], ['filter' => 'auth:settings.update']);
+$routes->put('admin/settings/service-fee', [SettingController::class, 'serviceFee'], ['filter' => 'auth:settings.update']);
 $routes->put('admin/settings/transport-payment', [SettingController::class, 'transportPayment'], ['filter' => 'auth:settings.update']);
 $routes->put('admin/settings/freight-rates', [SettingController::class, 'freightRates'], ['filter' => 'auth:settings.update']);
 $routes->put('admin/settings/import-pricing', [SettingController::class, 'importPricing'], ['filter' => 'auth:settings.update']);

@@ -7,6 +7,7 @@ use App\Libraries\Dates;
 use App\Modules\Quotations\Enums\QuoteStatus;
 use App\OpenApi\Shape;
 
+#[Shape('ServiceFeeRule', ['percent' => 'string', 'minimum' => 'string'])]
 #[Shape('QuoteItem', ['id' => 'int', 'inquiry_item_id' => 'int?', 'description' => 'string', 'quantity' => 'int', 'unit_price' => 'money', 'line_total' => 'money'])]
 #[Shape('QuoteRow', [
     'id' => 'int', 'quote_number' => 'string', 'status' => QuoteStatus::class, 'inquiry_id' => 'int', 'inquiry_number' => 'string', 'inquiry_title' => 'string?',
@@ -17,9 +18,10 @@ use App\OpenApi\Shape;
     'exchange_rate' => 'string?', 'terms' => 'string?', 'payment_terms' => 'string?', 'estimated_delay_days' => 'int?', 'items' => 'QuoteItem[]',
 ], extends: 'QuoteRow')]
 #[Shape('StaffQuoteRow', ['customer_id' => 'int', 'customer_name' => 'string', 'created_by' => 'string?', 'created_at' => 'datetime'], extends: 'QuoteRow')]
-#[Shape('StaffQuoteItem', ['supplier_quote_id' => 'int?', 'supplier_name' => 'string?', 'supplier_unit_price' => 'money?', 'supplier_currency' => 'string?'], extends: 'QuoteItem')]
+#[Shape('StaffQuoteItem', ['supplier_quote_id' => 'int?', 'supplier_name' => 'string?', 'supplier_unit_price' => 'money?', 'supplier_currency' => 'string?', 'shown_price' => 'money?', 'requested_quantity' => 'int?'], extends: 'QuoteItem')]
 #[Shape('StaffQuote', [
     'exchange_rate' => 'string?', 'terms' => 'string?', 'payment_terms' => 'string?', 'estimated_delay_days' => 'int?', 'items' => 'StaffQuoteItem[]',
+    'fee_reason' => 'string?', 'expected_service_fee' => 'money?',
 ], extends: 'StaffQuoteRow')]
 final class QuoteData
 {
@@ -109,6 +111,8 @@ final class QuoteData
             'supplier_name'       => $row['supplier_name'],
             'supplier_unit_price' => $row['supplier_unit_price'],
             'supplier_currency'   => $row['supplier_currency'],
+            'shown_price'         => $row['unit_price_snapshot'],
+            'requested_quantity'  => Cast::int($row['requested_quantity']),
         ];
     }
 

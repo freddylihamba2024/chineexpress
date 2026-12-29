@@ -14,11 +14,11 @@ use App\OpenApi\Shape;
     'refunded_amount' => 'money', 'transaction_reference' => 'string?', 'paid_at' => 'datetime?', 'verified_at' => 'datetime?', 'rejection_reason' => 'string?', 'created_at' => 'datetime',
 ])]
 #[Shape('Payment', ['files' => 'File[]'], extends: 'PaymentRow')]
-#[Shape('StaffPaymentRow', ['customer_id' => 'int', 'customer_name' => 'string', 'verified_by' => 'string?'], extends: 'PaymentRow')]
+#[Shape('StaffPaymentRow', ['customer_id' => 'int', 'customer_name' => 'string', 'verified_by' => 'string?', 'recorded_by' => 'string?', 'recorded_by_id' => 'int?'], extends: 'PaymentRow')]
 #[Shape('StaffPayment', ['files' => 'File[]', 'refunds' => 'Refund[]'], extends: 'StaffPaymentRow')]
 #[Shape('Refund', [
     'id' => 'int', 'payment_id' => 'int', 'payment_number' => 'string', 'order_id' => 'int', 'order_number' => 'string', 'amount' => 'money', 'currency_code' => 'string',
-    'reason' => 'string', 'status' => RefundStatus::class, 'external_reference' => 'string?', 'requested_by' => 'string', 'processed_by' => 'string?',
+    'reason' => 'string', 'status' => RefundStatus::class, 'external_reference' => 'string?', 'requested_by' => 'string', 'requested_by_id' => 'int', 'processed_by' => 'string?',
     'processed_at' => 'datetime?', 'created_at' => 'datetime',
 ])]
 final class PaymentData
@@ -59,9 +59,11 @@ final class PaymentData
     public static function staffRow(array $row): array
     {
         return self::row($row) + [
-            'customer_id'   => (int) $row['customer_id'],
-            'customer_name' => Cast::name($row['first_name'], $row['last_name']),
-            'verified_by'   => Cast::name($row['verifier_first_name'], $row['verifier_last_name']),
+            'customer_id'    => (int) $row['customer_id'],
+            'customer_name'  => Cast::name($row['first_name'], $row['last_name']),
+            'verified_by'    => Cast::name($row['verifier_first_name'], $row['verifier_last_name']),
+            'recorded_by'    => Cast::name($row['recorder_first_name'], $row['recorder_last_name']),
+            'recorded_by_id' => Cast::int($row['recorded_by']),
         ];
     }
 
@@ -84,6 +86,7 @@ final class PaymentData
             'status'             => $row['status'],
             'external_reference' => $row['external_reference'],
             'requested_by'       => Cast::name($row['requester_first_name'], $row['requester_last_name']),
+            'requested_by_id'    => (int) $row['requested_by'],
             'processed_by'       => Cast::name($row['processor_first_name'], $row['processor_last_name']),
             'processed_at'       => $row['processed_at'],
             'created_at'         => $row['created_at'],

@@ -112,6 +112,17 @@ export function SettingsPage() {
             submit={(body) => put(`${URL}/payment-instructions`, body)}
           />
         </Panel>
+        <Panel title="Frais de service" help="Calculés dans chaque devis. En dessous, un motif est demandé et seul un super administrateur peut envoyer le devis. À zéro : aucune règle." className="xl:col-span-2">
+          <RecordForm
+            label="Enregistrer"
+            fields={[
+              { name: 'percent', label: 'Pourcentage de la marchandise (%)', type: 'amount', required: true },
+              { name: 'minimum', label: 'Minimum par devis (USD)', type: 'amount', required: true },
+            ]}
+            initial={toRow(value<object>('quotes.service_fee'), ['percent', 'minimum'])}
+            submit={(body) => put(`${URL}/service-fee`, body)}
+          />
+        </Panel>
         <Panel title="Durée des devis" help="Proposée quand un devis n’a pas de date de fin.">
           <RecordForm label="Enregistrer" fields={[{ name: 'days', label: 'Jours', type: 'integer', required: true }]} initial={{ days: String(value('quotes.validity_days')) }} submit={(body) => put(`${URL}/quote-validity`, body)} />
         </Panel>

@@ -4,6 +4,9 @@
 |---|---|
 | Transport international | Payé séparément, une fois le poids ou volume réel connu. L'estimation est affichée hors du total à payer |
 | Achat en Chine | Bloqué jusqu'au paiement total de la marchandise et des frais. Un acompte minimum peut être accepté (Administration → Réglages) ; il est désactivé par défaut |
+| Frais de service | Pourcentage de la marchandise avec un minimum, fixés dans Administration → Réglages (à zéro au départ : aucune règle). En dessous : motif obligatoire, et envoi réservé à la permission `quotes.discount` (super administrateur) |
+| Mouvements d'argent | Deux personnes : celle qui saisit un paiement ne le confirme pas, celle qui demande un remboursement ne l'approuve pas |
+| Prix du devis | Rempli avec le prix vu par le client, modifiable avant l'envoi. En dessous de ce prix : même contrôle que pour les frais de service |
 | Devises | Devis en USD, paiement en CDF accepté au taux figé le jour du paiement |
 | Partenaire Chine | Ne voit pas l'identité du client |
 | Source des produits | Fournisseur et lien d'origine masqués au client, sauf pour un lien qu'il a soumis |

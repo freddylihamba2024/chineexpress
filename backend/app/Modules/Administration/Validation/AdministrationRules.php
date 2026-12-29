@@ -43,6 +43,11 @@ final class AdministrationRules
         'message' => ['label' => 'message affiché au client', 'rules' => 'permit_empty|string|max_length[500]'],
     ];
 
+    public const SERVICE_FEE = [
+        'percent' => ['label' => 'pourcentage de la marchandise', 'rules' => 'required|money|less_than_equal_to[100]'],
+        'minimum' => ['label' => 'minimum (USD)', 'rules' => 'required|money'],
+    ];
+
     public const TRANSPORT_FIRST = [
         'required' => ['label' => 'exiger le paiement', 'rules' => 'required|boolean'],
     ];
