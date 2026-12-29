@@ -136,6 +136,14 @@ export function SettingsPage() {
             submit={(body) => put(`${URL}/service-fee`, body)}
           />
         </Panel>
+        <Panel title="Minimum par commande" help="Marchandise seule, sans les frais ni le transport. En dessous, le client ne peut pas envoyer son panier, et un devis demande un motif et l’envoi par un super administrateur. À zéro : aucune règle." className="xl:col-span-2">
+          <RecordForm
+            label="Enregistrer"
+            fields={[{ name: 'amount', label: 'Minimum de marchandise (USD)', type: 'amount', required: true }]}
+            initial={{ amount: String(value('orders.minimum')) }}
+            submit={(body) => put(`${URL}/order-minimum`, body)}
+          />
+        </Panel>
         <Panel title="Durée des devis" help="Proposée quand un devis n’a pas de date de fin.">
           <RecordForm label="Enregistrer" fields={[{ name: 'days', label: 'Jours', type: 'integer', required: true }]} initial={{ days: String(value('quotes.validity_days')) }} submit={(body) => put(`${URL}/quote-validity`, body)} />
         </Panel>

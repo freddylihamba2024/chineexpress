@@ -99,6 +99,8 @@ export interface StaffQuote extends StaffQuoteRow {
   fee_reason: string | null
   /** Brouillon seulement. */
   expected_service_fee: string | null
+  /** Marchandise minimum par commande ; brouillon seulement. */
+  order_minimum: string | null
   items: {
     id: number
     inquiry_item_id: number

@@ -79,7 +79,8 @@ export function QuotePage() {
         const draft = quote.status === 'draft'
         const lowFee = quote.expected_service_fee !== null && toCents(quote.service_fee) < toCents(quote.expected_service_fee)
         const lowPrices = draft ? quote.items.filter(({ unit_price, shown_price }) => shown_price !== null && toCents(unit_price) < toCents(shown_price)) : []
-        const reduced = lowFee || lowPrices.length > 0
+        const small = quote.order_minimum !== null && toCents(quote.merchandise_subtotal) < toCents(quote.order_minimum)
+        const reduced = small || lowFee || lowPrices.length > 0
         const maySend = !reduced || can('quotes.discount')
         return (
           <>
@@ -99,7 +100,7 @@ export function QuotePage() {
                       rows={[
                         ['Marchandise', usd(quote.merchandise_subtotal)],
                         ['Frais de service', usd(quote.service_fee)],
-                        ['Motif de la réduction', quote.fee_reason],
+                        ['Motif', quote.fee_reason],
                         ['Autres frais', usd(quote.other_fees)],
                         ['Total hors transport', <strong key="total">{usd(quote.total_amount)}</strong>],
                         ['Transport estimé, à part', quote.shipping_estimate && usd(quote.shipping_estimate)],
@@ -113,6 +114,7 @@ export function QuotePage() {
                       <div className="flex flex-col gap-gutter-sm">
                         {reduced && (
                           <div className="rounded bg-soft-gray p-gutter-md break-words">
+                            {small && <p>Marchandise : {usd(quote.merchandise_subtotal)}, sous le minimum de {usd(quote.order_minimum!)}</p>}
                             {lowFee && <p>Frais de service : {usd(quote.service_fee)} au lieu de {usd(quote.expected_service_fee!)}</p>}
                             {lowPrices.map((item) => <p key={item.id}>{item.description} : {usd(item.unit_price)} au lieu de {usd(item.shown_price!)}</p>)}
                             {!maySend && <p className="mt-gutter-xs font-semibold">Un super administrateur doit envoyer ce devis.</p>}

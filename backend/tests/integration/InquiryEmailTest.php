@@ -2,7 +2,10 @@
 
 namespace Tests\integration;
 
+use App\Exceptions\ApiException;
 use App\Libraries\CurrentUser;
+use App\Modules\Administration\Enums\Setting;
+use App\Modules\Administration\Services\SettingService;
 use App\Modules\Notifications\Models\NotificationModel;
 use App\Modules\Products\Services\ProductService;
 use App\Modules\Products\Services\VariantService;
@@ -116,6 +119,25 @@ final class InquiryEmailTest extends CIUnitTestCase
         $this->assertStringNotContainsString('8.50', $seen);
         $this->assertStringNotContainsString('shown_price', $seen);
         $this->assertStringNotContainsString('catalog_price', $seen);
+    }
+
+    public function testInquiryBelowTheMinimumIsRefusedUnlessAPriceIsUnknown(): void
+    {
+        SettingService::create()->change(Setting::OrderMinimum, '100.00');
+        $productId = ProductService::create()->add([
+            'name' => 'Lampe', 'sku' => 'LAMPE-3', 'brand' => null, 'category_id' => null, 'short_description' => null, 'description' => null,
+        ], $this->member(Role::SuperAdmin, '+243999000001', null));
+        $variantId = VariantService::create()->add($productId, ['name' => 'Noire', 'sku' => 'LAMPE-3-N', 'attributes' => null, 'indicative_price' => '10', 'minimum_order_quantity' => 1, 'weight_kg' => null, 'is_active' => true]);
+        db_connect()->table('products')->where('id', $productId)->update(['publication_status' => 'published']);
+        $customer = $this->member(Role::Customer, '+243999000009', null);
+        $lamps    = fn (int $quantity): array => $this->line(['product_id' => $productId, 'variant_id' => $variantId, 'quantity' => $quantity]);
+        $send     = static fn (array $items): int => InquiryService::create()->submit($customer, ['title' => null, 'message' => null, 'preferred_currency' => null, 'destination_address_id' => null], $items);
+
+        $this->assertGreaterThan(0, $send([$lamps(10)]));
+        $this->assertGreaterThan(0, $send([$lamps(1), $this->line(['product_name' => 'Tissu'])]));
+        $this->expectException(ApiException::class);
+        $this->expectExceptionMessage('Votre demande est de 90.00 USD.');
+        $send([$lamps(9)]);
     }
 
     public function testCustomerReceivesOneConfirmationWithoutTeamLink(): void

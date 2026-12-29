@@ -5,6 +5,7 @@
 | Transport international | Payé séparément, une fois le poids ou volume réel connu. L'estimation est affichée hors du total à payer |
 | Achat en Chine | Bloqué jusqu'au paiement total de la marchandise et des frais. Un acompte minimum peut être accepté (Administration → Réglages) ; il est désactivé par défaut |
 | Frais de service | Pourcentage de la marchandise avec un minimum, fixés dans Administration → Réglages (à zéro au départ : aucune règle). En dessous : motif obligatoire, et envoi réservé à la permission `quotes.discount` (super administrateur) |
+| Minimum par commande | Montant de marchandise fixé dans Administration → Réglages (à zéro au départ : aucune règle). En dessous, le panier ne peut pas être envoyé ; un devis demande un motif et la permission `quotes.discount`. Une demande avec un article sans prix passe : le contrôle se fait au devis |
 | Mouvements d'argent | Deux personnes : celle qui saisit un paiement ne le confirme pas, celle qui demande un remboursement ne l'approuve pas |
 | Prix du devis | Rempli avec le prix vu par le client, modifiable avant l'envoi. En dessous de ce prix : même contrôle que pour les frais de service |
 | Gain d'une commande | Argent reçu du client, remboursements déduits, moins les coûts réels. Visible seulement avec la permission `profits.view` (super administrateur) |

@@ -4,6 +4,7 @@ namespace App\Modules\Administration\Controllers;
 
 use App\Controllers\Api\V1\ApiController;
 use App\Libraries\Cast;
+use App\Libraries\Money;
 use App\Modules\Administration\Enums\Setting;
 use App\Modules\Administration\Services\ExchangeRateService;
 use App\Modules\Administration\Services\ReferenceService;
@@ -24,6 +25,7 @@ use OpenApi\Attributes as OA;
 #[Shape('City', ['id' => 'int', 'name' => 'string', 'province_id' => 'int?'])]
 #[Shape('ExchangeRate', ['base_currency' => 'string', 'quote_currency' => 'string', 'rate' => 'string', 'effective_at' => 'datetime'])]
 #[Shape('CompanyContact', ['phone' => 'string?', 'whatsapp' => 'string?', 'email' => 'string?', 'address' => 'string?'])]
+#[Shape('OrderMinimum', ['amount' => 'money'])]
 final class ReferenceController extends ApiController
 {
     #[OA\Get(path: '/reference', operationId: 'getReference', summary: 'Pays, devises, plateformes et moyens de paiement', tags: ['Référentiels'])]
@@ -62,6 +64,13 @@ final class ReferenceController extends ApiController
     public function contact(): ResponseInterface
     {
         return $this->respond(SettingService::create()->get(Setting::CompanyContact));
+    }
+
+    #[OA\Get(path: '/reference/order-minimum', operationId: 'getOrderMinimum', summary: 'Montant minimum de marchandise par commande, en USD ; 0 : aucun', tags: ['Référentiels'])]
+    #[Reply('OrderMinimum')]
+    public function orderMinimum(): ResponseInterface
+    {
+        return $this->respond(['amount' => Money::of(SettingService::create()->get(Setting::OrderMinimum))]);
     }
 
     #[OA\Post(path: '/admin/provinces', operationId: 'addProvince', summary: 'Ajouter une province', tags: ['Référentiels'])]

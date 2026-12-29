@@ -485,6 +485,35 @@
                 }
             }
         },
+        "/reference/order-minimum": {
+            "get": {
+                "tags": [
+                    "Référentiels"
+                ],
+                "summary": "Montant minimum de marchandise par commande, en USD ; 0 : aucun",
+                "operationId": "getOrderMinimum",
+                "responses": {
+                    "200": {
+                        "description": "Succès",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "properties": {
+                                        "data": {
+                                            "$ref": "#/components/schemas/OrderMinimum"
+                                        }
+                                    },
+                                    "type": "object"
+                                }
+                            }
+                        }
+                    },
+                    "default": {
+                        "$ref": "#/components/responses/Error"
+                    }
+                }
+            }
+        },
         "/admin/provinces": {
             "post": {
                 "tags": [
@@ -996,6 +1025,63 @@
                                     },
                                     "minimum": {
                                         "description": "minimum (USD)",
+                                        "type": "string",
+                                        "example": "480.00"
+                                    }
+                                },
+                                "type": "object"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "200": {
+                        "description": "Succès",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "properties": {
+                                        "data": {
+                                            "type": "array",
+                                            "items": {
+                                                "$ref": "#/components/schemas/Setting"
+                                            }
+                                        }
+                                    },
+                                    "type": "object"
+                                }
+                            }
+                        }
+                    },
+                    "default": {
+                        "$ref": "#/components/responses/Error"
+                    }
+                },
+                "security": [
+                    {
+                        "bearerAuth": []
+                    }
+                ]
+            }
+        },
+        "/admin/settings/order-minimum": {
+            "put": {
+                "tags": [
+                    "Paramètres"
+                ],
+                "summary": "Montant minimum de marchandise par commande ; 0 : aucun",
+                "operationId": "setOrderMinimum",
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "required": [
+                                    "amount"
+                                ],
+                                "properties": {
+                                    "amount": {
+                                        "description": "minimum de marchandise (USD)",
                                         "type": "string",
                                         "example": "480.00"
                                     }
@@ -12255,7 +12341,7 @@
                 "tags": [
                     "Devis"
                 ],
-                "summary": "Valider et envoyer au client ; des frais réduits exigent la permission quotes.discount",
+                "summary": "Valider et envoyer au client ; une réduction ou une commande sous le minimum exige la permission quotes.discount",
                 "operationId": "sendQuote",
                 "responses": {
                     "200": {
@@ -15004,6 +15090,26 @@
                             "address": {
                                 "type": "string",
                                 "nullable": true
+                            }
+                        },
+                        "type": "object"
+                    }
+                ]
+            },
+            "OrderMinimum": {
+                "required": [
+                    "amount"
+                ],
+                "type": "object",
+                "allOf": [
+                    {
+                        "$ref": "#/components/schemas/Error"
+                    },
+                    {
+                        "properties": {
+                            "amount": {
+                                "type": "string",
+                                "example": "480.00"
                             }
                         },
                         "type": "object"
@@ -18913,7 +19019,8 @@
                             "estimated_delay_days",
                             "items",
                             "fee_reason",
-                            "expected_service_fee"
+                            "expected_service_fee",
+                            "order_minimum"
                         ],
                         "properties": {
                             "exchange_rate": {
@@ -18943,6 +19050,11 @@
                                 "nullable": true
                             },
                             "expected_service_fee": {
+                                "type": "string",
+                                "example": "480.00",
+                                "nullable": true
+                            },
+                            "order_minimum": {
                                 "type": "string",
                                 "example": "480.00",
                                 "nullable": true

@@ -6,7 +6,7 @@ import { NewQuotePage } from '@/features/quotations/pages/NewQuotePage'
 
 const { get, post } = vi.hoisted(() => ({ get: vi.fn(), post: vi.fn() }))
 vi.mock('@/services/request', async (original) => ({ ...(await original<object>()), get, post }))
-vi.mock('@/services/reference', () => ({ getRates: () => Promise.resolve([]) }))
+vi.mock('@/services/reference', () => ({ getRates: () => Promise.resolve([]), orderMinimumQuery: { queryKey: ['minimum'], queryFn: () => Promise.resolve({ amount: '2000.00' }) } }))
 
 const item = (id: number, product_name: string, quantity: number, shown_price: string | null, catalog_price: string | null) =>
   ({ id, product_slug: null, image_url: null, product_name, reference_url: null, quantity, specifications: null, note: null, shown_price, catalog_price })
@@ -34,6 +34,9 @@ it('préremplit les prix vus par le client et signale une hausse', async () => {
 
   fireEvent.change(prices[0]!, { target: { value: '9,00' } })
   expect(screen.getByText(/0,50.*de plus par pièce/)).toBeInTheDocument()
+
+  // Sous le minimum par commande.
+  expect(await screen.findByText(/1\s190,00.*minimum 2\s000,00/)).toBeInTheDocument()
 
   // 8 % de 1 190 $, sans rien saisir.
   const fee = screen.getByText('Frais de service').parentElement

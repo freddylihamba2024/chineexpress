@@ -39,12 +39,13 @@ final class QuoteService
         private readonly NotificationService $notifications,
         private readonly AuditService $audit,
         private readonly ServiceFeeService $fees,
+        private readonly OrderMinimumService $minimum,
     ) {
     }
 
     public static function create(): self
     {
-        return new self(model(QuoteModel::class), model(InquiryModel::class), InquiryService::create(), NotificationService::create(), AuditService::create(), ServiceFeeService::create());
+        return new self(model(QuoteModel::class), model(InquiryModel::class), InquiryService::create(), NotificationService::create(), AuditService::create(), ServiceFeeService::create(), OrderMinimumService::create());
     }
 
     /**
@@ -70,6 +71,7 @@ final class QuoteService
             'fee_reason'           => $row['fee_reason'],
             // Après l'envoi, la règle a pu changer : le montant prévu ce jour-là est au journal.
             'expected_service_fee' => $row['status'] === QuoteStatus::Draft->value ? $this->fees->expected($row['merchandise_subtotal']) : null,
+            'order_minimum'        => $row['status'] === QuoteStatus::Draft->value ? $this->minimum->amount() : null,
         ];
     }
 
@@ -121,7 +123,7 @@ final class QuoteService
     /**
      * Envoie le devis au client ; le précédent est retiré.
      *
-     * @param bool $mayDiscount Droit d'accorder des frais réduits
+     * @param bool $mayDiscount Droit d'accorder une réduction ou une commande sous le minimum
      */
     public function send(int $id, bool $mayDiscount = false): void
     {
@@ -358,7 +360,11 @@ final class QuoteService
             ? ["Frais de service : {$quote['service_fee']} USD au lieu de {$this->fees->expected($quote['merchandise_subtotal'])} USD."]
             : [];
 
-        return [...$fee, ...$reducedPrices];
+        $minimum = $this->minimum->isMissed($quote['merchandise_subtotal'])
+            ? ["Marchandise : {$quote['merchandise_subtotal']} USD, sous le minimum de {$this->minimum->amount()} USD par commande."]
+            : [];
+
+        return [...$minimum, ...$fee, ...$reducedPrices];
     }
 
     /**
@@ -374,7 +380,7 @@ final class QuoteService
             return;
         }
 
-        $this->notifications->notifyTeam('quotes.discount', 'Devis à valider : réduction', "Motif : {$row['fee_reason']}. " . mb_strimwidth(implode(' ', $reductions), 0, 1000, '…'), 'quote', $id);
+        $this->notifications->notifyTeam('quotes.discount', 'Devis à valider : réduction ou petite commande', "Motif : {$row['fee_reason']}. " . mb_strimwidth(implode(' ', $reductions), 0, 1000, '…'), 'quote', $id);
     }
 
     /**
@@ -395,7 +401,7 @@ final class QuoteService
         }
 
         if ($draft['fee_reason'] === null) {
-            throw ApiException::conflict("Indiquez le motif de la réduction dans le devis avant de l'envoyer. " . implode(' ', $reductions));
+            throw ApiException::conflict("Indiquez le motif dans le devis avant de l'envoyer. " . implode(' ', $reductions));
         }
     }
 

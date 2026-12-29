@@ -1,6 +1,8 @@
-import { useQueries } from '@tanstack/react-query'
+import { useQueries, useQuery } from '@tanstack/react-query'
 import { ApiError } from '@/services/apiError'
+import { orderMinimumQuery } from '@/services/reference'
 import { useCart, type CartLine, type ProductLine } from '@/store/cart'
+import { toCents } from '@/utils/money'
 import { unitCents } from '../pricing'
 import { productQuery } from './queries'
 
@@ -22,6 +24,7 @@ export interface PricedLine {
 export function useCartLines() {
   const cart = useCart()
   const slugs = [...new Set(cart.filter((line): line is ProductLine => line.kind === 'product').map(({ slug }) => slug))]
+  const { data: rule } = useQuery(orderMinimumQuery)
   const queries = useQueries({ queries: slugs.map(productQuery) })
 
   const lines = cart.map((line): PricedLine => {
@@ -41,11 +44,19 @@ export function useCartLines() {
     }
   })
 
+  const subtotal = lines.reduce((sum, { line, state }) => sum + (state.status === 'ready' ? (state.unit ?? 0) * line.quantity : 0), 0)
+  const isPartial = lines.some(({ state }) => state.status !== 'ready' || state.unit === null)
+  const orderMinimum = rule ? toCents(rule.amount) : 0
+
   return {
     lines,
-    subtotal: lines.reduce((sum, { line, state }) => sum + (state.status === 'ready' ? (state.unit ?? 0) * line.quantity : 0), 0),
+    subtotal,
     /** Au moins un article n'est pas compté dans le sous-total. */
-    isPartial: lines.some(({ state }) => state.status !== 'ready' || state.unit === null),
+    isPartial,
+    /** Marchandise minimum par commande, en centimes ; 0 : aucune règle. */
+    orderMinimum,
+    /** Ce qui manque pour l'atteindre. Un article sans prix lève la règle : l'équipe vérifie dans le devis. */
+    missing: isPartial ? 0 : Math.max(0, orderMinimum - subtotal),
     isLoading: lines.some(({ state }) => state.status === 'loading'),
     /** Articles à corriger avant l'envoi : l'API les refuserait. */
     hasProblem: lines.some(({ line, state }) => state.status === 'gone' || (state.status === 'ready' && line.quantity < state.minimum)),

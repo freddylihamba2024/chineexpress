@@ -68,7 +68,7 @@ final class QuoteController extends ApiController
         return $this->show($id);
     }
 
-    #[OA\Post(path: '/admin/quotes/{id}/send', operationId: 'sendQuote', summary: 'Valider et envoyer au client ; des frais réduits exigent la permission quotes.discount', tags: ['Devis'])]
+    #[OA\Post(path: '/admin/quotes/{id}/send', operationId: 'sendQuote', summary: 'Valider et envoyer au client ; une réduction ou une commande sous le minimum exige la permission quotes.discount', tags: ['Devis'])]
     #[Reply('StaffQuote')]
     public function send(string $id): ResponseInterface
     {

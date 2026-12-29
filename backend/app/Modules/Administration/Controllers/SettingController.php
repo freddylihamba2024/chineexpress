@@ -82,6 +82,14 @@ final class SettingController extends ApiController
         return $this->change(Setting::ServiceFee, array_map(strval(...), $this->validated(AdministrationRules::SERVICE_FEE)));
     }
 
+    #[OA\Put(path: '/admin/settings/order-minimum', operationId: 'setOrderMinimum', summary: 'Montant minimum de marchandise par commande ; 0 : aucun', tags: ['Paramètres'])]
+    #[Body(AdministrationRules::ORDER_MINIMUM)]
+    #[Reply('Setting[]')]
+    public function orderMinimum(): ResponseInterface
+    {
+        return $this->change(Setting::OrderMinimum, Money::of($this->validated(AdministrationRules::ORDER_MINIMUM)['amount']));
+    }
+
     #[OA\Put(path: '/admin/settings/transport-payment', operationId: 'setTransportPayment', summary: 'Exiger ou non le paiement du transport avant la remise', tags: ['Paramètres'])]
     #[Body(AdministrationRules::TRANSPORT_FIRST)]
     #[Reply('Setting[]')]

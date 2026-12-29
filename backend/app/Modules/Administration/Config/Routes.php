@@ -15,6 +15,7 @@ $routes->get('reference/provinces', [ReferenceController::class, 'provinces']);
 $routes->get('reference/cities', [ReferenceController::class, 'cities']);
 $routes->get('reference/exchange-rates', [ReferenceController::class, 'exchangeRates']);
 $routes->get('reference/contact', [ReferenceController::class, 'contact']);
+$routes->get('reference/order-minimum', [ReferenceController::class, 'orderMinimum']);
 
 $routes->get('me/dashboard', [DashboardController::class, 'customer'], ['filter' => 'auth:@CUSTOMER']);
 $routes->get('partner/dashboard', [DashboardController::class, 'partner'], ['filter' => 'auth:inquiries.view_assigned']);
@@ -30,6 +31,7 @@ $routes->put('admin/settings/payment-instructions', [SettingController::class, '
 $routes->put('admin/settings/deposit', [SettingController::class, 'deposit'], ['filter' => 'auth:settings.update']);
 $routes->put('admin/settings/quote-validity', [SettingController::class, 'quoteValidity'], ['filter' => 'auth:settings.update']);
 $routes->put('admin/settings/service-fee', [SettingController::class, 'serviceFee'], ['filter' => 'auth:settings.update']);
+$routes->put('admin/settings/order-minimum', [SettingController::class, 'orderMinimum'], ['filter' => 'auth:settings.update']);
 $routes->put('admin/settings/transport-payment', [SettingController::class, 'transportPayment'], ['filter' => 'auth:settings.update']);
 $routes->put('admin/settings/freight-rates', [SettingController::class, 'freightRates'], ['filter' => 'auth:settings.update']);
 $routes->put('admin/settings/import-pricing', [SettingController::class, 'importPricing'], ['filter' => 'auth:settings.update']);

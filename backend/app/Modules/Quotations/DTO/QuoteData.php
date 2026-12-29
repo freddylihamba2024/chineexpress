@@ -21,7 +21,7 @@ use App\OpenApi\Shape;
 #[Shape('StaffQuoteItem', ['supplier_quote_id' => 'int?', 'supplier_name' => 'string?', 'supplier_unit_price' => 'money?', 'supplier_currency' => 'string?', 'shown_price' => 'money?', 'requested_quantity' => 'int?'], extends: 'QuoteItem')]
 #[Shape('StaffQuote', [
     'exchange_rate' => 'string?', 'terms' => 'string?', 'payment_terms' => 'string?', 'estimated_delay_days' => 'int?', 'items' => 'StaffQuoteItem[]',
-    'fee_reason' => 'string?', 'expected_service_fee' => 'money?',
+    'fee_reason' => 'string?', 'expected_service_fee' => 'money?', 'order_minimum' => 'money?',
 ], extends: 'StaffQuoteRow')]
 final class QuoteData
 {

@@ -17,7 +17,7 @@ const verbs: Record<string, string> = {
 
 /** Montants d'un devis ; les autres champs gardent leur nom technique. */
 export const fieldNames: Record<string, string> = {
-  merchandise: 'Marchandise', service_fee: 'Frais de service', expected_fee: 'Frais prévus', fee_reason: 'Motif de la réduction', reduced_prices: 'Prix réduits', other_fees: 'Autres frais', shipping_estimate: 'Transport estimé', shipping_amount: 'Transport', total: 'Total', valid_until: 'Valable jusqu’au',
+  merchandise: 'Marchandise', service_fee: 'Frais de service', expected_fee: 'Frais prévus', fee_reason: 'Motif', reduced_prices: 'Prix réduits', other_fees: 'Autres frais', shipping_estimate: 'Transport estimé', shipping_amount: 'Transport', total: 'Total', valid_until: 'Valable jusqu’au',
 }
 
 /** « order.status_changed » → « Commande : changement de statut ». */

@@ -6,6 +6,7 @@ use App\Exceptions\ApiException;
 use App\Libraries\Cast;
 use App\Libraries\CurrentUser;
 use App\Libraries\Dates;
+use App\Libraries\Money;
 use App\Modules\Administration\Services\AuditService;
 use App\Modules\Attachments\Enums\AttachedTo;
 use App\Modules\Attachments\Enums\Visibility;
@@ -101,6 +102,7 @@ final class InquiryService
         }
 
         $rows = array_map($this->item(...), $items, array_keys($items));
+        self::assertMinimum($rows);
 
         return $this->inquiries->atomic(function () use ($customerId, $data, $rows, $addressId): int {
             $id = $this->inquiries->submit([
@@ -117,6 +119,25 @@ final class InquiryService
 
             return $id;
         });
+    }
+
+    /**
+     * Une demande avec un article sans prix passe : son montant n'est connu qu'au devis, où le contrôle se refait.
+     *
+     * @param list<array<string, mixed>> $rows
+     */
+    private static function assertMinimum(array $rows): void
+    {
+        if (in_array(null, array_column($rows, 'unit_price_snapshot'), true)) {
+            return;
+        }
+
+        $minimum = OrderMinimumService::create();
+        $total   = Money::add(...array_map(static fn (array $row): string => Money::mul($row['unit_price_snapshot'], (int) $row['requested_quantity']), $rows));
+
+        if ($minimum->isMissed($total)) {
+            throw ApiException::conflict("Le minimum par commande est de {$minimum->amount()} USD de marchandise. Votre demande est de {$total} USD.");
+        }
     }
 
     /** @return array<string, mixed> */

@@ -67,7 +67,7 @@ export function SendInquiryPage() {
   }
 
   // Avant l'envoi seulement : le panier est vidé juste avant l'affichage de la confirmation.
-  if (send.isIdle && (cart.lines.length === 0 || cart.hasProblem)) return <Navigate to="/panier" replace />
+  if (send.isIdle && (cart.lines.length === 0 || cart.hasProblem || cart.missing > 0)) return <Navigate to="/panier" replace />
 
   const error = send.error && toApiError(send.error)
   const details = error ? itemErrors(error.fields, cart.lines.map(({ line }) => line)) : []
@@ -92,7 +92,7 @@ export function SendInquiryPage() {
             </Button>
           </form>
         </Card>
-        <CartSummary subtotal={cart.subtotal} isPartial={cart.isPartial}>
+        <CartSummary subtotal={cart.subtotal} isPartial={cart.isPartial} orderMinimum={cart.orderMinimum}>
           <ul className="flex flex-col gap-gutter-sm border-t border-border-subtle pt-gutter-lg">
             {cart.lines.map(({ line }) => (
               <li key={line.id} className="flex justify-between gap-gutter-lg">

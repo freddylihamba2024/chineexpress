@@ -114,6 +114,20 @@ final class FeeAndPaymentControlTest extends CIUnitTestCase
         QuoteService::create()->send($id);
     }
 
+    public function testSmallOrderNeedsAReasonAndTheSuperAdmin(): void
+    {
+        SettingService::create()->change(Setting::OrderMinimum, '100.00');
+        $this->assertRefused(422, fn () => $this->draft('9.99'));
+        QuoteService::create()->send($this->draft('10'));
+
+        $id = $this->draft('9.99', null, 'Premier essai');
+        $this->assertSame('100.00', $this->details($id)['order_minimum']);
+        $error = $this->assertRefused(403, fn () => QuoteService::create()->send($id));
+        $this->assertStringContainsString('99.90 USD, sous le minimum de 100.00 USD', $error->getMessage());
+        QuoteService::create()->send($id, true);
+        $this->assertSame('sent', $this->details($id)['status']);
+    }
+
     public function testRuleIsCheckedAgainWhenSending(): void
     {
         $this->rule('0', '0');

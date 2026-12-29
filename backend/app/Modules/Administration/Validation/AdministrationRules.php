@@ -55,6 +55,10 @@ final class AdministrationRules
         'minimum' => ['label' => 'minimum (USD)', 'rules' => 'required|money'],
     ];
 
+    public const ORDER_MINIMUM = [
+        'amount' => ['label' => 'minimum de marchandise (USD)', 'rules' => 'required|money'],
+    ];
+
     public const TRANSPORT_FIRST = [
         'required' => ['label' => 'exiger le paiement', 'rules' => 'required|boolean'],
     ];
