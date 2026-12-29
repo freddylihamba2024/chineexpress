@@ -12,6 +12,7 @@ use App\Modules\Administration\Services\ReferenceService;
 use App\Modules\Attachments\Enums\AttachedTo;
 use App\Modules\Attachments\Enums\Visibility;
 use App\Modules\Attachments\Services\AttachmentService;
+use App\Modules\Notifications\Enums\EmailTemplate;
 use App\Modules\Notifications\Services\NotificationService;
 use App\Modules\Orders\Enums\OrderStatus;
 use App\Modules\Orders\Services\OrderProgressService;
@@ -197,7 +198,7 @@ final class PaymentService
             $this->payments->change($id, ['status' => PaymentState::Successful->value, 'verified_by' => $verifierId, 'verified_at' => Dates::now()]);
             $this->payments->addTransaction($id, 'confirmation', $payment['amount'], $payment['currency_code'], $payment['transaction_reference']);
             $this->audit->record('payment.confirmed', 'payment', $id, ['status' => 'pending'], ['status' => 'successful', 'amount' => $payment['amount'], 'currency' => $payment['currency_code']]);
-            $this->notifications->notify((int) $payment['customer_id'], 'Paiement reçu', "Nous avons bien reçu {$payment['amount']} {$payment['currency_code']} pour la commande {$payment['order_number']}.", 'payment', $id);
+            $this->notifications->notify((int) $payment['customer_id'], 'Paiement reçu', "Nous avons bien reçu {$payment['amount']} {$payment['currency_code']} pour la commande {$payment['order_number']}.", 'payment', $id, EmailTemplate::PaymentReceipt);
             $this->orders->refreshPayments($orderId);
         });
     }

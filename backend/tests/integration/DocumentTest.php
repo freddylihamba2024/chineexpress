@@ -11,6 +11,7 @@ use App\Modules\Customers\Services\AddressService;
 use App\Modules\Documents\Services\DocumentService;
 use App\Modules\Orders\Services\OrderProgressService;
 use App\Modules\Orders\Services\OrderService;
+use App\Modules\Payments\Services\PaymentEmailService;
 use App\Modules\Payments\Services\PaymentService;
 use App\Modules\Quotations\Services\InquiryService;
 use App\Modules\Quotations\Services\QuoteResponseService;
@@ -124,6 +125,37 @@ final class DocumentTest extends CIUnitTestCase
         $this->assertStringNotContainsString('Prénom', $html);
     }
 
+    public function testConfirmedPaymentIsEmailedWithItsReceipt(): void
+    {
+        db_connect()->table('users')->where('id', $this->customer)->update(['email' => 'client.recu@example.com']);
+        $order   = $this->order();
+        $payment = $this->declare($order, '50');
+        $queued  = static fn (): int => db_connect()->table('notifications')->where('channel', 'email')->like('data', 'payment_receipt')
+            ->where("JSON_EXTRACT(data, '$.id') = {$payment}", null, false)->countAllResults();
+        $this->assertSame(0, $queued());
+
+        PaymentService::create()->confirm($payment, $this->super);
+        $this->assertSame(1, $queued());
+        $email = PaymentEmailService::create()->receipt($payment);
+
+        foreach ([$email->html, $email->text] as $content) {
+            $content = str_replace("\u{00A0}", ' ', $content);
+
+            foreach (['50,00 USD', '1 000,00 USD', "/compte/paiements/{$payment}"] as $expected) {
+                $this->assertStringContainsString($expected, $content);
+            }
+        }
+
+        $this->assertStringStartsWith('recu-PAY-', array_key_first($email->pdfs));
+        $this->assertStringStartsWith('%PDF-', array_values($email->pdfs)[0]);
+
+        // Le transport garde son propre solde.
+        OrderService::create()->setShippingAmount($order, '120');
+        $freight = $this->declare($order, '20', 'shipping');
+        PaymentService::create()->confirm($freight, $this->super);
+        $this->assertStringContainsString('Reste à payer, transport international : 100,00 USD', PaymentEmailService::create()->receipt($freight)->text);
+    }
+
     public function testEachDocumentFollowsTheRightsOfItsRecord(): void
     {
         $order   = $this->order();
@@ -211,10 +243,10 @@ final class DocumentTest extends CIUnitTestCase
         PaymentService::create()->confirm($this->declare($order, $amount), $this->super);
     }
 
-    private function declare(int $order, string $amount): int
+    private function declare(int $order, string $amount, ?string $purpose = null): int
     {
         return PaymentService::create()->declare($order, [
-            'purpose' => null, 'payment_method_id' => array_column(ReferenceService::create()->all()['payment_methods'], 'id', 'code')['MOBILE_MONEY'],
+            'purpose' => $purpose, 'payment_method_id' => array_column(ReferenceService::create()->all()['payment_methods'], 'id', 'code')['MOBILE_MONEY'],
             'amount'  => $amount, 'currency_code' => 'USD', 'transaction_reference' => bin2hex(random_bytes(8)), 'paid_at' => null,
         ], null, $this->admin, null);
     }

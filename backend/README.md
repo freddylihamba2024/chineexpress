@@ -59,7 +59,11 @@ Le client reçoit un seul rappel, dans les 24 heures avant l'expiration : dans s
 Il part entre 8 h et 20 h, heure de Kinshasa, et jamais moins de 24 heures après l'envoi du devis : un devis valable un jour n'est donc pas rappelé.
 Délai et heures : constantes de `QuoteService`.
 
-Contenu : `InquiryEmailService` et `QuoteEmailService`. Mise en page : `app/Views/emails/`. Pour un autre e-mail mis en forme, ajouter un cas à `EmailTemplate`.
+### Paiement confirmé
+
+Quand l'équipe confirme un paiement, le client reçoit un e-mail avec le montant, le reste à payer et le reçu en PDF joint.
+
+Contenu : `InquiryEmailService`, `QuoteEmailService` et `PaymentEmailService`. Mise en page : `app/Views/emails/`. Pour un autre e-mail mis en forme, ajouter un cas à `EmailTemplate`.
 
 ## Devis, facture et reçu en PDF
 
