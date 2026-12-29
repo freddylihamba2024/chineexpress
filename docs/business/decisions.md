@@ -7,6 +7,7 @@
 | Frais de service | Pourcentage de la marchandise avec un minimum, fixés dans Administration → Réglages (à zéro au départ : aucune règle). En dessous : motif obligatoire, et envoi réservé à la permission `quotes.discount` (super administrateur) |
 | Mouvements d'argent | Deux personnes : celle qui saisit un paiement ne le confirme pas, celle qui demande un remboursement ne l'approuve pas |
 | Prix du devis | Rempli avec le prix vu par le client, modifiable avant l'envoi. En dessous de ce prix : même contrôle que pour les frais de service |
+| Gain d'une commande | Argent reçu du client, remboursements déduits, moins les coûts réels. Visible seulement avec la permission `profits.view` (super administrateur) |
 | Devises | Devis en USD, paiement en CDF accepté au taux figé le jour du paiement |
 | Partenaire Chine | Ne voit pas l'identité du client |
 | Source des produits | Fournisseur et lien d'origine masqués au client, sauf pour un lien qu'il a soumis |
@@ -31,6 +32,7 @@
 | Validité d'un devis | 3 jours par défaut | Paramètre `quotes.validity_days` |
 | Numéro d'une facture | Celui de la commande, sans numérotation à part. Le document montre la situation du jour. Règles fiscales et facture normalisée : à vérifier avec le comptable | Service `DocumentService` |
 | Mentions légales des PDF | Vides : seules les lignes remplies sont imprimées | Administration → Réglages → Mentions légales |
+| Calcul du gain | Versement au fournisseur converti au taux du jour où il est payé ; le reste dû, au taux actuel. Les « frais de livraison » d'une livraison ne sont pas comptés, car le client les voit : saisir le coût réel dans la commande | Service `ProfitService` |
 | Coût d'un groupage | Partagé selon le volume ou le poids de chaque expédition | Service `GroupageService` |
 | Prix proposé à l'import | Prix fournisseur en USD + 30 %, arrondi aux 0,05 USD supérieurs, hors transport ; une fourchette compte pour son prix le plus haut | Administration → Marge et taux, ou produit par produit |
 | Variantes d'un produit importé | Mêmes prix pour toutes | Écran de relecture |

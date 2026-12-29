@@ -5940,6 +5940,239 @@
                 ]
             }
         },
+        "/admin/reports/profits": {
+            "get": {
+                "tags": [
+                    "Tableaux de bord"
+                ],
+                "summary": "Gain réel des commandes terminées ou annulées, en USD",
+                "operationId": "profitReport",
+                "parameters": [
+                    {
+                        "name": "from",
+                        "in": "query",
+                        "description": "30 derniers jours par défaut",
+                        "schema": {
+                            "type": "string",
+                            "example": "2027-01-01"
+                        }
+                    },
+                    {
+                        "name": "to",
+                        "in": "query",
+                        "schema": {
+                            "type": "string",
+                            "example": "2027-01-31"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Succès",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "properties": {
+                                        "data": {
+                                            "$ref": "#/components/schemas/ProfitReport"
+                                        }
+                                    },
+                                    "type": "object"
+                                }
+                            }
+                        }
+                    },
+                    "default": {
+                        "$ref": "#/components/responses/Error"
+                    }
+                },
+                "security": [
+                    {
+                        "bearerAuth": []
+                    }
+                ]
+            }
+        },
+        "/admin/orders/{id}/profit": {
+            "get": {
+                "tags": [
+                    "Commandes"
+                ],
+                "summary": "Gain réel d'une commande, en USD",
+                "operationId": "orderProfit",
+                "responses": {
+                    "200": {
+                        "description": "Succès",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "properties": {
+                                        "data": {
+                                            "$ref": "#/components/schemas/OrderProfit"
+                                        }
+                                    },
+                                    "type": "object"
+                                }
+                            }
+                        }
+                    },
+                    "default": {
+                        "$ref": "#/components/responses/Error"
+                    }
+                },
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "integer"
+                        }
+                    }
+                ],
+                "security": [
+                    {
+                        "bearerAuth": []
+                    }
+                ]
+            }
+        },
+        "/admin/orders/{id}/costs": {
+            "post": {
+                "tags": [
+                    "Commandes"
+                ],
+                "summary": "Ajouter un coût, en USD",
+                "operationId": "addOrderCost",
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "required": [
+                                    "category",
+                                    "amount"
+                                ],
+                                "properties": {
+                                    "category": {
+                                        "description": "type de coût",
+                                        "type": "string",
+                                        "enum": [
+                                            "payment_fee",
+                                            "partner_commission",
+                                            "local_delivery",
+                                            "transport",
+                                            "customs",
+                                            "loss",
+                                            "other"
+                                        ]
+                                    },
+                                    "amount": {
+                                        "description": "montant en USD",
+                                        "type": "string",
+                                        "example": "480.00"
+                                    },
+                                    "note": {
+                                        "description": "note",
+                                        "type": "string",
+                                        "nullable": true,
+                                        "maxLength": 255
+                                    }
+                                },
+                                "type": "object"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "200": {
+                        "description": "Succès",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "properties": {
+                                        "data": {
+                                            "$ref": "#/components/schemas/OrderProfit"
+                                        }
+                                    },
+                                    "type": "object"
+                                }
+                            }
+                        }
+                    },
+                    "default": {
+                        "$ref": "#/components/responses/Error"
+                    }
+                },
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "integer"
+                        }
+                    }
+                ],
+                "security": [
+                    {
+                        "bearerAuth": []
+                    }
+                ]
+            }
+        },
+        "/admin/orders/{id}/costs/{costId}": {
+            "delete": {
+                "tags": [
+                    "Commandes"
+                ],
+                "summary": "Retirer un coût saisi par erreur",
+                "operationId": "removeOrderCost",
+                "responses": {
+                    "200": {
+                        "description": "Succès",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "properties": {
+                                        "data": {
+                                            "$ref": "#/components/schemas/OrderProfit"
+                                        }
+                                    },
+                                    "type": "object"
+                                }
+                            }
+                        }
+                    },
+                    "default": {
+                        "$ref": "#/components/responses/Error"
+                    }
+                },
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "integer"
+                        }
+                    },
+                    {
+                        "name": "costId",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "integer"
+                        }
+                    }
+                ],
+                "security": [
+                    {
+                        "bearerAuth": []
+                    }
+                ]
+            }
+        },
         "/me/payment-instructions": {
             "get": {
                 "tags": [
@@ -16524,6 +16757,224 @@
                         "type": "object"
                     }
                 ]
+            },
+            "OrderCost": {
+                "required": [
+                    "id",
+                    "category",
+                    "amount",
+                    "note",
+                    "created_by",
+                    "created_at"
+                ],
+                "properties": {
+                    "id": {
+                        "type": "integer"
+                    },
+                    "category": {
+                        "type": "string",
+                        "enum": [
+                            "payment_fee",
+                            "partner_commission",
+                            "local_delivery",
+                            "transport",
+                            "customs",
+                            "loss",
+                            "other"
+                        ]
+                    },
+                    "amount": {
+                        "type": "string",
+                        "example": "480.00"
+                    },
+                    "note": {
+                        "type": "string",
+                        "nullable": true
+                    },
+                    "created_by": {
+                        "type": "string",
+                        "nullable": true
+                    },
+                    "created_at": {
+                        "description": "UTC",
+                        "type": "string",
+                        "example": "2026-12-28 14:30:00"
+                    }
+                },
+                "type": "object"
+            },
+            "OrderProfit": {
+                "required": [
+                    "received",
+                    "supplier_cost",
+                    "shipping_cost",
+                    "other_costs",
+                    "total_costs",
+                    "profit",
+                    "is_final",
+                    "missing",
+                    "costs"
+                ],
+                "properties": {
+                    "received": {
+                        "type": "string",
+                        "example": "480.00"
+                    },
+                    "supplier_cost": {
+                        "type": "string",
+                        "example": "480.00",
+                        "nullable": true
+                    },
+                    "shipping_cost": {
+                        "type": "string",
+                        "example": "480.00",
+                        "nullable": true
+                    },
+                    "other_costs": {
+                        "type": "string",
+                        "example": "480.00"
+                    },
+                    "total_costs": {
+                        "type": "string",
+                        "example": "480.00",
+                        "nullable": true
+                    },
+                    "profit": {
+                        "type": "string",
+                        "example": "480.00",
+                        "nullable": true
+                    },
+                    "is_final": {
+                        "type": "boolean"
+                    },
+                    "missing": {
+                        "type": "array",
+                        "items": {
+                            "type": "string"
+                        }
+                    },
+                    "costs": {
+                        "type": "array",
+                        "items": {
+                            "$ref": "#/components/schemas/OrderCost"
+                        }
+                    }
+                },
+                "type": "object"
+            },
+            "ProfitRow": {
+                "required": [
+                    "order_id",
+                    "order_number",
+                    "customer_name",
+                    "status",
+                    "closed_at",
+                    "received",
+                    "total_costs",
+                    "profit",
+                    "is_final"
+                ],
+                "properties": {
+                    "order_id": {
+                        "type": "integer"
+                    },
+                    "order_number": {
+                        "type": "string"
+                    },
+                    "customer_name": {
+                        "type": "string"
+                    },
+                    "status": {
+                        "type": "string",
+                        "enum": [
+                            "awaiting_payment",
+                            "confirmed",
+                            "procurement",
+                            "in_production",
+                            "ready_to_ship",
+                            "shipping",
+                            "arrived",
+                            "delivery",
+                            "completed",
+                            "on_hold",
+                            "cancelled"
+                        ]
+                    },
+                    "closed_at": {
+                        "description": "UTC",
+                        "type": "string",
+                        "example": "2026-12-28 14:30:00"
+                    },
+                    "received": {
+                        "type": "string",
+                        "example": "480.00"
+                    },
+                    "total_costs": {
+                        "type": "string",
+                        "example": "480.00",
+                        "nullable": true
+                    },
+                    "profit": {
+                        "type": "string",
+                        "example": "480.00",
+                        "nullable": true
+                    },
+                    "is_final": {
+                        "type": "boolean"
+                    }
+                },
+                "type": "object"
+            },
+            "ProfitReport": {
+                "required": [
+                    "from",
+                    "to",
+                    "orders",
+                    "incomplete",
+                    "received",
+                    "total_costs",
+                    "profit",
+                    "average",
+                    "rows"
+                ],
+                "properties": {
+                    "from": {
+                        "type": "string"
+                    },
+                    "to": {
+                        "type": "string"
+                    },
+                    "orders": {
+                        "type": "integer"
+                    },
+                    "incomplete": {
+                        "type": "integer"
+                    },
+                    "received": {
+                        "type": "string",
+                        "example": "480.00"
+                    },
+                    "total_costs": {
+                        "type": "string",
+                        "example": "480.00"
+                    },
+                    "profit": {
+                        "type": "string",
+                        "example": "480.00"
+                    },
+                    "average": {
+                        "type": "string",
+                        "example": "480.00",
+                        "nullable": true
+                    },
+                    "rows": {
+                        "type": "array",
+                        "items": {
+                            "$ref": "#/components/schemas/ProfitRow"
+                        }
+                    }
+                },
+                "type": "object"
             },
             "PaymentInstruction": {
                 "required": [

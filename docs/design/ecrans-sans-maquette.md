@@ -107,7 +107,7 @@ La version mobile de ces écrans avait été adaptée sans maquette ; la plupart
 
 Les 42 écrans et les 8 versions mobiles ont tous une décision.
 
-## Nouvelles fonctions (43 à 53)
+## Nouvelles fonctions (43 à 55)
 
 Prompts : [prompts-stitch-nouvelles-fonctions.md](prompts-stitch-nouvelles-fonctions.md).
 
@@ -124,5 +124,7 @@ Prompts : [prompts-stitch-nouvelles-fonctions.md](prompts-stitch-nouvelles-fonct
 | 51 | Payer une commande, acompte ou total | `/compte/paiements/nouveau` | Maquette Stitch adaptée |
 | 52 | Commande avec acompte | `/admin/commandes/:id` | Maquette Stitch adaptée |
 | 53 | Trouver des produits | `/admin/trouver` | Maquette Stitch adaptée |
+| 54 | Carte « Gain réel » d'une commande | `/admin/commandes/:id` | Codée sans maquette, à décider |
+| 55 | Carte « Gain réel par commande » du rapport | `/admin/rapport` | Codée sans maquette, à décider |
 
 Les numéros des titres Stitch ne suivent pas toujours ceux de ce document : se fier au nom de l'écran.

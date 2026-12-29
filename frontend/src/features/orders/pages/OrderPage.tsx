@@ -15,6 +15,7 @@ import { get, post, put } from '@/services/request'
 import type { Address } from '@/types/address'
 import { formatDateTime } from '@/utils/date'
 import { formatMoney, toCents } from '@/utils/money'
+import { ProfitPanel } from '../components/ProfitPanel'
 import type { StaffOrder } from '../types/staff'
 
 const back = { to: '/admin/commandes', label: 'Commandes' }
@@ -181,6 +182,7 @@ export function OrderPage() {
                 <>
                   <Panel title="Livraison"><AddressText address={order.delivery_address} /></Panel>
                   {active && (can('orders.update') || can('orders.validate')) && <Actions order={order} />}
+                  {can('profits.view') && <ProfitPanel orderId={order.id} />}
                   <Related order={order} active={active && order.status !== 'on_hold'} />
                 </>
               }

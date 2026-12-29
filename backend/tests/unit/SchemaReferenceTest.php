@@ -14,7 +14,7 @@ final class SchemaReferenceTest extends CIUnitTestCase
     {
         $tables = SchemaCheckService::parse(SchemaCheckService::referenceSql());
 
-        $this->assertCount(57, $tables);
+        $this->assertCount(58, $tables);
         $this->assertSame(['code', 'name', 'symbol', 'decimal_places', 'is_active'], $tables['currencies']);
         $this->assertContains('quote_id', $tables['orders']);
         $this->assertContains('purpose', $tables['payments']);

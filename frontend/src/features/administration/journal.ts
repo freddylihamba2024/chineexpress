@@ -12,7 +12,7 @@ const verbs: Record<string, string> = {
   shipping_priced: 'prix du transport', attributes_changed: 'caractéristiques', source_added: 'lien ajouté', source_removed: 'lien retiré', price_tiers_changed: 'paliers de prix',
   permissions_changed: 'changement de permissions', roles_changed: 'changement de rôles', password_changed: 'nouveau mot de passe', phone_verified: 'téléphone vérifié',
   shipment_added: 'expédition ajoutée', shipment_removed: 'expédition retirée', product_linked: 'produit lié', verification_changed: 'vérification',
-  login: 'connexion', refresh_token_reused: 'session suspecte fermée',
+  cost_recorded: 'coût ajouté', cost_removed: 'coût retiré', login: 'connexion', refresh_token_reused: 'session suspecte fermée',
 }
 
 /** Montants d'un devis ; les autres champs gardent leur nom technique. */

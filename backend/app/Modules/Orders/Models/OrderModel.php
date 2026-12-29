@@ -8,9 +8,9 @@ use CodeIgniter\Database\BaseBuilder;
 class OrderModel extends BaseModel
 {
     /** Montant net d'un paiement p en devise de la commande, remboursements r déduits. */
-    private const NET = 'ROUND(p.order_currency_amount * (p.amount - COALESCE(r.refunded, 0)) / p.amount, 2)';
+    public const NET = 'ROUND(p.order_currency_amount * (p.amount - COALESCE(r.refunded, 0)) / p.amount, 2)';
 
-    private const REFUNDS = "LEFT JOIN (SELECT payment_id, SUM(amount) AS refunded FROM refunds WHERE status = 'completed' GROUP BY payment_id) r ON r.payment_id = p.id";
+    public const REFUNDS = "LEFT JOIN (SELECT payment_id, SUM(amount) AS refunded FROM refunds WHERE status = 'completed' GROUP BY payment_id) r ON r.payment_id = p.id";
 
     protected $table = 'orders';
 

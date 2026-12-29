@@ -22,7 +22,7 @@ import type { Role, RoleList } from '../types'
 
 const modules: Record<string, string> = {
   inquiries: 'Demandes', supplier_quotes: 'Propositions des fournisseurs', quotes: 'Devis', orders: 'Commandes', payments: 'Paiements', purchases: 'Achats',
-  shipments: 'Expéditions', products: 'Produits', suppliers: 'Fournisseurs', customers: 'Clients', support: 'Messages', users: 'Équipe', roles: 'Rôles', settings: 'Réglages', audit: 'Journal',
+  shipments: 'Expéditions', products: 'Produits', suppliers: 'Fournisseurs', customers: 'Clients', support: 'Messages', users: 'Équipe', roles: 'Rôles', settings: 'Réglages', audit: 'Journal', profits: 'Gain des commandes',
 }
 
 /** Les rôles non affichés restent en place : leurs cases déjà modifiées ne sont pas perdues. */
