@@ -15,6 +15,9 @@ enum EmailTemplate: string
     /** Au client */
     case InquiryReceived = 'inquiry_received';
 
+    /** Au client, avec le devis en PDF */
+    case QuoteReady = 'quote_ready';
+
     /** Au client, avant l'expiration de son devis */
     case QuoteReminder = 'quote_reminder';
 
@@ -23,13 +26,14 @@ enum EmailTemplate: string
         return match ($this) {
             self::InquirySubmitted => InquiryEmailService::create()->submitted($targetId),
             self::InquiryReceived  => InquiryEmailService::create()->received($targetId),
+            self::QuoteReady       => QuoteEmailService::create()->ready($targetId),
             self::QuoteReminder    => QuoteEmailService::create()->reminder($targetId),
         };
     }
 
-    /** Un message en attente peut devenir inutile, par exemple le rappel d'un devis accepté entre-temps. */
+    /** Un message en attente peut devenir inutile, par exemple celui d'un devis accepté ou retiré entre-temps. */
     public function isStillUseful(int $targetId): bool
     {
-        return $this !== self::QuoteReminder || QuoteEmailService::create()->awaitsAnswer($targetId);
+        return ! in_array($this, [self::QuoteReady, self::QuoteReminder], true) || QuoteEmailService::create()->awaitsAnswer($targetId);
     }
 }

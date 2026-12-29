@@ -48,6 +48,11 @@ le détail : produits, photos, variantes, prix indicatifs, message, client et li
 récapitulatif, si son compte a une adresse e-mail. L'envoi passe par `tasks:run` (voir ci-dessous).
 Les boutons des e-mails utilisent `storefront.publicUrl` ; en développement, mettre `http://localhost:5173`.
 
+### Devis envoyé
+
+Quand l'équipe envoie un devis, le client reçoit un e-mail avec le détail, le bouton pour accepter et le devis en PDF joint.
+L'e-mail part au prochain passage de `tasks:run`. Il est abandonné si le devis est retiré, ou déjà accepté ou refusé, avant ce passage.
+
 ### Rappel avant l'expiration d'un devis
 
 Le client reçoit un seul rappel, dans les 24 heures avant l'expiration : dans son espace, par e-mail et par WhatsApp si le modèle est configuré.

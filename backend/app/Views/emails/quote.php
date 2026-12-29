@@ -1,7 +1,7 @@
 <?php
 /**
  * Mise en page en tableaux et styles en ligne : seules formes comprises par toutes les messageries.
- * Variables : voir QuoteEmailService::reminder().
+ * Variables : voir QuoteEmailService::message().
  */
 $money = static fn (string $amount): string => number_format((float) $amount, 2, ',', "\u{00A0}") . "\u{00A0}" . $quote['currency_code'];
 $count = static fn (int $number): string => number_format($number, 0, ',', "\u{00A0}");
@@ -41,8 +41,8 @@ $fees = array_filter(
 </td></tr>
 
 <tr><td class="pad" style="background:#ffffff;padding:30px 32px 28px;border-radius:0 0 16px 16px;">
-<h1 style="margin:0 0 8px;<?= $font ?>font-size:25px;line-height:32px;font-weight:700;color:#142d50;">Votre devis expire bientôt</h1>
-<p style="margin:0 0 18px;<?= $body ?>font-size:15px;line-height:23px;">Bonjour <strong><?= esc($firstName) ?></strong>, votre devis attend toujours votre réponse.</p>
+<h1 style="margin:0 0 8px;<?= $font ?>font-size:25px;line-height:32px;font-weight:700;color:#142d50;"><?= esc($heading) ?></h1>
+<p style="margin:0 0 18px;<?= $body ?>font-size:15px;line-height:23px;">Bonjour <strong><?= esc($firstName) ?></strong>, <?= esc($intro) ?></p>
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="margin-bottom:20px;"><tr><td style="background:#ffefd7;border-radius:8px;padding:13px 16px;<?= $body ?>">À accepter avant le <strong><?= esc($deadline) ?></strong>, heure de Kinshasa</td></tr></table>
 <table role="presentation" cellpadding="0" cellspacing="0"><tr><td bgcolor="#f26a38" style="background:#f26a38;border-radius:8px;">
 <a href="<?= esc($url) ?>" style="display:inline-block;padding:13px 26px;<?= $font ?>font-size:15px;line-height:20px;font-weight:700;color:#172033;text-decoration:none;">Voir et accepter mon devis</a>

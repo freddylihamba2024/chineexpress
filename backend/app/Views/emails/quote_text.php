@@ -1,10 +1,10 @@
 <?php
-/** Version texte de quote_reminder.php. */
+/** Version texte de quote.php. */
 $money = static fn (string $amount): string => number_format((float) $amount, 2, ',', ' ') . ' ' . $quote['currency_code'];
 $lines = [
     "Bonjour {$firstName},",
     '',
-    "Votre devis {$quote['quote_number']} attend toujours votre réponse.",
+    "Devis {$quote['quote_number']} : {$intro}",
     "À accepter avant le {$deadline}, heure de Kinshasa.",
     "Voir et accepter mon devis : {$url}",
     '',

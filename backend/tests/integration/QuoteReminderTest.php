@@ -111,6 +111,27 @@ final class QuoteReminderTest extends CIUnitTestCase
         $this->assertStringContainsString('Sac &lt;b&gt;', $email->html);
     }
 
+    public function testSentQuoteIsEmailedWithItsPdf(): void
+    {
+        $id = $this->sentQuote(sentHoursAgo: 50, hoursLeft: 20);
+        model(QuoteModel::class)->change($id, ['status' => 'draft', 'sent_at' => null]);
+        QuoteService::create()->send($id, true);
+
+        $this->assertCount(1, $this->emails($id, 'quote_ready'));
+        $email = QuoteEmailService::create()->ready($id);
+        $this->assertStringContainsString('est prêt', $email->subject);
+        $this->assertStringContainsString('joint à cet e-mail', $email->html);
+        $this->assertCount(1, $email->pdfs);
+        $this->assertMatchesRegularExpression('/^devis-DEV-[\d-]+\.pdf$/', array_key_first($email->pdfs));
+        $this->assertStringStartsWith('%PDF-', array_values($email->pdfs)[0]);
+        $this->assertSame([], QuoteEmailService::create()->reminder($id)->pdfs);
+
+        // Retiré avant le passage de la tâche planifiée : l'e-mail ne part pas.
+        QuoteService::create()->withdraw($id);
+        NotificationService::create()->dispatchQueue();
+        $this->assertCount(0, $this->emails($id, 'quote_ready'));
+    }
+
     public function testFailedMessageIsRetriedLaterThenAbandoned(): void
     {
         $id = $this->sentQuote(sentHoursAgo: 50, hoursLeft: 20);
@@ -155,8 +176,14 @@ final class QuoteReminderTest extends CIUnitTestCase
     /** @return list<array<string, mixed>> E-mails de rappel de ce devis */
     private function reminders(int $quoteId): array
     {
+        return $this->emails($quoteId, 'quote_reminder');
+    }
+
+    /** @return list<array<string, mixed>> */
+    private function emails(int $quoteId, string $template): array
+    {
         return array_values(array_filter(
-            db_connect()->table('notifications')->where('channel', 'email')->like('data', 'quote_reminder')->get()->getResultArray(),
+            db_connect()->table('notifications')->where('channel', 'email')->like('data', $template)->get()->getResultArray(),
             static fn (array $row): bool => json_decode($row['data'], true)['id'] === $quoteId,
         ));
     }

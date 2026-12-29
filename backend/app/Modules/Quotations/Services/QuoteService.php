@@ -151,9 +151,10 @@ final class QuoteService
             $this->notifications->notify(
                 (int) $quote['customer_id'],
                 "Votre devis {$quote['quote_number']} est prêt",
-                "Total : {$draft['total_amount']} USD, hors transport international. À accepter avant le " . date('d/m/Y', strtotime($validUntil)) . '.',
+                "Total : {$draft['total_amount']} USD, hors transport international. À accepter avant le " . Dates::inKinshasa($validUntil) . ', heure de Kinshasa.',
                 'quote',
                 $id,
+                EmailTemplate::QuoteReady,
             );
         });
     }
