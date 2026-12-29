@@ -1,0 +1,46 @@
+<?php
+
+namespace App\Modules\Administration\Enums;
+
+/** Paramètres connus de l'application. Une clé absente de cette liste est refusée. */
+enum Setting: string
+{
+    case CompanyContact            = 'company.contact';
+    case PaymentInstructions       = 'payments.instructions';
+    case Deposit                   = 'payments.deposit';
+    case QuoteValidityDays         = 'quotes.validity_days';
+    case TransportPaidBeforeHandover = 'logistics.transport_paid_before_handover';
+    case FreightRates              = 'freight.rates';
+    case ImportPricing             = 'imports.pricing';
+
+    public function description(): string
+    {
+        return match ($this) {
+            self::CompanyContact              => 'Téléphone, WhatsApp, e-mail et adresse affichés aux visiteurs',
+            self::PaymentInstructions         => 'Numéros et comptes où les clients envoient leurs paiements',
+            self::Deposit                     => "Acompte minimum accepté sur la marchandise et les frais pour lancer l'achat",
+            self::QuoteValidityDays           => "Durée de validité proposée pour un devis, en jours",
+            self::TransportPaidBeforeHandover => 'Exiger le paiement du transport avant de remettre la marchandise',
+            self::FreightRates                => 'Tarifs du calculateur de fret, en USD',
+            self::ImportPricing               => "Marge, arrondi et suivi du taux pour le prix de vente proposé à l'import d'un produit",
+        };
+    }
+
+    public function isPublic(): bool
+    {
+        return $this === self::CompanyContact;
+    }
+
+    public function default(): mixed
+    {
+        return match ($this) {
+            self::CompanyContact              => ['phone' => null, 'whatsapp' => null, 'email' => null, 'address' => null],
+            self::PaymentInstructions, self::FreightRates => [],
+            // Désactivé : la totalité est demandée avant l'achat en Chine.
+            self::Deposit                     => ['enabled' => false, 'percent' => 50, 'message' => null],
+            self::QuoteValidityDays           => 3,
+            self::TransportPaidBeforeHandover => true,
+            self::ImportPricing               => ['margin_percent' => '30', 'rounding' => '0.05', 'categories' => [], 'auto_rate' => true],
+        };
+    }
+}

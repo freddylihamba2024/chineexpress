@@ -1,0 +1,263 @@
+<!DOCTYPE html><html lang="fr"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>53. Administration — Trouver des produits (Mobile) | Chine Express RDC</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="867c0532fcff3665===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary-navy': '#142D50',
+        'on-primary-navy': '#FFFFFF',
+        'primary-navy-container': '#ECF0FF',
+        'on-primary-navy-container': '#001B3D',
+        'primary-navy-hover': '#183154',
+        'express-orange': '#F26A38',
+        'on-express-orange': '#172033',
+        'express-orange-container': '#FFEDE8',
+        'on-express-orange-container': '#832700',
+        'express-orange-text': '#AA3703',
+        'gold-accent': '#E5AD36',
+        'on-gold-accent': '#172033',
+        'gold-container': '#FFEFD7',
+        'on-gold-container': '#412D00',
+        'success-green': '#24966C',
+        'on-success-green': '#002114',
+        'success-container': '#BEFFDC',
+        'on-success-container': '#002114',
+        'pure-white': '#FFFFFF',
+        'soft-gray': '#F3F5F8',
+        'dark-text': '#172033',
+        'secondary-text': '#697386',
+        'border-subtle': '#E5EAF1',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFDAD6',
+        'on-error-container': '#410002',
+        'light-primary': '#142D50',
+        'light-on-primary': '#FFFFFF',
+        'light-surface': '#F3F5F8',
+        'light-on-surface': '#172033',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F3F5F8',
+        'light-surface-container': '#EBF1FF',
+        'light-on-surface-variant': '#677184',
+        'light-outline': '#E5EAF1',
+        'light-outline-variant': '#D9E3F9',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'gutter-2xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+        'page-margin-mobile': '16px',
+      },
+      fontFamily: {
+        'display': ['"Manrope"', 'sans-serif'],
+        'headline': ['"Manrope"', 'sans-serif'],
+        'title': ['"Manrope"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['44px', { lineHeight: '52px', letterSpacing: '-0.75px', fontWeight: '800' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '800' }],
+        'headline-lg': ['32px', { lineHeight: '40px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-sm': ['20px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@600;700;800&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; }</style>
+</head>
+<body class="bg-light-surface text-dark-text font-body">
+  <div class="min-h-screen flex flex-col max-w-md mx-auto bg-light-surface">
+    <header class="sticky top-0 z-40 bg-primary-navy text-on-primary-navy px-page-margin-mobile py-gutter-sm flex items-center justify-between">
+      <button type="button" class="min-h-11 inline-flex items-center gap-gutter-xs font-label text-label-md text-pure-white">
+        <span class="material-symbols-outlined text-title-md" aria-hidden="true">menu</span>
+        <span>Menu</span>
+      </button>
+      <span class="font-display text-title-md text-pure-white">Administration</span>
+      <a href="#notifications" aria-label="Notifications" class="min-h-11 w-11 inline-flex items-center justify-center text-pure-white">
+        <span class="material-symbols-outlined text-title-md" aria-hidden="true">notifications</span>
+      </a>
+    </header>
+
+    <main class="flex-1 px-page-margin-mobile py-gutter-md flex flex-col gap-gutter-md">
+      <!-- Recherche fournisseurs -->
+      <section class="bg-pure-white border border-border-subtle rounded-md p-gutter-lg flex flex-col gap-gutter-md">
+        <div class="flex flex-col gap-gutter-xs">
+          <h1 data-design-text-token="headline-md" class="font-headline text-title-lg text-primary-navy">Trouver des produits</h1>
+          <p class="font-body text-body-sm text-light-on-surface-variant">Cherchez chez les fournisseurs, puis importez avec l&#39;extension Chrome.</p>
+        </div>
+
+        <div class="flex flex-col gap-gutter-xs">
+          <label for="m-produit-recherche" class="font-label text-label-md text-primary-navy">Produit recherché</label>
+          <input id="m-produit-recherche" type="search" value="lampe solaire" class="min-h-12 w-full rounded-md border-2 border-primary-navy font-body text-body-lg text-dark-text px-gutter-md">
+        </div>
+
+        <div class="flex flex-col gap-gutter-sm">
+          <div class="bg-light-surface border border-border-subtle rounded-md p-gutter-md flex flex-col gap-gutter-sm">
+            <div class="flex flex-col gap-gutter-xs">
+              <h2 class="font-title text-title-md text-primary-navy">Alibaba</h2>
+              <p class="font-body text-body-sm text-light-on-surface-variant">Vente en gros, prix par quantité</p>
+            </div>
+            <a href="https://www.alibaba.com/trade/search?SearchText=lampe+solaire" target="_blank" rel="noopener noreferrer" class="min-h-11 w-full inline-flex items-center justify-center gap-gutter-xs bg-primary-navy text-on-primary-navy font-label text-label-md px-gutter-md rounded-md hover:bg-primary-navy-hover">
+              <span>Chercher</span>
+              <span class="material-symbols-outlined text-body-lg" aria-hidden="true">open_in_new</span>
+            </a>
+          </div>
+
+          <div class="bg-light-surface border border-border-subtle rounded-md p-gutter-md flex flex-col gap-gutter-sm">
+            <div class="flex flex-col gap-gutter-xs">
+              <h2 class="font-title text-title-md text-primary-navy">AliExpress</h2>
+              <p class="font-body text-body-sm text-light-on-surface-variant">Petites quantités, prix au détail</p>
+            </div>
+            <a href="https://www.aliexpress.com/wholesale?SearchText=lampe+solaire" target="_blank" rel="noopener noreferrer" class="min-h-11 w-full inline-flex items-center justify-center gap-gutter-xs bg-primary-navy text-on-primary-navy font-label text-label-md px-gutter-md rounded-md hover:bg-primary-navy-hover">
+              <span>Chercher</span>
+              <span class="material-symbols-outlined text-body-lg" aria-hidden="true">open_in_new</span>
+            </a>
+          </div>
+
+          <div class="bg-light-surface border border-border-subtle rounded-md p-gutter-md flex flex-col gap-gutter-sm">
+            <div class="flex flex-col gap-gutter-xs">
+              <h2 class="font-title text-title-md text-primary-navy">1688</h2>
+              <p class="font-body text-body-sm text-light-on-surface-variant">Prix usine en yuans, recherche en chinois</p>
+            </div>
+            <a href="https://s.1688.com/" target="_blank" rel="noopener noreferrer" class="min-h-11 w-full inline-flex items-center justify-center gap-gutter-xs bg-primary-navy text-on-primary-navy font-label text-label-md px-gutter-md rounded-md hover:bg-primary-navy-hover">
+              <span>Chercher</span>
+              <span class="material-symbols-outlined text-body-lg" aria-hidden="true">open_in_new</span>
+            </a>
+          </div>
+        </div>
+
+        <p class="font-body text-body-sm text-light-on-surface-variant">
+          L&#39;anglais donne souvent plus de résultats sur Alibaba et AliExpress. Pour 1688, <a href="https://translate.google.com/?sl=fr&amp;tl=zh-CN" target="_blank" rel="noopener noreferrer" class="underline text-primary-navy font-label">traduisez en chinois</a>, puis collez le résultat ici.
+        </p>
+      </section>
+
+      <!-- À relire (12) -->
+      <section class="bg-pure-white border border-border-subtle rounded-md p-gutter-lg flex flex-col gap-gutter-md">
+        <div class="flex items-start justify-between gap-gutter-sm">
+          <div class="flex flex-col gap-gutter-xs">
+            <h2 class="font-title text-title-md text-primary-navy">À relire (12)</h2>
+            <p class="font-body text-body-sm text-light-on-surface-variant">Derniers produits envoyés par l&#39;extension.</p>
+          </div>
+          <a href="../admin-imports-mobile/AdminImportsMobile.html" class="min-h-11 inline-flex items-center px-gutter-sm border border-border-subtle rounded-md font-label text-label-sm text-primary-navy shrink-0">Tous les imports</a>
+        </div>
+
+        <div class="divide-y divide-border-subtle">
+          <a href="../admin-detail-import-mobile/AdminDetailImportMobile.html" class="py-gutter-sm flex items-start gap-gutter-sm">
+            <img src="data:image/jpeg;base64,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" alt="Lampe solaire LED étanche 100 W" class="w-12 h-12 rounded object-cover border border-border-subtle shrink-0" data-stitch-original-src="93bf970beef0c79d===../../images/prod_led_lamp.jpg">
+            <div class="flex flex-col gap-gutter-xs min-w-0">
+              <span class="font-title text-body-lg text-primary-navy">Lampe solaire LED étanche 100 W</span>
+              <span class="font-body text-body-sm text-light-on-surface-variant tabular-nums">Alibaba · 4,50 USD · Patrick Mwamba · 29 déc. 2026</span>
+            </div>
+          </a>
+
+          <a href="../admin-detail-import-mobile/AdminDetailImportMobile.html" class="py-gutter-sm flex items-start gap-gutter-sm">
+            <img src="data:image/jpeg;base64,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" alt="Sac à dos ordinateur 15,6 pouces" class="w-12 h-12 rounded object-cover border border-border-subtle shrink-0" data-stitch-original-src="99f1564bd819ad0d===../../images/prod_handbag.jpg">
+            <div class="flex flex-col gap-gutter-xs min-w-0">
+              <span class="font-title text-body-lg text-primary-navy">Sac à dos ordinateur 15,6 pouces</span>
+              <span class="font-body text-body-sm text-light-on-surface-variant tabular-nums">AliExpress · 8,20 USD · Nadine Kabila · 29 déc. 2026</span>
+            </div>
+          </a>
+
+          <a href="../admin-detail-import-mobile/AdminDetailImportMobile.html" class="py-gutter-sm flex items-start gap-gutter-sm">
+            <div class="w-12 h-12 rounded bg-soft-gray border border-border-subtle flex items-center justify-center shrink-0 text-light-on-surface-variant">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">image_not_supported</span>
+            </div>
+            <div class="flex flex-col gap-gutter-xs min-w-0">
+              <span class="font-title text-body-lg text-primary-navy">太阳能户外庭院灯</span>
+              <span class="font-body text-body-sm text-light-on-surface-variant tabular-nums">1688 · 18,00 CNY · Wei Chen · 28 déc. 2026 · <strong class="font-label text-express-orange-text">Photo manquante</strong></span>
+            </div>
+          </a>
+
+          <a href="../admin-detail-import-mobile/AdminDetailImportMobile.html" class="py-gutter-sm flex items-start gap-gutter-sm">
+            <img src="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQEAYABgAAD//gA7Q1JFQVRPUjogZ2QtanBlZyB2MS4wICh1c2luZyBJSkcgSlBFRyB2ODApLCBxdWFsaXR5ID0gNzUK/9sAQwAIBgYHBgUIBwcHCQkICgwUDQwLCwwZEhMPFB0aHx4dGhwcICQuJyAiLCMcHCg3KSwwMTQ0NB8nOT04MjwuMzQy/9sAQwEJCQkMCwwYDQ0YMiEcITIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIy/8AAEQgAYABgAwEiAAIRAQMRAf/EAB8AAAEFAQEBAQEBAAAAAAAAAAABAgMEBQYHCAkKC//EALUQAAIBAwMCBAMFBQQEAAABfQECAwAEEQUSITFBBhNRYQcicRQygZGhCCNCscEVUtHwJDNicoIJChYXGBkaJSYnKCkqNDU2Nzg5OkNERUZHSElKU1RVVldYWVpjZGVmZ2hpanN0dXZ3eHl6g4SFhoeIiYqSk5SVlpeYmZqio6Slpqeoqaqys7S1tre4ubrCw8TFxsfIycrS09TV1tfY2drh4uPk5ebn6Onq8fLz9PX29/j5+v/EAB8BAAMBAQEBAQEBAQEAAAAAAAABAgMEBQYHCAkKC//EALURAAIBAgQEAwQHBQQEAAECdwABAgMRBAUhMQYSQVEHYXETIjKBCBRCkaGxwQkjM1LwFWJy0QoWJDThJfEXGBkaJicoKSo1Njc4OTpDREVGR0hJSlNUVVZXWFlaY2RlZmdoaWpzdHV2d3h5eoKDhIWGh4iJipKTlJWWl5iZmqKjpKWmp6ipqrKztLW2t7i5usLDxMXGx8jJytLT1NXW19jZ2uLj5OXm5+jp6vLz9PX29/j5+v/aAAwDAQACEQMRAD8A6dEqZVpVSpVWmIRVp4XinhaeFoC5HtNLtqXbS7aYiHbSFKn20hWgCuyVEy1bZeaiZaAKbpVd0q+y1A6UAW1XmpAtCrUgFIAC08CgCngUwG4rm9X8Z2WmT+TFGbllwXcOFjUEH+LueBwB3rL+J2uz6Zpttp9oT5t7uMgRhv8ALHGMdcEnqP7pHeuU8L+AdS8SeXf6xJJa6eyBolXG6Qdto/hGOckc8YBzmgZsr8R7wsqltMLZ+YDf09juro9M8aWN3hLwfZJMgbycxnIGOe2ST7DHXNXLXwT4cs4Xij0uFg67WMuXP1BJOD9MVh614B0+DF3ZTyWlnHlrqLczARhTlkGCSQMnaeD7UCO2IqNlrl/AmqNPYzaRcN/pFi2E3Hlo+2MnJ2nj0A211jCgCqy1C61bYVCwoAsAU8CgCngUAAFJNMtvbyTycJGpZvoKkArnPHl2bPwjeYUEzDyQScYLdD7nOPzoA818PQy+MfHsk8xLW+5pZegzECOMe52g49TXt1eZfDW70nSLS9a61K2glmkSNUlkVchFBzkn1kIwe6nrXp1ADaKhvL21sIDPdzpDGO7nGTjOB6ng8Dms6y8U6JqDulvqUJdASVkJjOACSQGxkAAk+lAHI+G7WWw8R2IDkPJG8c+ed3yliMn/AGlH5V6C1ebeGb6SXxTYwTEGVTIrHOckI1elEZoAiYVC1TsKiYUAWAKeBQBTgKAFArz/AOI+sOfI0e2DhgRPPMrDCjkKmPUk57YwOuePQRXlHxB32XiC5YsmLiDeo64JTywWHfBBIH0PagDgvEJa0ijEKjcgx+p5rrfAfxDuLfSp7K4ikuDGn7gk5EbAcA5P3Pp0x0544jV70XShzn5wDk/3u9XvDklnp1oZbmESId00kbD/AFhHCofbJB79T2oGb2paneXty97qUhYMgG5hhQOwwOwznAxk9+azLq4glmMthZkDlknmcJ3PKrx07E5/Oor64kv9KhlvrzzZFdgsAXqxJYs30DDAxgcVRVyepJPqTmgD0P4Uwma+1K6kLrJBGkOw4IwxJ6/8AHT1r1A15j8LLBnv7/UTkIkQgHy8MSd3X229P9qvTyKBEbVEwqYio2FAFzaKXaPWpdoo2A0AR/KO9cX8RfDp1jSPtlmpe/tFO2JACZkJGV9cjkj8RjJrtzEp61XmtYWByvP1oA+UrvdA7200bRlG2sjLtZGHBBHbkcjsaktrwfYzDvyyjHPcA5r6O1Pw1p2rReVfQefEG3BGY4BwRnGevJ/OsqD4caBbxSxQwSJDLjzIt5ZWxyMg5zigLnhxuvNVPmJCjABPSrmm2d3qt4lrZQPPM/RUHT3PYDnqeBXqb/CHw805lSW9jyc7EkG38iK6fSfDWnaLb+TYx+UCAGZfvPjONx6nqetAFrw/o0GgaNBYRMGZRukcADe56n+g9gK0sD1psdog/jc/U1J5KjuaAGFfemmP3qbywKCg9aAJd1Lmot1G6gCUmopDmgtTWOaAGEc0AUZ5pQaAGlaTFPJptAEiGpM1CDzTt3FADyaQmmFqQtQB/9k=" alt="Écouteurs sans fil Bluetooth" class="w-12 h-12 rounded object-cover border border-border-subtle shrink-0" data-stitch-original-src="4fc173f0520e5cbd===../../images/prod_headphones.jpg">
+            <div class="flex flex-col gap-gutter-xs min-w-0">
+              <span class="font-title text-body-lg text-primary-navy">Écouteurs sans fil Bluetooth</span>
+              <span class="font-body text-body-sm text-light-on-surface-variant tabular-nums">Alibaba · 3,10 USD · Patrick Mwamba · 28 déc. 2026</span>
+            </div>
+          </a>
+
+          <a href="../admin-detail-import-mobile/AdminDetailImportMobile.html" class="py-gutter-sm flex items-start gap-gutter-sm">
+            <img src="data:image/jpeg;base64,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" alt="Mixeur portable USB" class="w-12 h-12 rounded object-cover border border-border-subtle shrink-0" data-stitch-original-src="08d7d6b57df2198f===../../images/prod_blender.jpg">
+            <div class="flex flex-col gap-gutter-xs min-w-0">
+              <span class="font-title text-body-lg text-primary-navy">Mixeur portable USB</span>
+              <span class="font-body text-body-sm text-light-on-surface-variant tabular-nums">1688 · 32,00 CNY · Wei Chen · 27 déc. 2026</span>
+            </div>
+          </a>
+        </div>
+      </section>
+
+      <!-- Importer un produit -->
+      <section class="bg-pure-white border border-border-subtle rounded-md p-gutter-lg flex flex-col gap-gutter-md">
+        <h2 class="font-title text-title-md text-primary-navy">Importer un produit</h2>
+        <ol class="flex flex-col gap-gutter-sm">
+          <li class="flex items-start gap-gutter-sm">
+            <span class="w-7 h-7 rounded-full bg-primary-navy-container text-on-primary-navy-container font-label text-label-sm flex items-center justify-center shrink-0">1</span>
+            <span class="font-body text-body-sm text-dark-text">Cherchez, puis ouvrez la fiche du produit choisi.</span>
+          </li>
+          <li class="flex items-start gap-gutter-sm">
+            <span class="w-7 h-7 rounded-full bg-primary-navy-container text-on-primary-navy-container font-label text-label-sm flex items-center justify-center shrink-0">2</span>
+            <span class="font-body text-body-sm text-dark-text">Cliquez sur l&#39;extension « Chine Express Import », puis sur « Importer ».</span>
+          </li>
+          <li class="flex items-start gap-gutter-sm">
+            <span class="w-7 h-7 rounded-full bg-primary-navy-container text-on-primary-navy-container font-label text-label-sm flex items-center justify-center shrink-0">3</span>
+            <span class="font-body text-body-sm text-dark-text">Revenez ici pour le relire et l&#39;ajouter au catalogue.</span>
+          </li>
+        </ol>
+        <p class="font-body text-body-sm text-light-on-surface-variant border-t border-border-subtle pt-gutter-sm">
+          L&#39;extension s&#39;utilise dans Chrome, sur ordinateur.
+        </p>
+      </section>
+    </main>
+  </div>
+
+
+</body></html>

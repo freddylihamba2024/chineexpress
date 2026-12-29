@@ -1,0 +1,131 @@
+<?php
+
+namespace Tests\integration;
+
+use App\Modules\Notifications\Models\NotificationModel;
+use App\Modules\Products\Services\ProductService;
+use App\Modules\Products\Services\VariantService;
+use App\Modules\Quotations\Services\InquiryEmailService;
+use App\Modules\Quotations\Services\InquiryService;
+use App\Modules\Users\Enums\Role;
+use App\Modules\Users\Services\AccountService;
+use CodeIgniter\Test\CIUnitTestCase;
+
+/**
+ * E-mail envoyé à l'équipe quand un client soumet une demande.
+ * Nécessite une base MySQL de test migrée ; ignoré sinon. Chaque test est annulé à la fin.
+ *
+ * @internal
+ */
+final class InquiryEmailTest extends CIUnitTestCase
+{
+    protected function setUp(): void
+    {
+        parent::setUp();
+
+        if (config('Database')->tests['DBDriver'] !== 'MySQLi') {
+            $this->markTestSkipped('Aucune base MySQL de test configurée.');
+        }
+
+        db_connect()->transBegin();
+    }
+
+    protected function tearDown(): void
+    {
+        if (config('Database')->tests['DBDriver'] === 'MySQLi') {
+            db_connect()->transRollback();
+        }
+
+        parent::tearDown();
+    }
+
+    public function testOnlyTeamMembersWithAnAddressReceiveTheEmail(): void
+    {
+        $this->member(Role::SuperAdmin, '+243999000001', 'equipe@example.com');
+        $this->member(Role::SuperAdmin, '+243999000002', null);
+        $this->member(Role::ChinaPartner, '+243999000003', 'partenaire@example.com');
+        $id = $this->submit([$this->line(['product_name' => 'Sac'])]);
+
+        $queued = array_values(array_filter(
+            model(NotificationModel::class)->queued(100),
+            static fn (array $row): bool => str_contains((string) $row['data'], 'inquiry_submitted') && json_decode($row['data'], true)['id'] === $id,
+        ));
+        $emails = array_column($queued, 'email');
+        $this->assertContains('equipe@example.com', $emails);
+        $this->assertNotContains('partenaire@example.com', $emails);
+        $this->assertNotContains('client@example.com', $emails);
+        $this->assertNotContains(null, $emails);
+    }
+
+    public function testEmailShowsProductDetailsAndTierPrice(): void
+    {
+        $admin     = $this->member(Role::SuperAdmin, '+243999000001', null);
+        $productId = ProductService::create()->add([
+            'name' => 'Lampe solaire', 'sku' => 'LAMPE-1', 'brand' => 'Soleil', 'category_id' => null, 'short_description' => 'Lampe étanche', 'description' => null,
+        ], $admin);
+        $variantId = VariantService::create()->add($productId, [
+            'name' => 'Noire', 'sku' => 'LAMPE-1-N', 'attributes' => ['Couleur' => 'Noir'], 'indicative_price' => '10', 'minimum_order_quantity' => 1, 'weight_kg' => '0.350', 'is_active' => true,
+        ]);
+        VariantService::create()->setPriceTiers($variantId, [['min_quantity' => 50, 'unit_price' => '8.50'], ['min_quantity' => 500, 'unit_price' => '7']]);
+        db_connect()->table('products')->where('id', $productId)->update(['publication_status' => 'published']);
+
+        $email = InquiryEmailService::create()->submitted($this->submit([
+            $this->line(['product_id' => $productId, 'variant_id' => $variantId, 'quantity' => 100]),
+            $this->line(['product_name' => 'Tissu', 'note' => 'Bleu <b>ciel</b>']),
+        ]));
+
+        // 100 unités : palier de 50 atteint, celui de 500 non.
+        foreach (['8,50', '850,00', 'LAMPE-1-N', 'Soleil', 'Couleur', 'Noir', '35', 'Lampe étanche', '1 produit sans prix'] as $expected) {
+            $this->assertStringContainsString($expected, str_replace("\u{00A0}", ' ', $email->html));
+        }
+
+        $this->assertStringContainsString('Bleu &lt;b&gt;ciel&lt;/b&gt;', $email->html);
+        $this->assertStringNotContainsString('<b>ciel', $email->html);
+        $this->assertStringContainsString("850,00 USD", $email->text);
+    }
+
+    public function testCustomerReceivesOneConfirmationWithoutTeamLink(): void
+    {
+        $id     = $this->submit([$this->line(['product_name' => 'Sac'])]);
+        $queued = array_filter(
+            model(NotificationModel::class)->queued(100),
+            static fn (array $row): bool => str_contains((string) $row['data'], 'inquiry_received') && json_decode($row['data'], true)['id'] === $id,
+        );
+        $this->assertSame(['client@example.com'], array_values(array_column($queued, 'email')));
+
+        $email = InquiryEmailService::create()->received($id);
+        $this->assertStringContainsString("/compte/demandes/{$id}", $email->html);
+        $this->assertStringContainsString('Votre demande est bien reçue', $email->html);
+
+        foreach ([$email->html, $email->text] as $content) {
+            $this->assertStringNotContainsString('/admin/', $content);
+            $this->assertStringNotContainsString('non vérifié', $content);
+        }
+    }
+
+    /** @param list<array<string, mixed>> $items */
+    private function submit(array $items): int
+    {
+        $customer = $this->member(Role::Customer, '+243999000009', 'client@example.com');
+
+        return InquiryService::create()->submit($customer, ['title' => null, 'message' => 'Bonjour', 'preferred_currency' => null, 'destination_address_id' => null], $items);
+    }
+
+    /**
+     * @param array<string, mixed> $values
+     *
+     * @return array<string, mixed>
+     */
+    private function line(array $values): array
+    {
+        return $values + ['product_id' => null, 'variant_id' => null, 'product_name' => null, 'reference_url' => null, 'quantity' => 2, 'specifications' => null, 'note' => null];
+    }
+
+    private function member(Role $role, string $phone, ?string $email): int
+    {
+        return AccountService::create()->open([
+            'first_name'   => 'Test', 'last_name' => 'Equipe', 'phone' => $phone, 'email' => $email, 'password' => 'motdepasse',
+            'account_type' => $role->isStaff() ? 'staff' : 'individual',
+        ], [$role]);
+    }
+}

@@ -1,0 +1,198 @@
+<!DOCTYPE html><html lang="fr"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>45. Administration — Vérification du fichier CSV (Mobile) | Chine Express RDC</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="867c0532fcff3665===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary-navy': '#142D50',
+        'on-primary-navy': '#FFFFFF',
+        'primary-navy-container': '#ECF0FF',
+        'on-primary-navy-container': '#001B3D',
+        'primary-navy-hover': '#183154',
+        'express-orange': '#F26A38',
+        'on-express-orange': '#172033',
+        'express-orange-container': '#FFEDE8',
+        'on-express-orange-container': '#832700',
+        'express-orange-text': '#AA3703',
+        'gold-accent': '#E5AD36',
+        'on-gold-accent': '#172033',
+        'gold-container': '#FFEFD7',
+        'on-gold-container': '#412D00',
+        'success-green': '#24966C',
+        'on-success-green': '#002114',
+        'success-container': '#BEFFDC',
+        'on-success-container': '#002114',
+        'pure-white': '#FFFFFF',
+        'soft-gray': '#F3F5F8',
+        'dark-text': '#172033',
+        'secondary-text': '#697386',
+        'border-subtle': '#E5EAF1',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFDAD6',
+        'on-error-container': '#410002',
+        'light-primary': '#142D50',
+        'light-on-primary': '#FFFFFF',
+        'light-surface': '#F3F5F8',
+        'light-on-surface': '#172033',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F3F5F8',
+        'light-surface-container': '#EBF1FF',
+        'light-on-surface-variant': '#677184',
+        'light-outline': '#E5EAF1',
+        'light-outline-variant': '#D9E3F9',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'gutter-2xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+        'page-margin-mobile': '16px',
+      },
+      fontFamily: {
+        'display': ['"Manrope"', 'sans-serif'],
+        'headline': ['"Manrope"', 'sans-serif'],
+        'title': ['"Manrope"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['44px', { lineHeight: '52px', letterSpacing: '-0.75px', fontWeight: '800' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '800' }],
+        'headline-lg': ['32px', { lineHeight: '40px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-sm': ['20px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@600;700;800&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; }</style>
+</head>
+<body class="bg-light-surface text-dark-text font-body">
+  <div class="min-h-screen flex flex-col max-w-md mx-auto bg-light-surface">
+    <header class="sticky top-0 z-40 bg-primary-navy text-on-primary-navy px-page-margin-mobile py-gutter-sm flex items-center justify-between">
+      <button type="button" class="min-h-11 inline-flex items-center gap-gutter-xs font-label text-label-md text-pure-white">
+        <span class="material-symbols-outlined text-title-md" aria-hidden="true">menu</span>
+        <span>Menu</span>
+      </button>
+      <span class="font-display text-title-md text-pure-white">Administration</span>
+      <a href="#notifications" aria-label="Notifications" class="min-h-11 w-11 inline-flex items-center justify-center text-pure-white">
+        <span class="material-symbols-outlined text-title-md" aria-hidden="true">notifications</span>
+      </a>
+    </header>
+
+    <main class="flex-1 px-page-margin-mobile py-gutter-md flex flex-col gap-gutter-md">
+      <a href="../admin-importer-csv-mobile/AdminImporterCsvMobile.html" class="inline-flex items-center gap-gutter-xs font-label text-label-md text-primary-navy self-start min-h-11">
+        <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_back</span>
+        <span>Retour à l&#39;import</span>
+      </a>
+
+      <section class="bg-pure-white border border-border-subtle rounded-md p-gutter-lg flex flex-col gap-gutter-xs">
+        <div class="flex flex-wrap items-center justify-between gap-gutter-xs">
+          <h1 data-design-text-token="headline-md" class="font-headline text-title-lg text-primary-navy">45. Administration — Vérification du fichier CSV</h1>
+          <span class="px-gutter-sm py-gutter-xs rounded-full bg-gold-container text-on-gold-container font-label text-label-sm">Vérification requise</span>
+        </div>
+        <p class="font-body text-body-sm text-light-on-surface-variant">catalogue_solaire_dec2026.csv · 48 lignes</p>
+      </section>
+
+      <section class="bg-pure-white border border-border-subtle rounded-md p-gutter-lg flex flex-col gap-gutter-xs">
+        <h2 class="font-title text-title-md text-primary-navy">Résumé</h2>
+        <div class="flex justify-between text-body-sm"><span class="text-light-on-surface-variant">Total lignes</span><span class="tabular-nums font-semibold text-primary-navy">48</span></div>
+        <div class="flex justify-between text-body-sm"><span class="text-light-on-surface-variant">Lignes valides</span><span class="tabular-nums font-semibold text-on-success-container">45</span></div>
+        <div class="flex justify-between text-body-sm"><span class="text-light-on-surface-variant">Lignes avec erreur</span><span class="tabular-nums font-semibold text-error">3</span></div>
+      </section>
+
+      <section class="bg-pure-white border border-border-subtle rounded-md p-gutter-lg flex flex-col gap-gutter-sm">
+        <h2 class="font-title text-title-md text-primary-navy">Aperçu des lignes</h2>
+        <div class="flex flex-col gap-gutter-xs">
+          <label for="m-verif-filtre" class="font-label text-label-sm text-dark-text">Afficher</label>
+          <select id="m-verif-filtre" class="min-h-11 rounded-md border-border-subtle font-body text-body-md px-gutter-md">
+            <option>Toutes les lignes (48)</option>
+            <option>Lignes en erreur (3)</option>
+            <option>Lignes valides (45)</option>
+          </select>
+        </div>
+
+        <div class="divide-y divide-border-subtle">
+          <div class="py-gutter-sm flex flex-col gap-gutter-xs">
+            <div class="flex items-center justify-between gap-gutter-sm">
+              <span class="font-title text-title-md text-primary-navy">Ligne 1 · Kit Solaire 200W</span>
+              <span class="px-gutter-sm py-gutter-xs rounded-full bg-success-container text-on-success-container font-label text-label-sm">Valide</span>
+            </div>
+            <span class="font-body text-body-sm text-light-on-surface-variant tabular-nums">680,00 CNY · 8,5 kg · MOQ 5</span>
+          </div>
+
+          <div class="py-gutter-sm flex flex-col gap-gutter-xs">
+            <div class="flex items-center justify-between gap-gutter-sm">
+              <span class="font-title text-title-md text-primary-navy">Ligne 2 · Lampe Solaire 100W</span>
+              <span class="px-gutter-sm py-gutter-xs rounded-full bg-error text-on-error font-label text-label-sm">Erreur</span>
+            </div>
+            <span class="font-body text-body-sm text-error">Prix fournisseur (CNY) manquant</span>
+          </div>
+
+          <div class="py-gutter-sm flex flex-col gap-gutter-xs">
+            <div class="flex items-center justify-between gap-gutter-sm">
+              <span class="font-title text-title-md text-primary-navy">Ligne 3 · Onduleur 3000W</span>
+              <span class="px-gutter-sm py-gutter-xs rounded-full bg-error text-on-error font-label text-label-sm">Erreur</span>
+            </div>
+            <span class="font-body text-body-sm text-error">Poids estimé (kg) invalide : « NC »</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="bg-pure-white border border-border-subtle rounded-md p-gutter-lg flex flex-col gap-gutter-sm">
+        <a href="../admin-publier-produits-mobile/AdminPublierProduitsMobile.html" class="min-h-11 w-full inline-flex items-center justify-center bg-express-orange text-on-express-orange font-label text-label-md rounded-md">Importer les 45 lignes valides</a>
+        <button type="button" class="min-h-11 w-full border border-border-subtle bg-pure-white text-primary-navy font-label text-label-md rounded-md">Télécharger les erreurs (CSV)</button>
+        <button type="button" class="min-h-11 w-full border border-border-subtle bg-pure-white text-error font-label text-label-md rounded-md">Annuler l&#39;import</button>
+      </section>
+    </main>
+  </div>
+
+
+</body></html>

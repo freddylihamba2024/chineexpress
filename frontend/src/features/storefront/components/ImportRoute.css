@@ -1,0 +1,186 @@
+/*
+ * Trajet animé Chine → RDC. Tout suit une seule boucle de 20 s (CYCLE dans ImportRoute.tsx) :
+ * 0-14 % devis, 14-28 % achat, 28-42 % préparation, 42-84 % transport, 84-100 % livraison.
+ * Sans les animations (mouvement réduit), l'image fixe montre tout le trajet.
+ */
+.import-route [data-move] {
+  offset-rotate: auto;
+  offset-distance: 50%;
+}
+
+.import-route [data-trace] {
+  stroke-dasharray: 1;
+}
+
+.import-route :is([data-box='devis'], [data-pulse], [data-current]) {
+  opacity: 0;
+}
+
+.import-route :is([data-box], [data-pulse]) {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .import-route [data-anim] {
+    animation: 20s linear infinite;
+  }
+
+  .import-route[data-paused='true'] [data-anim] {
+    animation-play-state: paused;
+  }
+
+  .import-route [data-move='avion'] { animation-name: ir-avion; }
+  .import-route [data-move='bateau'] { animation-name: ir-bateau; }
+  .import-route [data-trace='avion'] { animation-name: ir-trace-avion; }
+  .import-route [data-trace='bateau'] { animation-name: ir-trace-bateau; }
+  .import-route [data-box='devis'] { animation-name: ir-devis; }
+  .import-route [data-box='depart'] { animation-name: ir-colis-depart; }
+  .import-route [data-box='arrivee'] { animation-name: ir-colis-arrivee; }
+  .import-route [data-pulse='depart'] { animation-name: ir-onde-depart; }
+  .import-route [data-pulse='arrivee'] { animation-name: ir-onde-arrivee; }
+  .import-route [data-step='1'] { animation-name: ir-etape-1; }
+  .import-route [data-step='2'] { animation-name: ir-etape-2; }
+  .import-route [data-step='3'] { animation-name: ir-etape-3; }
+  .import-route [data-step='4'] { animation-name: ir-etape-4; }
+  .import-route [data-step='5'] { animation-name: ir-etape-5; }
+  .import-route [data-current='1'] { animation-name: ir-en-cours-1; }
+  .import-route [data-current='2'] { animation-name: ir-en-cours-2; }
+  .import-route [data-current='3'] { animation-name: ir-en-cours-3; }
+  .import-route [data-current='4'] { animation-name: ir-en-cours-4; }
+  .import-route [data-current='5'] { animation-name: ir-en-cours-5; }
+}
+
+@keyframes ir-avion {
+  0%, 41% { offset-distance: 0%; opacity: 0; }
+  42% { offset-distance: 0%; opacity: 1; animation-timing-function: ease-in-out; }
+  66% { offset-distance: 100%; opacity: 1; }
+  68%, 100% { offset-distance: 100%; opacity: 0; }
+}
+
+@keyframes ir-trace-avion {
+  0%, 42% { stroke-dashoffset: 1; opacity: 1; animation-timing-function: ease-in-out; }
+  66%, 97% { stroke-dashoffset: 0; opacity: 1; }
+  100% { stroke-dashoffset: 0; opacity: 0; }
+}
+
+@keyframes ir-bateau {
+  0%, 41% { offset-distance: 0%; opacity: 0; }
+  42% { offset-distance: 0%; opacity: 1; animation-timing-function: ease-in-out; }
+  84% { offset-distance: 100%; opacity: 1; }
+  86%, 100% { offset-distance: 100%; opacity: 0; }
+}
+
+@keyframes ir-trace-bateau {
+  0%, 42% { stroke-dashoffset: 1; opacity: 1; animation-timing-function: ease-in-out; }
+  84%, 97% { stroke-dashoffset: 0; opacity: 1; }
+  100% { stroke-dashoffset: 0; opacity: 0; }
+}
+
+@keyframes ir-devis {
+  0% { transform: scale(0); opacity: 1; }
+  2% { transform: scale(1.2); }
+  4%, 13% { transform: scale(1); opacity: 1; }
+  15%, 100% { transform: scale(0); opacity: 1; }
+}
+
+@keyframes ir-colis-depart {
+  0%, 14% { transform: scale(0); }
+  16% { transform: scale(1.2); }
+  18%, 29% { transform: scale(1); }
+  32% { transform: scale(1.35); }
+  35%, 41% { transform: scale(1); }
+  43%, 100% { transform: scale(0); }
+}
+
+@keyframes ir-colis-arrivee {
+  0%, 83% { transform: scale(0); opacity: 1; }
+  86% { transform: scale(1.25); }
+  88%, 97% { transform: scale(1); opacity: 1; }
+  100% { transform: scale(1); opacity: 0; }
+}
+
+@keyframes ir-onde-depart {
+  0%, 13.99% { transform: scale(0.3); opacity: 0; }
+  14% { transform: scale(0.3); opacity: 0.9; }
+  24% { transform: scale(1); opacity: 0; }
+  24.01%, 29.99% { transform: scale(0.3); opacity: 0; }
+  30% { transform: scale(0.3); opacity: 0.9; }
+  40%, 100% { transform: scale(1); opacity: 0; }
+}
+
+@keyframes ir-onde-arrivee {
+  0% { transform: scale(0.3); opacity: 0.9; }
+  10% { transform: scale(1); opacity: 0; }
+  10.01%, 65.99% { transform: scale(0.3); opacity: 0; }
+  66% { transform: scale(0.3); opacity: 0.9; }
+  76% { transform: scale(1); opacity: 0; }
+  76.01%, 83.99% { transform: scale(0.3); opacity: 0; }
+  84% { transform: scale(0.3); opacity: 0.9; }
+  94%, 100% { transform: scale(1); opacity: 0; }
+}
+
+/* Une étape atteinte reste cochée jusqu'à la fin de la boucle. */
+@keyframes ir-etape-1 {
+  0%, 98% { opacity: 1; }
+  100% { opacity: 0; }
+}
+
+@keyframes ir-etape-2 {
+  0%, 13% { opacity: 0; }
+  15%, 98% { opacity: 1; }
+  100% { opacity: 0; }
+}
+
+@keyframes ir-etape-3 {
+  0%, 27% { opacity: 0; }
+  29%, 98% { opacity: 1; }
+  100% { opacity: 0; }
+}
+
+@keyframes ir-etape-4 {
+  0%, 41% { opacity: 0; }
+  43%, 98% { opacity: 1; }
+  100% { opacity: 0; }
+}
+
+@keyframes ir-etape-5 {
+  0%, 83% { opacity: 0; }
+  85%, 98% { opacity: 1; }
+  100% { opacity: 0; }
+}
+
+/* Le cadre blanc ne suit que l'étape en cours. */
+@keyframes ir-en-cours-1 {
+  0% { opacity: 1; }
+  13% { opacity: 1; }
+  15%, 100% { opacity: 0; }
+}
+
+@keyframes ir-en-cours-2 {
+  0%, 13% { opacity: 0; }
+  15% { opacity: 1; }
+  27% { opacity: 1; }
+  29%, 100% { opacity: 0; }
+}
+
+@keyframes ir-en-cours-3 {
+  0%, 27% { opacity: 0; }
+  29% { opacity: 1; }
+  41% { opacity: 1; }
+  43%, 100% { opacity: 0; }
+}
+
+@keyframes ir-en-cours-4 {
+  0%, 41% { opacity: 0; }
+  43% { opacity: 1; }
+  83% { opacity: 1; }
+  85%, 100% { opacity: 0; }
+}
+
+@keyframes ir-en-cours-5 {
+  0%, 83% { opacity: 0; }
+  85% { opacity: 1; }
+  98% { opacity: 1; }
+  100% { opacity: 0; }
+}

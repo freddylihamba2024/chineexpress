@@ -1,0 +1,18 @@
+@import 'tailwindcss';
+@import '@fontsource-variable/inter';
+@import './tokens.css';
+
+@layer base {
+  body {
+    @apply bg-light-surface text-light-on-surface font-body text-body-md antialiased;
+  }
+
+  /* La page ne défile pas derrière un panneau ouvert. */
+  html:has(dialog[open]) {
+    overflow: hidden;
+  }
+
+  button:not(:disabled) {
+    cursor: pointer;
+  }
+}

@@ -1,0 +1,234 @@
+<!DOCTYPE html><html lang="fr"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Suivi Commande Mobile — Chine Express RDC</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="867c0532fcff3665===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary-navy': '#142D50',
+        'on-primary-navy': '#FFFFFF',
+        'primary-navy-container': '#ECF0FF',
+        'on-primary-navy-container': '#001B3D',
+        'primary-navy-hover': '#183154',
+        'express-orange': '#F26A38',
+        'on-express-orange': '#172033',
+        'express-orange-container': '#FFEDE8',
+        'on-express-orange-container': '#832700',
+        'express-orange-text': '#AA3703',
+        'gold-accent': '#E5AD36',
+        'on-gold-accent': '#172033',
+        'gold-container': '#FFEFD7',
+        'on-gold-container': '#412D00',
+        'success-green': '#24966C',
+        'on-success-green': '#002114',
+        'success-container': '#BEFFDC',
+        'on-success-container': '#002114',
+        'pure-white': '#FFFFFF',
+        'soft-gray': '#F3F5F8',
+        'dark-text': '#172033',
+        'secondary-text': '#697386',
+        'border-subtle': '#E5EAF1',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFDAD6',
+        'on-error-container': '#410002',
+        'light-primary': '#142D50',
+        'light-on-primary': '#FFFFFF',
+        'light-surface': '#F3F5F8',
+        'light-on-surface': '#172033',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F3F5F8',
+        'light-surface-container': '#EBF1FF',
+        'light-on-surface-variant': '#677184',
+        'light-outline': '#E5EAF1',
+        'light-outline-variant': '#D9E3F9',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'gutter-2xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+        'page-margin-mobile': '16px',
+      },
+      fontFamily: {
+        'display': ['"Manrope"', 'sans-serif'],
+        'headline': ['"Manrope"', 'sans-serif'],
+        'title': ['"Manrope"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['44px', { lineHeight: '52px', letterSpacing: '-0.75px', fontWeight: '800' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '800' }],
+        'headline-lg': ['32px', { lineHeight: '40px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-sm': ['20px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@600;700;800&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; }</style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body">
+  <div class="min-h-screen flex flex-col max-w-md mx-auto bg-light-surface">
+
+    <header class="sticky top-0 z-40 bg-pure-white border-b border-border-subtle px-page-margin-mobile py-gutter-md flex items-center justify-between gap-gutter-sm">
+      <div class="flex items-center gap-gutter-sm min-w-0">
+        <a href="#commandes" aria-label="Retour aux commandes" class="text-primary-navy flex items-center">
+          <span class="material-symbols-outlined text-headline-sm" aria-hidden="true">arrow_back</span>
+        </a>
+        <h1 data-design-text-token="title-lg" class="font-headline text-title-lg text-primary-navy truncate">Suivi #CE-2026-412</h1>
+      </div>
+      <span class="px-gutter-sm py-gutter-xs rounded bg-primary-navy-container text-on-primary-navy-container font-label text-label-sm shrink-0">Fret Aérien</span>
+    </header>
+
+    <main class="flex-1 pb-24 px-page-margin-mobile py-gutter-md flex flex-col gap-gutter-md">
+      <!-- Route summary -->
+      <section class="bg-primary-navy text-on-primary-navy rounded-md p-gutter-lg flex flex-col gap-gutter-sm">
+        <div class="flex items-center justify-between">
+          <span class="font-title text-title-md">Guangzhou (CN)</span>
+          <span class="material-symbols-outlined text-express-orange" aria-hidden="true">flight_takeoff</span>
+          <span class="font-title text-title-md">Kinshasa (RDC)</span>
+        </div>
+        <div class="flex items-center justify-between text-body-sm text-primary-navy-container">
+          <span>Arrivée estimée : 2 janv. 2027</span>
+          <span class="tabular-nums">3 colis · 14,5 kg</span>
+        </div>
+      </section>
+
+      <!-- Timeline -->
+      <section class="bg-pure-white border border-border-subtle rounded-md p-gutter-lg flex flex-col gap-gutter-md">
+        <h2 class="font-title text-title-lg text-primary-navy">Progression de l&#39;expédition</h2>
+
+        <div class="flex gap-gutter-md">
+          <div class="flex flex-col items-center">
+            <span class="w-6 h-6 rounded-full bg-success-green text-pure-white flex items-center justify-center"><span class="material-symbols-outlined text-body-sm" aria-hidden="true">check</span></span>
+            <div class="w-0.5 flex-1 bg-success-green my-1"></div>
+          </div>
+          <div class="pb-gutter-md flex flex-col">
+            <span class="font-title text-title-md text-dark-text">Devis validé &amp; commande confirmée</span>
+            <span class="font-body text-body-sm text-light-on-surface-variant">21 déc. 2026 · Kinshasa</span>
+          </div>
+        </div>
+
+        <div class="flex gap-gutter-md">
+          <div class="flex flex-col items-center">
+            <span class="w-6 h-6 rounded-full bg-success-green text-pure-white flex items-center justify-center"><span class="material-symbols-outlined text-body-sm" aria-hidden="true">check</span></span>
+            <div class="w-0.5 flex-1 bg-success-green my-1"></div>
+          </div>
+          <div class="pb-gutter-md flex flex-col">
+            <span class="font-title text-title-md text-dark-text">Achat fournisseur &amp; réception Chine</span>
+            <span class="font-body text-body-sm text-light-on-surface-variant">23 déc. 2026 · Entrepôt Guangzhou</span>
+          </div>
+        </div>
+
+        <div class="flex gap-gutter-md">
+          <div class="flex flex-col items-center">
+            <span class="w-6 h-6 rounded-full bg-success-green text-pure-white flex items-center justify-center"><span class="material-symbols-outlined text-body-sm" aria-hidden="true">check</span></span>
+            <div class="w-0.5 flex-1 bg-express-orange my-1"></div>
+          </div>
+          <div class="pb-gutter-md flex flex-col">
+            <span class="font-title text-title-md text-dark-text">Contrôle qualité &amp; emballage validés</span>
+            <span class="font-body text-body-sm text-light-on-surface-variant">25 déc. 2026 · Pesée finale : 14,5 kg</span>
+          </div>
+        </div>
+
+        <div class="flex gap-gutter-md">
+          <div class="flex flex-col items-center">
+            <span class="w-6 h-6 rounded-full bg-express-orange text-on-express-orange flex items-center justify-center"><span class="material-symbols-outlined text-body-sm" aria-hidden="true">flight</span></span>
+            <div class="w-0.5 flex-1 bg-border-subtle my-1"></div>
+          </div>
+          <div class="pb-gutter-md flex flex-col">
+            <span class="font-title text-title-md text-express-orange-text">En transit aérien international</span>
+            <span class="font-body text-body-sm text-light-on-surface-variant">27 déc. 2026 · Vol cargo en route vers N&#39;djili</span>
+          </div>
+        </div>
+
+        <div class="flex gap-gutter-md">
+          <div class="flex flex-col items-center">
+            <span class="w-6 h-6 rounded-full bg-soft-gray border border-border-subtle text-light-on-surface-variant flex items-center justify-center font-label text-label-sm">5</span>
+            <div class="w-0.5 flex-1 bg-border-subtle my-1"></div>
+          </div>
+          <div class="pb-gutter-md flex flex-col">
+            <span class="font-title text-title-md text-light-on-surface-variant">Dédouanement &amp; arrivée Kinshasa</span>
+            <span class="font-body text-body-sm text-light-on-surface-variant">À venir</span>
+          </div>
+        </div>
+
+        <div class="flex gap-gutter-md">
+          <div class="flex flex-col items-center">
+            <span class="w-6 h-6 rounded-full bg-soft-gray border border-border-subtle text-light-on-surface-variant flex items-center justify-center font-label text-label-sm">6</span>
+          </div>
+          <div class="flex flex-col">
+            <span class="font-title text-title-md text-light-on-surface-variant">Livraison finale client (Gombe)</span>
+            <span class="font-body text-body-sm text-light-on-surface-variant">À venir</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Support WhatsApp -->
+      <section class="bg-pure-white border border-border-subtle rounded-md p-gutter-md flex items-center justify-between gap-gutter-sm">
+        <div class="flex flex-col">
+          <span class="font-title text-title-md text-primary-navy">Besoin d&#39;une mise à jour ?</span>
+          <span class="font-body text-body-sm text-light-on-surface-variant">Support logistique +243 81 000 0000</span>
+        </div>
+        <button type="button" class="bg-success-green text-on-success-green font-label text-label-md px-gutter-md py-gutter-sm rounded shrink-0">WhatsApp</button>
+      </section>
+    </main>
+
+    <nav aria-label="Navigation mobile" class="fixed bottom-0 inset-x-0 z-40 max-w-md mx-auto bg-pure-white border-t border-border-subtle px-gutter-xs py-gutter-xs grid grid-cols-5 items-center">
+      <a href="#accueil" class="min-w-0 flex flex-col items-center gap-gutter-xs py-gutter-xs text-light-on-surface-variant"><span class="material-symbols-outlined text-headline-sm" aria-hidden="true">home</span><span class="font-label text-label-sm">Accueil</span></a>
+      <a href="#categories" class="min-w-0 flex flex-col items-center gap-gutter-xs py-gutter-xs text-light-on-surface-variant"><span class="material-symbols-outlined text-headline-sm" aria-hidden="true">grid_view</span><span class="font-label text-label-sm">Catégories</span></a>
+      <a href="#panier" class="min-w-0 relative flex flex-col items-center gap-gutter-xs py-gutter-xs text-light-on-surface-variant"><span class="material-symbols-outlined text-headline-sm" aria-hidden="true">shopping_cart</span><span class="absolute top-0 right-3 min-w-5 h-5 px-1 rounded-full bg-express-orange text-on-express-orange font-label text-label-sm flex items-center justify-center tabular-nums">3</span><span class="font-label text-label-sm">Panier</span></a>
+      <a href="#commandes" class="min-w-0 flex flex-col items-center gap-gutter-xs py-gutter-xs text-express-orange-text"><span class="material-symbols-outlined text-headline-sm" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">local_shipping</span><span class="font-label text-label-sm">Commandes</span></a>
+      <a href="#profil" class="min-w-0 flex flex-col items-center gap-gutter-xs py-gutter-xs text-light-on-surface-variant"><span class="material-symbols-outlined text-headline-sm" aria-hidden="true">person</span><span class="font-label text-label-sm">Profil</span></a>
+    </nav>
+  </div>
+
+
+</body></html>

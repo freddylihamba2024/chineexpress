@@ -1,0 +1,199 @@
+<!DOCTYPE html><html lang="fr"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Administration — Groupage | Chine Express RDC</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="867c0532fcff3665===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary-navy': '#142D50',
+        'on-primary-navy': '#FFFFFF',
+        'primary-navy-container': '#ECF0FF',
+        'on-primary-navy-container': '#001B3D',
+        'primary-navy-hover': '#183154',
+        'express-orange': '#F26A38',
+        'on-express-orange': '#172033',
+        'express-orange-container': '#FFEDE8',
+        'on-express-orange-container': '#832700',
+        'express-orange-text': '#AA3703',
+        'gold-accent': '#E5AD36',
+        'on-gold-accent': '#172033',
+        'gold-container': '#FFEFD7',
+        'on-gold-container': '#412D00',
+        'success-green': '#24966C',
+        'on-success-green': '#002114',
+        'success-container': '#BEFFDC',
+        'on-success-container': '#002114',
+        'pure-white': '#FFFFFF',
+        'soft-gray': '#F3F5F8',
+        'dark-text': '#172033',
+        'secondary-text': '#697386',
+        'border-subtle': '#E5EAF1',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFDAD6',
+        'on-error-container': '#410002',
+        'light-primary': '#142D50',
+        'light-on-primary': '#FFFFFF',
+        'light-surface': '#F3F5F8',
+        'light-on-surface': '#172033',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F3F5F8',
+        'light-surface-container': '#EBF1FF',
+        'light-on-surface-variant': '#677184',
+        'light-outline': '#E5EAF1',
+        'light-outline-variant': '#D9E3F9',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'gutter-2xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+        'page-margin-mobile': '16px',
+      },
+      fontFamily: {
+        'display': ['"Manrope"', 'sans-serif'],
+        'headline': ['"Manrope"', 'sans-serif'],
+        'title': ['"Manrope"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['44px', { lineHeight: '52px', letterSpacing: '-0.75px', fontWeight: '800' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '800' }],
+        'headline-lg': ['32px', { lineHeight: '40px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-sm': ['20px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@600;700;800&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; }</style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body">
+  <div class="min-h-screen flex flex-col lg:flex-row">
+    <aside class="w-full lg:w-64 bg-primary-navy text-on-primary-navy shrink-0 flex flex-col justify-between p-gutter-lg lg:min-h-screen">
+      <div class="flex flex-col gap-gutter-lg">
+        <div class="flex items-center gap-gutter-md pb-gutter-md border-b border-primary-navy-container/20">
+          <div class="w-9 h-9 rounded bg-pure-white text-primary-navy flex items-center justify-center font-display font-extrabold text-body-md border-b-2 border-express-orange shrink-0">CE</div>
+          <div><span class="font-display text-title-md text-pure-white block">Chine Express</span><span class="font-label text-label-sm text-gold-accent">Back-office Admin</span></div>
+        </div>
+        <nav aria-label="Modules d&#39;administration" class="flex flex-col gap-gutter-xs text-label-md font-label">
+          <a href="#dashboard" class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded text-primary-navy-container hover:bg-primary-navy-hover"><span class="material-symbols-outlined text-title-md" aria-hidden="true">dashboard</span>Tableau de bord</a>
+          <a href="#clients" class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded text-primary-navy-container hover:bg-primary-navy-hover"><span class="material-symbols-outlined text-title-md" aria-hidden="true">group</span>Clients</a>
+          <a href="#paiements" class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded text-primary-navy-container hover:bg-primary-navy-hover"><span class="material-symbols-outlined text-title-md" aria-hidden="true">payments</span>Vérification paiements</a>
+          <a href="#approvisionnement" class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded text-primary-navy-container hover:bg-primary-navy-hover"><span class="material-symbols-outlined text-title-md" aria-hidden="true">shopping_bag</span>Approvisionnement</a>
+          <a href="#groupage" class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded bg-express-orange text-on-express-orange"><span class="material-symbols-outlined text-title-md" aria-hidden="true">inventory</span>Groupage &amp; Expéditions</a>
+          <a href="#utilisateurs" class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded text-primary-navy-container hover:bg-primary-navy-hover"><span class="material-symbols-outlined text-title-md" aria-hidden="true">admin_panel_settings</span>Utilisateurs &amp; rôles</a>
+        </nav>
+      </div>
+    </aside>
+
+    <main class="flex-1 p-page-margin flex flex-col gap-gutter-xl">
+      <!-- En-tête groupage -->
+      <header class="bg-pure-white border border-border-subtle rounded-md p-gutter-xl flex flex-wrap items-center justify-between gap-gutter-md">
+        <div>
+          <span class="font-label text-label-sm text-express-orange-text">PRÉPARATION DE GROUPAGE MULTI-CLIENTS</span>
+          <h1 data-design-text-token="headline-md" class="font-headline text-headline-md text-primary-navy tabular-nums">Groupage #GRP-2026-019</h1>
+          <p class="font-body text-body-sm text-light-on-surface-variant">Mode : Maritime LCL · Transporteur : MSC Matadi · Limite dépôt : 30 déc. 2026 · Départ : 02 janv. → Arrivée est. : 10 févr.</p>
+        </div>
+        <span class="px-gutter-md py-gutter-xs rounded-full bg-gold-container text-on-gold-container font-label text-label-md">En cours de consolidation</span>
+      </header>
+
+      <div class="grid grid-cols-1 xl:grid-cols-12 gap-gutter-xl items-start">
+        <!-- Colonne gauche : Expéditions prêtes à regrouper -->
+        <section class="xl:col-span-6 bg-pure-white border border-border-subtle rounded-md p-gutter-xl flex flex-col gap-gutter-md">
+          <h2 class="font-title text-title-lg text-primary-navy">Expéditions prêtes à regrouper</h2>
+          <div class="divide-y divide-border-subtle text-body-sm">
+            <label class="py-gutter-md flex items-center justify-between gap-gutter-sm cursor-pointer">
+              <div class="flex items-center gap-gutter-sm">
+                <input type="checkbox" checked class="rounded text-express-orange focus:ring-express-orange">
+                <div><span class="font-title text-dark-text block">#CE-2026-8492 · Patrick Mukendi</span><span class="text-light-on-surface-variant">3 cartons · Électronique</span></div>
+              </div>
+              <span class="font-label text-primary-navy tabular-nums">45 kg · 0,32 m³</span>
+            </label>
+            <label class="py-gutter-md flex items-center justify-between gap-gutter-sm cursor-pointer">
+              <div class="flex items-center gap-gutter-sm">
+                <input type="checkbox" checked class="rounded text-express-orange focus:ring-express-orange">
+                <div><span class="font-title text-dark-text block">#CE-2026-8485 · Boutique Kimpwanza</span><span class="text-light-on-surface-variant">12 cartons · Lampes LED</span></div>
+              </div>
+              <span class="font-label text-primary-navy tabular-nums">180 kg · 1,45 m³</span>
+            </label>
+            <label class="py-gutter-md flex items-center justify-between gap-gutter-sm cursor-pointer">
+              <div class="flex items-center gap-gutter-sm">
+                <input type="checkbox" class="rounded text-express-orange focus:ring-express-orange">
+                <div><span class="font-title text-dark-text block">#CE-2026-8477 · Éts. Mbanza</span><span class="text-light-on-surface-variant">8 cartons · Kits Solaires</span></div>
+              </div>
+              <span class="font-label text-primary-navy tabular-nums">210 kg · 1,80 m³</span>
+            </label>
+          </div>
+          <button type="button" class="self-start bg-primary-navy text-on-primary-navy font-label text-label-md px-gutter-lg py-gutter-sm rounded">Ajouter au groupage</button>
+        </section>
+
+        <!-- Colonne droite : Contenu du groupage -->
+        <section class="xl:col-span-6 bg-pure-white border border-border-subtle rounded-md p-gutter-xl flex flex-col gap-gutter-md">
+          <h2 class="font-title text-title-lg text-primary-navy">Contenu du groupage #GRP-2026-019</h2>
+          <div class="grid grid-cols-3 gap-gutter-sm bg-soft-gray rounded p-gutter-md text-center">
+            <div><span class="font-label text-label-sm text-light-on-surface-variant block">Poids total</span><span class="font-headline text-headline-sm text-primary-navy tabular-nums">225 kg</span></div>
+            <div><span class="font-label text-label-sm text-light-on-surface-variant block">Volume total</span><span class="font-headline text-headline-sm text-primary-navy tabular-nums">1,77 m³</span></div>
+            <div><span class="font-label text-label-sm text-light-on-surface-variant block">Coût transport</span><span class="font-headline text-headline-sm text-express-orange-text tabular-nums">690,00 $</span></div>
+          </div>
+
+          <div class="text-body-sm flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-sm text-light-on-surface-variant">Répartition du coût par expédition</span>
+            <div class="flex justify-between border-b border-border-subtle py-gutter-xs"><span>#CE-2026-8492 (Patrick Mukendi · 0,32 m³)</span><span class="font-label text-primary-navy tabular-nums">124,75 $</span></div>
+            <div class="flex justify-between py-gutter-xs"><span>#CE-2026-8485 (Boutique Kimpwanza · 1,45 m³)</span><span class="font-label text-primary-navy tabular-nums">565,25 $</span></div>
+          </div>
+
+          <button type="button" class="w-full bg-express-orange text-on-express-orange font-label text-label-lg py-gutter-sm rounded mt-gutter-xs">Clôturer le groupage</button>
+        </section>
+      </div>
+    </main>
+  </div>
+
+
+</body></html>

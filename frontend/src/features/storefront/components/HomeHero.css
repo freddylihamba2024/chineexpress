@@ -1,0 +1,62 @@
+/*
+ * Mur de produits. Sur mobile, deux rangées glissent sur le côté ;
+ * sur ordinateur, trois colonnes inclinées montent et descendent.
+ * Chaque piste contient deux fois la même suite : un décalage de 50 % boucle sans saut.
+ */
+.home-hero {
+  --glisse: -50% 0;
+}
+
+@media (width >= 64rem) {
+  .home-hero {
+    --glisse: 0 -50%;
+  }
+}
+
+.home-hero [data-word]:not([data-word='0']) {
+  opacity: 0;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .home-hero [data-track] {
+    animation: hero-glisse var(--duree) linear infinite;
+    will-change: translate;
+  }
+
+  .home-hero [data-track='inverse'] {
+    animation-direction: reverse;
+  }
+
+  /* 4 mots de 3 s ; le premier est déjà en place à l'affichage. */
+  .home-hero [data-word] {
+    animation: hero-mot 12s calc(var(--rang) * 3s - 0.5s) infinite;
+  }
+
+  .home-hero [data-float] {
+    animation: hero-flotte 5s ease-in-out infinite alternate;
+  }
+
+  .home-hero [data-float='2'] {
+    animation-delay: -2.5s;
+  }
+
+  .home-hero[data-paused='true'] :is([data-track], [data-word], [data-float]),
+  .home-hero [data-wall]:hover [data-track] {
+    animation-play-state: paused;
+  }
+}
+
+@keyframes hero-glisse {
+  to { translate: var(--glisse); }
+}
+
+@keyframes hero-mot {
+  0% { opacity: 0; translate: 0 60%; }
+  4%, 23% { opacity: 1; translate: 0 0; }
+  27%, 100% { opacity: 0; translate: 0 -60%; }
+}
+
+@keyframes hero-flotte {
+  from { translate: 0 -5px; }
+  to { translate: 0 5px; }
+}

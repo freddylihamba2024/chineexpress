@@ -1,0 +1,230 @@
+<!DOCTYPE html><html lang="fr"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>44. Administration — Importer un fichier CSV | Chine Express RDC</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="867c0532fcff3665===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary-navy': '#142D50',
+        'on-primary-navy': '#FFFFFF',
+        'primary-navy-container': '#ECF0FF',
+        'on-primary-navy-container': '#001B3D',
+        'primary-navy-hover': '#183154',
+        'express-orange': '#F26A38',
+        'on-express-orange': '#172033',
+        'express-orange-container': '#FFEDE8',
+        'on-express-orange-container': '#832700',
+        'express-orange-text': '#AA3703',
+        'gold-accent': '#E5AD36',
+        'on-gold-accent': '#172033',
+        'gold-container': '#FFEFD7',
+        'on-gold-container': '#412D00',
+        'success-green': '#24966C',
+        'on-success-green': '#002114',
+        'success-container': '#BEFFDC',
+        'on-success-container': '#002114',
+        'pure-white': '#FFFFFF',
+        'soft-gray': '#F3F5F8',
+        'dark-text': '#172033',
+        'secondary-text': '#697386',
+        'border-subtle': '#E5EAF1',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFDAD6',
+        'on-error-container': '#410002',
+        'light-primary': '#142D50',
+        'light-on-primary': '#FFFFFF',
+        'light-surface': '#F3F5F8',
+        'light-on-surface': '#172033',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F3F5F8',
+        'light-surface-container': '#EBF1FF',
+        'light-on-surface-variant': '#677184',
+        'light-outline': '#E5EAF1',
+        'light-outline-variant': '#D9E3F9',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'gutter-2xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+        'page-margin-mobile': '16px',
+      },
+      fontFamily: {
+        'display': ['"Manrope"', 'sans-serif'],
+        'headline': ['"Manrope"', 'sans-serif'],
+        'title': ['"Manrope"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['44px', { lineHeight: '52px', letterSpacing: '-0.75px', fontWeight: '800' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '800' }],
+        'headline-lg': ['32px', { lineHeight: '40px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-sm': ['20px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@600;700;800&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; }</style>
+</head>
+<body class="bg-light-surface text-dark-text font-body">
+  <div class="min-h-screen flex flex-col lg:flex-row">
+    <aside class="w-full lg:w-64 bg-primary-navy text-on-primary-navy shrink-0 flex flex-col p-gutter-lg gap-gutter-md">
+      <div class="flex items-center gap-gutter-md pb-gutter-md border-b border-primary-navy-container/20">
+        <div class="w-9 h-9 rounded bg-pure-white text-primary-navy flex items-center justify-center font-display font-extrabold text-body-md border-b-2 border-express-orange">CE</div>
+        <div>
+          <span class="font-display text-title-md text-pure-white block">Chine Express</span>
+          <span class="font-label text-label-sm text-gold-accent">Administration</span>
+        </div>
+      </div>
+      <nav aria-label="Menu d&#39;administration" class="flex flex-col gap-gutter-sm text-label-md font-label">
+        <a href="../admin-dashboard/AdminDashboard.html" class="flex items-center px-gutter-md min-h-11 rounded text-primary-navy-container hover:bg-primary-navy-hover">Tableau de bord</a>
+        <div class="flex flex-col gap-gutter-xs pt-gutter-xs">
+          <span class="px-gutter-md text-label-sm text-gold-accent uppercase">Ventes</span>
+          <a href="../admin-demandes/AdminDemandes.html" class="flex items-center px-gutter-md min-h-11 rounded text-primary-navy-container hover:bg-primary-navy-hover">Demandes</a>
+          <a href="../admin-devis/AdminDevis.html" class="flex items-center px-gutter-md min-h-11 rounded text-primary-navy-container hover:bg-primary-navy-hover">Devis</a>
+          <a href="../admin-commandes/AdminCommandes.html" class="flex items-center px-gutter-md min-h-11 rounded text-primary-navy-container hover:bg-primary-navy-hover">Commandes</a>
+          <a href="../admin-paiements/AdminVerificationPaiements.html" class="flex items-center px-gutter-md min-h-11 rounded text-primary-navy-container hover:bg-primary-navy-hover">Paiements</a>
+          <a href="../admin-remboursements/AdminRemboursements.html" class="flex items-center px-gutter-md min-h-11 rounded text-primary-navy-container hover:bg-primary-navy-hover">Remboursements</a>
+          <a href="../admin-messages/AdminMessages.html" class="flex items-center px-gutter-md min-h-11 rounded text-primary-navy-container hover:bg-primary-navy-hover">Messages</a>
+          <a href="../admin-clients/AdminClients.html" class="flex items-center px-gutter-md min-h-11 rounded text-primary-navy-container hover:bg-primary-navy-hover">Clients</a>
+        </div>
+        <div class="flex flex-col gap-gutter-xs pt-gutter-xs">
+          <span class="px-gutter-md text-label-sm text-gold-accent uppercase">Chine et transport</span>
+          <a href="../admin-approvisionnement/AdminApprovisionnement.html" class="flex items-center px-gutter-md min-h-11 rounded text-primary-navy-container hover:bg-primary-navy-hover">Achats</a>
+          <a href="../admin-fournisseurs/AdminFournisseurs.html" class="flex items-center px-gutter-md min-h-11 rounded text-primary-navy-container hover:bg-primary-navy-hover">Fournisseurs</a>
+          <a href="../admin-expeditions/AdminExpeditions.html" class="flex items-center px-gutter-md min-h-11 rounded text-primary-navy-container hover:bg-primary-navy-hover">Expéditions</a>
+          <a href="../admin-groupage/AdminGroupage.html" class="flex items-center px-gutter-md min-h-11 rounded text-primary-navy-container hover:bg-primary-navy-hover">Groupages</a>
+          <a href="../admin-transporteurs/AdminTransporteurs.html" class="flex items-center px-gutter-md min-h-11 rounded text-primary-navy-container hover:bg-primary-navy-hover">Transporteurs</a>
+        </div>
+        <div class="flex flex-col gap-gutter-xs pt-gutter-xs">
+          <span class="px-gutter-md text-label-sm text-gold-accent uppercase">Catalogue</span>
+          <a href="../admin-imports/AdminImports.html" class="flex items-center px-gutter-md min-h-11 rounded bg-express-orange text-on-express-orange">Imports</a>
+          <a href="../admin-produits/AdminProduits.html" class="flex items-center px-gutter-md min-h-11 rounded text-primary-navy-container hover:bg-primary-navy-hover">Produits</a>
+          <a href="../admin-categories/AdminCategories.html" class="flex items-center px-gutter-md min-h-11 rounded text-primary-navy-container hover:bg-primary-navy-hover">Catégories</a>
+          <a href="../admin-marge-taux/AdminMargeTaux.html" class="flex items-center px-gutter-md min-h-11 rounded text-primary-navy-container hover:bg-primary-navy-hover">Marge et taux</a>
+        </div>
+        <div class="flex flex-col gap-gutter-xs pt-gutter-xs">
+          <span class="px-gutter-md text-label-sm text-gold-accent uppercase">Gestion</span>
+          <a href="../admin-rapport-ventes/AdminRapportVentes.html" class="flex items-center px-gutter-md min-h-11 rounded text-primary-navy-container hover:bg-primary-navy-hover">Rapport des ventes</a>
+          <a href="../admin-equipe/AdminEquipe.html" class="flex items-center px-gutter-md min-h-11 rounded text-primary-navy-container hover:bg-primary-navy-hover">Équipe</a>
+          <a href="../admin-roles/AdminRoles.html" class="flex items-center px-gutter-md min-h-11 rounded text-primary-navy-container hover:bg-primary-navy-hover">Rôles</a>
+          <a href="../admin-journal/AdminJournal.html" class="flex items-center px-gutter-md min-h-11 rounded text-primary-navy-container hover:bg-primary-navy-hover">Journal</a>
+          <a href="../admin-reglages/AdminReglages.html" class="flex items-center px-gutter-md min-h-11 rounded text-primary-navy-container hover:bg-primary-navy-hover">Réglages</a>
+        </div>
+      </nav>
+    </aside>
+
+    <main class="flex-1 p-gutter-xl flex flex-col gap-gutter-lg min-w-0">
+      <a href="../admin-imports-recherche/AdminImportsRecherche.html" class="inline-flex items-center gap-gutter-xs font-label text-label-md text-primary-navy self-start min-h-11">
+        <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_back</span>
+        <span>Retour aux imports</span>
+      </a>
+
+      <header class="bg-pure-white border border-border-subtle rounded-md p-gutter-xl">
+        <h1 data-design-text-token="headline-md" class="font-headline text-title-lg text-primary-navy">44. Administration — Importer un fichier CSV</h1>
+      </header>
+
+      <section class="bg-pure-white border border-border-subtle rounded-md p-gutter-xl flex flex-col gap-gutter-lg max-w-4xl">
+        <h2 class="font-title text-title-lg text-primary-navy">Paramètres de l&#39;import</h2>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
+          <div class="flex flex-col gap-gutter-xs">
+            <label for="csv-nom" class="font-label text-label-md text-dark-text">Nom de l&#39;import</label>
+            <input id="csv-nom" type="text" value="Catalogue Solaire Décembre 2026" class="min-h-11 rounded-md border-border-subtle font-body text-body-md px-gutter-md">
+          </div>
+          <div class="flex flex-col gap-gutter-xs">
+            <label for="csv-source" class="font-label text-label-md text-dark-text">Source des produits</label>
+            <select id="csv-source" class="min-h-11 rounded-md border-border-subtle font-body text-body-md px-gutter-md">
+              <option>Fichier CSV fournisseur</option>
+              <option>Export 1688</option>
+              <option>Export Alibaba</option>
+            </select>
+          </div>
+          <div class="flex flex-col gap-gutter-xs">
+            <label for="csv-cat" class="font-label text-label-md text-dark-text">Catégorie par défaut</label>
+            <select id="csv-cat" class="min-h-11 rounded-md border-border-subtle font-body text-body-md px-gutter-md">
+              <option>Selon la colonne du fichier</option>
+              <option>Solaire &amp; Énergie</option>
+              <option>Électronique</option>
+              <option>Électroménager</option>
+            </select>
+          </div>
+          <div class="flex flex-col gap-gutter-xs">
+            <label for="csv-sep" class="font-label text-label-md text-dark-text">Séparateur de colonnes</label>
+            <select id="csv-sep" class="min-h-11 rounded-md border-border-subtle font-body text-body-md px-gutter-md">
+              <option>Point-virgule (;)</option>
+              <option>Virgule (,)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="flex flex-col gap-gutter-xs">
+          <label for="csv-file" class="font-label text-label-md text-dark-text">Fichier CSV à importer</label>
+          <label for="csv-file" class="min-h-11 border border-dashed border-border-subtle rounded-md p-gutter-lg flex flex-wrap items-center justify-between gap-gutter-md cursor-pointer hover:bg-soft-gray">
+            <span class="flex items-center gap-gutter-sm font-body text-body-md text-primary-navy">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">upload_file</span>
+              <span>catalogue_solaire_dec2026.csv (48 lignes détectées)</span>
+            </span>
+            <span class="min-h-11 inline-flex items-center px-gutter-md rounded-md border border-border-subtle bg-pure-white font-label text-label-md text-primary-navy">Choisir un fichier</span>
+            <input id="csv-file" type="file" accept=".csv" class="sr-only">
+          </label>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-gutter-md pt-gutter-xs">
+          <a href="../admin-verification-csv/AdminVerificationCsv.html" class="min-h-11 inline-flex items-center bg-express-orange text-on-express-orange font-label text-label-md px-gutter-lg rounded-md">Vérifier le fichier CSV</a>
+          <button type="button" class="min-h-11 border border-border-subtle bg-pure-white text-primary-navy font-label text-label-md px-gutter-lg rounded-md">Télécharger le modèle CSV</button>
+        </div>
+      </section>
+    </main>
+  </div>
+
+
+</body></html>

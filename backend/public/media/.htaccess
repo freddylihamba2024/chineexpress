@@ -1,0 +1,7 @@
+# Images envoyées par l'équipe : jamais exécutées.
+Options -Indexes -ExecCGI
+RemoveHandler .php .phtml .phar
+RemoveType .php .phtml .phar
+<FilesMatch "\.(?!(jpe?g|png|webp)$)[^.]+$">
+    Require all denied
+</FilesMatch>

@@ -1,0 +1,25 @@
+.DS_Store
+.idea/
+.vscode/
+*.log
+
+# Secrets
+*.pem
+*.crx
+.env
+.env.*
+!.env.example
+
+# Backend
+backend/vendor/
+backend/build/
+backend/writable/**
+!backend/writable/*/
+!backend/writable/**/index.html
+!backend/writable/.htaccess
+backend/public/media/*
+!backend/public/media/.htaccess
+
+# Frontend
+frontend/node_modules/
+frontend/dist/

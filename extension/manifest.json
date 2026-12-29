@@ -1,0 +1,23 @@
+{
+  "manifest_version": 3,
+  "name": "Chine Express Import",
+  "version": "0.3.0",
+  "description": "Importez un produit fournisseur dans le catalogue Chine Express RDC.",
+  "minimum_chrome_version": "120",
+  "permissions": ["activeTab", "scripting"],
+  "host_permissions": ["http://localhost:5173/*"],
+  "icons": {
+    "16": "icones/icone-16.png",
+    "32": "icones/icone-32.png",
+    "48": "icones/icone-48.png",
+    "128": "icones/icone-128.png"
+  },
+  "action": {
+    "default_title": "Importer ce produit",
+    "default_popup": "fenetre.html",
+    "default_icon": {
+      "16": "icones/icone-16.png",
+      "32": "icones/icone-32.png"
+    }
+  }
+}
