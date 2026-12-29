@@ -1,5 +1,6 @@
 import { useQuery } from '@tanstack/react-query'
 import { Link, useParams } from 'react-router'
+import { PdfButton } from '@/components/shared/PdfButton'
 import { ProductImage } from '@/components/shared/ProductImage'
 import { Badge } from '@/components/ui/Badge'
 import { buttonClass } from '@/components/ui/buttonClass'
@@ -152,6 +153,7 @@ export function OrderPage() {
               }
             >
               {order.quote_id && can('quotes.view') && <Link to={`/admin/devis/${order.quote_id}`} className={buttonClass('outline', 'min-h-11')}>Devis {order.quote_number}</Link>}
+              {order.status !== 'cancelled' && <PdfButton url={`/admin/orders/${order.id}/pdf`} name={`facture-${order.order_number}`}>Facture en PDF</PdfButton>}
             </PageHead>
             <Columns
               summary={

@@ -29,6 +29,8 @@
 | Service WhatsApp | API Cloud de Meta | Classe `Libraries/Messaging/WhatsApp` |
 | « Demander une révision » d'un devis | Le devis est refusé, la demande repart en étude et le motif ouvre une conversation | Service `QuoteResponseService` |
 | Validité d'un devis | 3 jours par défaut | Paramètre `quotes.validity_days` |
+| Numéro d'une facture | Celui de la commande, sans numérotation à part. Le document montre la situation du jour. Règles fiscales et facture normalisée : à vérifier avec le comptable | Service `DocumentService` |
+| Mentions légales des PDF | Vides : seules les lignes remplies sont imprimées | Administration → Réglages → Mentions légales |
 | Coût d'un groupage | Partagé selon le volume ou le poids de chaque expédition | Service `GroupageService` |
 | Prix proposé à l'import | Prix fournisseur en USD + 30 %, arrondi aux 0,05 USD supérieurs, hors transport ; une fourchette compte pour son prix le plus haut | Administration → Marge et taux, ou produit par produit |
 | Variantes d'un produit importé | Mêmes prix pour toutes | Écran de relecture |

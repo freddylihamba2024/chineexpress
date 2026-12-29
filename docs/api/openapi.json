@@ -694,6 +694,79 @@
                 ]
             }
         },
+        "/admin/settings/legal": {
+            "put": {
+                "tags": [
+                    "Paramètres"
+                ],
+                "summary": "Mentions légales des devis, factures et reçus",
+                "operationId": "setCompanyLegal",
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "properties": {
+                                    "name": {
+                                        "description": "nom officiel",
+                                        "type": "string",
+                                        "nullable": true,
+                                        "maxLength": 150
+                                    },
+                                    "rccm": {
+                                        "description": "RCCM",
+                                        "type": "string",
+                                        "nullable": true,
+                                        "maxLength": 60
+                                    },
+                                    "national_id": {
+                                        "description": "identification nationale",
+                                        "type": "string",
+                                        "nullable": true,
+                                        "maxLength": 60
+                                    },
+                                    "tax_number": {
+                                        "description": "numéro impôt",
+                                        "type": "string",
+                                        "nullable": true,
+                                        "maxLength": 60
+                                    }
+                                },
+                                "type": "object"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "200": {
+                        "description": "Succès",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "properties": {
+                                        "data": {
+                                            "type": "array",
+                                            "items": {
+                                                "$ref": "#/components/schemas/Setting"
+                                            }
+                                        }
+                                    },
+                                    "type": "object"
+                                }
+                            }
+                        }
+                    },
+                    "default": {
+                        "$ref": "#/components/responses/Error"
+                    }
+                },
+                "security": [
+                    {
+                        "bearerAuth": []
+                    }
+                ]
+            }
+        },
         "/admin/settings/payment-instructions": {
             "put": {
                 "tags": [
@@ -2865,6 +2938,246 @@
                                         }
                                     },
                                     "type": "object"
+                                }
+                            }
+                        }
+                    },
+                    "default": {
+                        "$ref": "#/components/responses/Error"
+                    }
+                },
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "integer"
+                        }
+                    }
+                ],
+                "security": [
+                    {
+                        "bearerAuth": []
+                    }
+                ]
+            }
+        },
+        "/me/quotes/{id}/pdf": {
+            "get": {
+                "tags": [
+                    "Documents"
+                ],
+                "summary": "Mon devis en PDF",
+                "operationId": "myQuotePdf",
+                "responses": {
+                    "200": {
+                        "description": "Document PDF",
+                        "content": {
+                            "application/pdf": {
+                                "schema": {
+                                    "type": "string",
+                                    "format": "binary"
+                                }
+                            }
+                        }
+                    },
+                    "default": {
+                        "$ref": "#/components/responses/Error"
+                    }
+                },
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "integer"
+                        }
+                    }
+                ],
+                "security": [
+                    {
+                        "bearerAuth": []
+                    }
+                ]
+            }
+        },
+        "/me/orders/{id}/pdf": {
+            "get": {
+                "tags": [
+                    "Documents"
+                ],
+                "summary": "La facture de ma commande en PDF",
+                "operationId": "myInvoicePdf",
+                "responses": {
+                    "200": {
+                        "description": "Document PDF",
+                        "content": {
+                            "application/pdf": {
+                                "schema": {
+                                    "type": "string",
+                                    "format": "binary"
+                                }
+                            }
+                        }
+                    },
+                    "default": {
+                        "$ref": "#/components/responses/Error"
+                    }
+                },
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "integer"
+                        }
+                    }
+                ],
+                "security": [
+                    {
+                        "bearerAuth": []
+                    }
+                ]
+            }
+        },
+        "/me/payments/{id}/pdf": {
+            "get": {
+                "tags": [
+                    "Documents"
+                ],
+                "summary": "Le reçu de mon paiement confirmé en PDF",
+                "operationId": "myReceiptPdf",
+                "responses": {
+                    "200": {
+                        "description": "Document PDF",
+                        "content": {
+                            "application/pdf": {
+                                "schema": {
+                                    "type": "string",
+                                    "format": "binary"
+                                }
+                            }
+                        }
+                    },
+                    "default": {
+                        "$ref": "#/components/responses/Error"
+                    }
+                },
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "integer"
+                        }
+                    }
+                ],
+                "security": [
+                    {
+                        "bearerAuth": []
+                    }
+                ]
+            }
+        },
+        "/admin/quotes/{id}/pdf": {
+            "get": {
+                "tags": [
+                    "Documents"
+                ],
+                "summary": "Devis envoyé, en PDF, tel que le client l'a",
+                "operationId": "quotePdf",
+                "responses": {
+                    "200": {
+                        "description": "Document PDF",
+                        "content": {
+                            "application/pdf": {
+                                "schema": {
+                                    "type": "string",
+                                    "format": "binary"
+                                }
+                            }
+                        }
+                    },
+                    "default": {
+                        "$ref": "#/components/responses/Error"
+                    }
+                },
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "integer"
+                        }
+                    }
+                ],
+                "security": [
+                    {
+                        "bearerAuth": []
+                    }
+                ]
+            }
+        },
+        "/admin/orders/{id}/pdf": {
+            "get": {
+                "tags": [
+                    "Documents"
+                ],
+                "summary": "Facture d'une commande en PDF",
+                "operationId": "invoicePdf",
+                "responses": {
+                    "200": {
+                        "description": "Document PDF",
+                        "content": {
+                            "application/pdf": {
+                                "schema": {
+                                    "type": "string",
+                                    "format": "binary"
+                                }
+                            }
+                        }
+                    },
+                    "default": {
+                        "$ref": "#/components/responses/Error"
+                    }
+                },
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "integer"
+                        }
+                    }
+                ],
+                "security": [
+                    {
+                        "bearerAuth": []
+                    }
+                ]
+            }
+        },
+        "/admin/payments/{id}/pdf": {
+            "get": {
+                "tags": [
+                    "Documents"
+                ],
+                "summary": "Reçu d'un paiement confirmé en PDF",
+                "operationId": "receiptPdf",
+                "responses": {
+                    "200": {
+                        "description": "Document PDF",
+                        "content": {
+                            "application/pdf": {
+                                "schema": {
+                                    "type": "string",
+                                    "format": "binary"
                                 }
                             }
                         }
@@ -18807,6 +19120,10 @@
         {
             "name": "Clients",
             "description": "Clients"
+        },
+        {
+            "name": "Documents",
+            "description": "Documents"
         },
         {
             "name": "Logistique",

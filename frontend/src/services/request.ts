@@ -28,6 +28,7 @@ export async function postForm<T>(url: string, fields: Record<string, string>, f
   return (await http.post<ApiSuccess<T>>(url, body, { timeout: FILE_TIMEOUT })).data.data
 }
 
-/** Fichier privé : il faut le jeton d'accès, un simple lien ne suffit pas. */
-export const readFile = async (id: number): Promise<Blob> =>
-  (await http.get<Blob>(`/files/${id}`, { responseType: 'blob', timeout: FILE_TIMEOUT })).data
+/** Fichier privé ou PDF : il faut le jeton d'accès, un simple lien ne suffit pas. */
+export const readBlob = async (url: string): Promise<Blob> => (await http.get<Blob>(url, { responseType: 'blob', timeout: FILE_TIMEOUT })).data
+
+export const readFile = (id: number): Promise<Blob> => readBlob(`/files/${id}`)

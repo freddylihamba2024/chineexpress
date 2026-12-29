@@ -1,6 +1,7 @@
 import { useQueryClient } from '@tanstack/react-query'
 import { Link, useParams } from 'react-router'
 import { FilesCard } from '@/components/shared/FilesCard'
+import { PdfButton } from '@/components/shared/PdfButton'
 import { Action } from '@/components/workspace/Action'
 import { Columns, Facts, PageHead, Panel, RowList, StatusBadge } from '@/components/workspace/parts'
 import { RecordView } from '@/components/workspace/RecordView'
@@ -35,7 +36,9 @@ export function PaymentPage() {
               back={back}
               badge={<StatusBadge of={paymentStatuses} value={payment.status} />}
               meta={<>{payment.customer_name} · {can('orders.view') ? <Link to={`/admin/commandes/${payment.order_id}`} className="underline">Commande {payment.order_number}</Link> : payment.order_number}</>}
-            />
+            >
+              {(payment.status === 'successful' || payment.status === 'refunded') && <PdfButton url={`/admin/payments/${payment.id}/pdf`} name={`recu-${payment.payment_number}`}>Reçu en PDF</PdfButton>}
+            </PageHead>
             <Columns
               aside={
                 <>

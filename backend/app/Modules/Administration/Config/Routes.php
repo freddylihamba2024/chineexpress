@@ -25,6 +25,7 @@ $routes->get('admin/activity-logs', [ActivityLogController::class, 'index'], ['f
 
 $routes->get('admin/settings', [SettingController::class, 'index'], ['filter' => 'auth:settings.view']);
 $routes->put('admin/settings/contact', [SettingController::class, 'contact'], ['filter' => 'auth:settings.update']);
+$routes->put('admin/settings/legal', [SettingController::class, 'legal'], ['filter' => 'auth:settings.update']);
 $routes->put('admin/settings/payment-instructions', [SettingController::class, 'paymentInstructions'], ['filter' => 'auth:settings.update']);
 $routes->put('admin/settings/deposit', [SettingController::class, 'deposit'], ['filter' => 'auth:settings.update']);
 $routes->put('admin/settings/quote-validity', [SettingController::class, 'quoteValidity'], ['filter' => 'auth:settings.update']);

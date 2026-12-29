@@ -56,6 +56,12 @@ Délai et heures : constantes de `QuoteService`.
 
 Contenu : `InquiryEmailService` et `QuoteEmailService`. Mise en page : `app/Views/emails/`. Pour un autre e-mail mis en forme, ajouter un cas à `EmailTemplate`.
 
+## Devis, facture et reçu en PDF
+
+`GET /me|admin/quotes/{id}/pdf`, `orders/{id}/pdf` (facture) et `payments/{id}/pdf` (reçu), avec les mêmes droits que la fiche. Le PDF est composé
+à chaque téléchargement par `DocumentService` (dompdf), rien n'est enregistré sur le disque. Mise en page : `app/Views/pdf/document.php`.
+Pas de PDF pour un devis en brouillon, une commande annulée ou un paiement non confirmé. Le dossier `writable/cache` doit être accessible en écriture.
+
 ## Tâches planifiées
 
 Sur le serveur, une ligne de cron chaque minute :

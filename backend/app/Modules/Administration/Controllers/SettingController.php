@@ -40,6 +40,14 @@ final class SettingController extends ApiController
         return $this->change(Setting::CompanyContact, $this->validated(AdministrationRules::CONTACT));
     }
 
+    #[OA\Put(path: '/admin/settings/legal', operationId: 'setCompanyLegal', summary: "Mentions légales des devis, factures et reçus", tags: ['Paramètres'])]
+    #[Body(AdministrationRules::LEGAL)]
+    #[Reply('Setting[]')]
+    public function legal(): ResponseInterface
+    {
+        return $this->change(Setting::CompanyLegal, $this->validated(AdministrationRules::LEGAL));
+    }
+
     #[OA\Put(path: '/admin/settings/payment-instructions', operationId: 'setPaymentInstructions', summary: 'Où envoyer les paiements', tags: ['Paramètres'])]
     #[Body(lists: ['instructions?' => AdministrationRules::PAYMENT_INSTRUCTION])]
     #[Reply('Setting[]')]

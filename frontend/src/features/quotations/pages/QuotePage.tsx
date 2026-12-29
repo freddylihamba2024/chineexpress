@@ -1,4 +1,5 @@
 import { Link, useParams } from 'react-router'
+import { PdfButton } from '@/components/shared/PdfButton'
 import { Action } from '@/components/workspace/Action'
 import { Columns, Facts, PageHead, Panel, StatusBadge } from '@/components/workspace/parts'
 import { RecordView } from '@/components/workspace/RecordView'
@@ -87,7 +88,9 @@ export function QuotePage() {
               back={back}
               badge={<StatusBadge of={quoteStatuses} value={quote.status} />}
               meta={<>{quote.customer_name} · <Link to={`/admin/demandes/${quote.inquiry_id}`} className="underline">Demande {quote.inquiry_number}</Link>{quote.order_id && <> · <Link to={`/admin/commandes/${quote.order_id}`} className="underline">Voir la commande</Link></>}</>}
-            />
+            >
+              {!draft && <PdfButton url={`/admin/quotes/${quote.id}/pdf`} name={`devis-${quote.quote_number}`}>Devis en PDF</PdfButton>}
+            </PageHead>
             <Columns
               aside={
                 <>

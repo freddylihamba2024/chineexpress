@@ -6,6 +6,7 @@ namespace App\Modules\Administration\Enums;
 enum Setting: string
 {
     case CompanyContact            = 'company.contact';
+    case CompanyLegal              = 'company.legal';
     case PaymentInstructions       = 'payments.instructions';
     case Deposit                   = 'payments.deposit';
     case ServiceFee                = 'quotes.service_fee';
@@ -18,6 +19,7 @@ enum Setting: string
     {
         return match ($this) {
             self::CompanyContact              => 'Téléphone, WhatsApp, e-mail et adresse affichés aux visiteurs',
+            self::CompanyLegal                => "Nom et numéros légaux de l'entreprise, imprimés sur les devis, factures et reçus",
             self::PaymentInstructions         => 'Numéros et comptes où les clients envoient leurs paiements',
             self::Deposit                     => "Acompte minimum accepté sur la marchandise et les frais pour lancer l'achat",
             self::ServiceFee                  => 'Frais de service prévus dans un devis : pourcentage de la marchandise et minimum en USD',
@@ -37,6 +39,7 @@ enum Setting: string
     {
         return match ($this) {
             self::CompanyContact              => ['phone' => null, 'whatsapp' => null, 'email' => null, 'address' => null],
+            self::CompanyLegal                => ['name' => null, 'rccm' => null, 'national_id' => null, 'tax_number' => null],
             self::PaymentInstructions, self::FreightRates => [],
             // Désactivé : la totalité est demandée avant l'achat en Chine.
             self::Deposit                     => ['enabled' => false, 'percent' => 50, 'message' => null],

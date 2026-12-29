@@ -3,6 +3,7 @@ import { Link, useParams } from 'react-router'
 import { ConfirmAction } from '@/components/shared/ConfirmAction'
 import { LoadError } from '@/components/shared/Notice'
 import { PageState } from '@/components/shared/PageState'
+import { PdfButton } from '@/components/shared/PdfButton'
 import { ProductImage } from '@/components/shared/ProductImage'
 import { Badge } from '@/components/ui/Badge'
 import { buttonClass } from '@/components/ui/buttonClass'
@@ -58,6 +59,7 @@ export function MyOrderPage() {
       <div className="grid items-start gap-gutter-xl xl:grid-cols-[1fr_380px]">
         <div className="flex min-w-0 flex-col gap-gutter-xl xl:order-last">
           <OrderAmounts order={order} />
+          {order.status !== 'cancelled' && <PdfButton url={`/me/orders/${id}/pdf`} name={`facture-${order.order_number}`}>Télécharger la facture en PDF</PdfButton>}
         </div>
         <div className="flex min-w-0 flex-col gap-gutter-xl">
           {order.status !== 'cancelled' && <OrderProgress steps={orderSteps(order)} />}

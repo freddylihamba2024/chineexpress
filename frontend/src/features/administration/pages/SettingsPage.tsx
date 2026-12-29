@@ -77,6 +77,19 @@ export function SettingsPage() {
             submit={(body) => put(`${URL}/contact`, body)}
           />
         </Panel>
+        <Panel title="Mentions légales" help="Imprimées en bas des devis, factures et reçus. Un champ vide n’apparaît pas.">
+          <RecordForm
+            label="Enregistrer"
+            fields={[
+              { name: 'name', label: 'Nom officiel de l’entreprise' },
+              { name: 'rccm', label: 'RCCM' },
+              { name: 'national_id', label: 'Identification nationale' },
+              { name: 'tax_number', label: 'Numéro impôt' },
+            ]}
+            initial={toRow(value<object>('company.legal'), ['name', 'rccm', 'national_id', 'tax_number'])}
+            submit={(body) => put(`${URL}/legal`, body)}
+          />
+        </Panel>
         <Panel title="Taux du franc congolais" help="L’ancien taux reste dans l’historique. Un paiement garde le taux de son jour.">
           <FrancRate />
         </Panel>

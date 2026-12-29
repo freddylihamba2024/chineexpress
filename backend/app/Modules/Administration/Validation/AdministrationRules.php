@@ -27,6 +27,13 @@ final class AdministrationRules
         'address'  => ['label' => 'adresse', 'rules' => 'permit_empty|string|max_length[255]'],
     ];
 
+    public const LEGAL = [
+        'name'        => ['label' => 'nom officiel', 'rules' => 'permit_empty|string|max_length[150]'],
+        'rccm'        => ['label' => 'RCCM', 'rules' => 'permit_empty|string|max_length[60]'],
+        'national_id' => ['label' => 'identification nationale', 'rules' => 'permit_empty|string|max_length[60]'],
+        'tax_number'  => ['label' => 'numéro impôt', 'rules' => 'permit_empty|string|max_length[60]'],
+    ];
+
     public const PAYMENT_INSTRUCTION = [
         'payment_method' => ['label' => 'moyen de paiement', 'rules' => 'required|string|in_list[MOBILE_MONEY,BANK_TRANSFER,CASH,OTHER]'],
         'label'          => ['label' => 'libellé', 'rules' => 'required|string|max_length[100]'],
