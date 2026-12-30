@@ -23,4 +23,7 @@ class Auth extends BaseConfig
 
     /** « None » seulement si l'API et l'interface sont sur deux domaines différents. */
     public string $cookieSameSite = 'Strict';
+
+    /** Les comptes créés depuis cette date (UTC) confirment un e-mail ou un téléphone avant une demande de devis. */
+    public string $contactCheckSince = '2026-12-31 00:00:00';
 }

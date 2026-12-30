@@ -9,7 +9,7 @@ use App\Modules\Users\Services\AccountService;
 
 final class PasswordService
 {
-    private const PURPOSE = 'password_reset';
+    public const PURPOSE = 'password_reset';
 
     public function __construct(
         private readonly VerificationCodeService $codes,

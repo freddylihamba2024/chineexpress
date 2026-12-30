@@ -7,6 +7,7 @@ import { AccountPage } from '@/features/auth/pages/AccountPage'
 import { ForgotPasswordPage } from '@/features/auth/pages/ForgotPasswordPage'
 import { LoginPage } from '@/features/auth/pages/LoginPage'
 import { RegisterPage } from '@/features/auth/pages/RegisterPage'
+import { VerifyEmailPage } from '@/features/auth/pages/VerifyEmailPage'
 import { CustomerDashboardPage } from '@/features/dashboard/pages/CustomerDashboardPage'
 import { NotificationsPage } from '@/features/notifications/pages/NotificationsPage'
 import { MyOrderPage } from '@/features/orders/pages/MyOrderPage'
@@ -101,6 +102,10 @@ export const router = createBrowserRouter([
             ],
           },
         ],
+      },
+      {
+        element: <RequireAuth />,
+        children: [{ element: <AuthLayout />, children: [{ path: 'verification', element: <VerifyEmailPage /> }] }],
       },
       { path: '*', element: <NotFoundPage /> },
     ],

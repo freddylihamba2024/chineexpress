@@ -46,7 +46,16 @@ export function RequireAuth({ permission, role, space }: { permission?: string; 
 }
 
 export function GuestOnly() {
-  const { state } = useLocation() as { state: { from?: string } | null }
+  const { pathname, state } = useLocation() as { pathname: string; state: { from?: string } | null }
 
-  return <SessionGate>{(user) => (user ? <Navigate to={state?.from ?? homeOf(user)} replace /> : <Outlet />)}</SessionGate>
+  return (
+    <SessionGate>
+      {(user) => {
+        if (!user) return <Outlet />
+        // Le compte vient d'être créé : proposer de saisir le code reçu, sans perdre la page demandée.
+        if (pathname === '/inscription' && user.email && !user.email_verified) return <Navigate to="/verification" replace state={state} />
+        return <Navigate to={state?.from ?? homeOf(user)} replace />
+      }}
+    </SessionGate>
+  )
 }

@@ -11,7 +11,12 @@ export interface Company {
 export const updateIdentity = (input: { first_name: string; last_name: string; email: string }) => put<CurrentUser>('/me', input)
 export const getCompany = () => get<Company>('/me/company')
 export const updateCompany = (input: { company_name: string; rccm_number: string; tax_number: string }) => put<Company>('/me/company', input)
+export const verifyEmail = (code: string) => post<CurrentUser>('/me/email/verify', { code })
 export const verifyPhone = (code: string) => post<CurrentUser>('/me/phone/verify', { code })
+
+export async function sendEmailCode(): Promise<void> {
+  await http.post('/me/email/code')
+}
 
 export async function sendPhoneCode(): Promise<void> {
   await http.post('/me/phone/code')

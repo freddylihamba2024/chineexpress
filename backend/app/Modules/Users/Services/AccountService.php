@@ -192,6 +192,12 @@ final class AccountService
         $this->audit->record('user.phone_verified', 'user', $id, actorId: $id);
     }
 
+    public function confirmEmail(int $id): void
+    {
+        $this->users->confirmByEmail($id);
+        $this->audit->record('user.email_verified', 'user', $id, actorId: $id);
+    }
+
     public function confirmByEmail(int $id): void
     {
         $this->users->confirmByEmail($id);

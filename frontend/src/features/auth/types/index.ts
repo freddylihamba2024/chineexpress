@@ -6,7 +6,10 @@ export interface CurrentUser {
   last_name: string
   email: string | null
   phone: string
+  email_verified: boolean
   phone_verified: boolean
+  /** E-mail ou téléphone à confirmer avant une demande de devis. */
+  needs_contact: boolean
   account_type: AccountType
   company_name: string | null
   roles: string[]

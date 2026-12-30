@@ -31,7 +31,7 @@ final class AuthService
             throw ApiException::validation(['company_name' => "Indiquez le nom de l'entreprise."]);
         }
 
-        return $this->accounts->atomic(function () use ($data, $company): IssuedSession {
+        $id = $this->accounts->atomic(function () use ($data, $company): int {
             $id = $this->accounts->open($data, [Role::Customer]);
 
             if ($data['account_type'] === 'business') {
@@ -40,8 +40,13 @@ final class AuthService
 
             $this->accounts->recordLogin($id);
 
-            return $this->sessions->open($id);
+            return $id;
         });
+
+        // Après l'enregistrement : l'envoi peut prendre quelques secondes.
+        EmailService::create()->welcome($id);
+
+        return $this->sessions->open($id);
     }
 
     public function login(string $identifier, string $password): IssuedSession
@@ -64,7 +69,10 @@ final class AuthService
     {
         $access = $this->accounts->access($userId, '') ?? throw ApiException::unauthorized();
 
-        return $this->accounts->profile($userId) + [
+        $profile = $this->accounts->profile($userId);
+
+        return $profile + [
+            'needs_contact' => EmailService::needsContact($profile),
             'company_name' => $this->profiles->companyName($userId),
             'permissions'  => $access->permissions,
         ];

@@ -22,6 +22,7 @@ use OpenApi\Attributes as OA;
     new OA\Property(property: 'phone', type: 'string', example: '+243812345678'),
     new OA\Property(property: 'account_type', type: 'string', enum: ['individual', 'business', 'staff']),
     new OA\Property(property: 'status', type: 'string', enum: ['pending', 'active', 'suspended', 'closed']),
+    new OA\Property(property: 'email_verified', type: 'boolean'),
     new OA\Property(property: 'phone_verified', type: 'boolean'),
     new OA\Property(property: 'roles', type: 'array', items: new OA\Items(type: 'string')),
     new OA\Property(property: 'last_login_at', type: 'string', nullable: true, description: 'UTC'),
@@ -31,6 +32,7 @@ use OpenApi\Attributes as OA;
     new OA\Schema(ref: '#/components/schemas/User'),
     new OA\Schema(properties: [
         new OA\Property(property: 'company_name', type: 'string', nullable: true),
+        new OA\Property(property: 'needs_contact', type: 'boolean', description: 'E-mail ou téléphone à confirmer avant une demande de devis'),
         new OA\Property(property: 'permissions', type: 'array', items: new OA\Items(type: 'string')),
     ], type: 'object'),
 ])]

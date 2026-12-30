@@ -6,6 +6,7 @@ import { usePageMeta } from '@/hooks/usePageMeta'
 import { toApiError } from '@/services/apiError'
 import { AddressBook } from '../components/AddressBook'
 import { CompanyForm } from '../components/CompanyForm'
+import { EmailCard } from '../components/EmailCard'
 import { IdentityForm } from '../components/IdentityForm'
 import { PasswordForm } from '../components/PasswordForm'
 import { PhoneCard } from '../components/PhoneCard'
@@ -56,6 +57,7 @@ export function AccountPage() {
     <div className="flex flex-col gap-gutter-lg">
       <h1 className="font-headline text-headline-md text-primary-navy">Mon profil</h1>
       <IdentityForm user={user} />
+      <EmailCard user={user} />
       <PhoneCard user={user} />
       <CompanyForm />
       <AddressBook />

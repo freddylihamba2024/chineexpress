@@ -5,10 +5,10 @@ namespace App\Modules\Authentication\Controllers;
 use App\Controllers\Api\V1\ApiController;
 use App\Libraries\RateLimit;
 use App\Modules\Authentication\Services\AuthService;
+use App\Modules\Authentication\Services\EmailService;
 use App\Modules\Authentication\Services\PasswordService;
 use App\Modules\Authentication\Services\PhoneService;
 use App\Modules\Authentication\Validation\AuthRules;
-use App\Modules\Users\Services\AccountService;
 use App\OpenApi\Body;
 use App\OpenApi\Reply;
 use CodeIgniter\HTTP\ResponseInterface;
@@ -34,7 +34,7 @@ final class MeController extends ApiController
     #[OA\Response(ref: '#/components/responses/Error', response: 422)]
     public function update(): ResponseInterface
     {
-        AccountService::create()->updateIdentity($this->user()->id, $this->validated(AuthRules::PROFILE));
+        EmailService::create()->updateIdentity($this->user()->id, $this->validated(AuthRules::PROFILE));
 
         return $this->show();
     }
@@ -53,6 +53,25 @@ final class MeController extends ApiController
         PasswordService::create()->change($this->user(), $data['current_password'], $data['password']);
 
         return $this->response->setStatusCode(204);
+    }
+
+    #[OA\Post(path: '/me/email/code', operationId: 'sendEmailCode', summary: 'Recevoir un code de vérification par e-mail', tags: ['Mon compte'])]
+    #[Reply]
+    public function sendEmailCode(): ResponseInterface
+    {
+        EmailService::create()->sendCode($this->user()->id);
+
+        return $this->noContent();
+    }
+
+    #[OA\Post(path: '/me/email/verify', operationId: 'verifyEmail', summary: 'Vérifier son e-mail avec le code reçu', tags: ['Mon compte'])]
+    #[Body(AuthRules::CODE)]
+    #[Reply('Me')]
+    public function verifyEmail(): ResponseInterface
+    {
+        EmailService::create()->verify($this->user()->id, $this->validated(AuthRules::CODE)['code']);
+
+        return $this->show();
     }
 
     #[OA\Post(path: '/me/phone/code', operationId: 'sendPhoneCode', summary: 'Recevoir un code de vérification sur WhatsApp', tags: ['Mon compte'])]
