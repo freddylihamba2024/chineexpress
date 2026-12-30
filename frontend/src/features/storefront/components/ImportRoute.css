@@ -23,7 +23,10 @@
 
 @media (prefers-reduced-motion: no-preference) {
   .import-route [data-anim] {
-    animation: 20s linear infinite;
+    /* Pas de raccourci « animation » sans nom : la compression du build le remplace par « none ». */
+    animation-duration: 20s;
+    animation-timing-function: linear;
+    animation-iteration-count: infinite;
   }
 
   .import-route[data-paused='true'] [data-anim] {
