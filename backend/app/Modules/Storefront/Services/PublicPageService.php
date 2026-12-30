@@ -12,7 +12,7 @@ use Config\Storefront;
  */
 final class PublicPageService
 {
-    private const PAGES = ['/', '/catalogue', '/grossistes', '/calculateur-fret', '/aide'];
+    private const PAGES = ['/', '/catalogue', '/grossistes', '/calculateur-fret', '/aide', '/conditions', '/confidentialite'];
 
     private const META = '/<!-- meta:start -->.*?<!-- meta:end -->/s';
 

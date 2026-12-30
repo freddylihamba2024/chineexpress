@@ -11,6 +11,8 @@ const links = [
   ['/grossistes', 'Grossistes'],
   ['/calculateur-fret', 'Calculateur de fret'],
   ['/aide', 'Aide'],
+  ['/conditions', 'Conditions d’utilisation'],
+  ['/confidentialite', 'Confidentialité'],
 ] as const
 
 export function StorefrontFooter() {

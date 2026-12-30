@@ -93,6 +93,12 @@ export function RegisterPage() {
           error={errors.password?.message}
           {...form.register('password')}
         />
+        {/* Nouvel onglet : la saisie en cours n'est pas perdue. */}
+        <p className="text-body-sm text-light-on-surface-variant">
+          En créant un compte, vous acceptez nos{' '}
+          <a href="/conditions" target="_blank" rel="noreferrer" className="text-primary-navy underline">conditions d’utilisation</a> et notre{' '}
+          <a href="/confidentialite" target="_blank" rel="noreferrer" className="text-primary-navy underline">politique de confidentialité</a>.
+        </p>
         <Button type="submit" variant="secondary" disabled={isSubmitting} className="min-h-11 w-full">
           {isSubmitting ? 'Création…' : 'Créer mon compte'}
         </Button>
