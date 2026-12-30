@@ -99,6 +99,15 @@ final class VariantService
         return (int) $before['product_id'];
     }
 
+    /** @param list<int> $ids Variantes de ce produit */
+    public function setImage(int $productId, array $ids, ?int $imageId): void
+    {
+        $this->variants->atomic(function () use ($productId, $ids, $imageId): void {
+            $this->variants->setImage($productId, $ids, $imageId);
+            $this->audit->record('variant.image_changed', 'product', $productId, null, ['variants' => $ids, 'image_id' => $imageId]);
+        });
+    }
+
     /**
      * Plus la quantité augmente, plus le prix unitaire baisse.
      *

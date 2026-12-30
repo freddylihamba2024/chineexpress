@@ -37,6 +37,7 @@
 | Coût d'un groupage | Partagé selon le volume ou le poids de chaque expédition | Service `GroupageService` |
 | Prix proposé à l'import | Prix fournisseur en USD + 30 %, arrondi aux 0,05 USD supérieurs, hors transport ; une fourchette compte pour son prix le plus haut | Administration → Marge et taux, ou produit par produit |
 | Variantes d'un produit importé | Mêmes prix pour toutes | Écran de relecture |
+| Photo d'une variante | Reprise de la page du fournisseur si elle est choisie à la relecture ; modifiable par couleur | Écran de relecture, puis fiche du produit |
 
 ## En attente
 

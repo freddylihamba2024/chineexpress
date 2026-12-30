@@ -9117,6 +9117,12 @@
                                                     "description": "nom",
                                                     "type": "string",
                                                     "maxLength": 160
+                                                },
+                                                "image_url": {
+                                                    "description": "adresse de l'image",
+                                                    "type": "string",
+                                                    "nullable": true,
+                                                    "maxLength": 1000
                                                 }
                                             },
                                             "type": "object"
@@ -10035,6 +10041,85 @@
                                         "description": "disponible",
                                         "type": "boolean",
                                         "nullable": true
+                                    }
+                                },
+                                "type": "object"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "200": {
+                        "description": "Succès",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "properties": {
+                                        "data": {
+                                            "$ref": "#/components/schemas/AdminProduct"
+                                        }
+                                    },
+                                    "type": "object"
+                                }
+                            }
+                        }
+                    },
+                    "default": {
+                        "$ref": "#/components/responses/Error"
+                    }
+                },
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "integer"
+                        }
+                    }
+                ],
+                "security": [
+                    {
+                        "bearerAuth": []
+                    }
+                ]
+            }
+        },
+        "/admin/products/{id}/variant-image": {
+            "put": {
+                "tags": [
+                    "Produits"
+                ],
+                "summary": "Choisir la photo de plusieurs variantes, ou la retirer",
+                "operationId": "setVariantImage",
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "required": [
+                                    "variants"
+                                ],
+                                "properties": {
+                                    "image_id": {
+                                        "description": "photo",
+                                        "type": "integer",
+                                        "nullable": true
+                                    },
+                                    "variants": {
+                                        "type": "array",
+                                        "items": {
+                                            "required": [
+                                                "id"
+                                            ],
+                                            "properties": {
+                                                "id": {
+                                                    "description": "variante",
+                                                    "type": "integer"
+                                                }
+                                            },
+                                            "type": "object"
+                                        }
                                     }
                                 },
                                 "type": "object"
@@ -18183,6 +18268,7 @@
                 "required": [
                     "id",
                     "name",
+                    "image_id",
                     "sku",
                     "attributes",
                     "indicative_price",
@@ -18198,6 +18284,10 @@
                     },
                     "name": {
                         "type": "string"
+                    },
+                    "image_id": {
+                        "type": "integer",
+                        "nullable": true
                     },
                     "sku": {
                         "type": "string",

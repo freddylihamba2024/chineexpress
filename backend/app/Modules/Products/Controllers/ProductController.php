@@ -3,6 +3,7 @@
 namespace App\Modules\Products\Controllers;
 
 use App\Controllers\Api\V1\ApiController;
+use App\Libraries\Cast;
 use App\Modules\Products\Enums\ProductStatus;
 use App\Modules\Products\Services\ProductService;
 use App\Modules\Products\Services\VariantService;
@@ -93,6 +94,17 @@ final class ProductController extends ApiController
     public function updateVariant(string $id): ResponseInterface
     {
         return $this->product(VariantService::create()->update((int) $id, $this->validated(ProductRules::VARIANT)));
+    }
+
+    #[OA\Put(path: '/admin/products/{id}/variant-image', operationId: 'setVariantImage', summary: 'Choisir la photo de plusieurs variantes, ou la retirer', tags: ['Produits'])]
+    #[Body(ProductRules::VARIANT_IMAGE, lists: ['variants' => ProductRules::VARIANT_ID])]
+    #[Reply('AdminProduct')]
+    public function variantImage(string $id): ResponseInterface
+    {
+        $data = $this->validated(ProductRules::VARIANT_IMAGE, ['variants' => ProductRules::VARIANT_ID]);
+        ProductService::create()->setVariantImage((int) $id, array_map(intval(...), array_column($data['variants'], 'id')), Cast::int($data['image_id']));
+
+        return $this->product((int) $id);
     }
 
     #[OA\Put(path: '/admin/variants/{id}/price-tiers', operationId: 'setPriceTiers', summary: 'Remplacer les prix dégressifs', tags: ['Produits'])]

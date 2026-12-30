@@ -37,8 +37,13 @@ export interface ProductVariant {
   id: number
   name: string
   sku: string | null
+  /** Photo à montrer pour cette variante. */
+  image_id: number | null
+  /** Options saisies, par exemple { Couleur: 'Noir', Taille: 'M' }. */
+  attributes: Record<string, string> | null
   indicative_price: string | null
   minimum_order_quantity: number
+  weight_kg: string | null
   price_tiers: PriceTier[]
 }
 

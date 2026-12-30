@@ -16,7 +16,7 @@ import { Columns, Facts, Panel } from '@/components/workspace/parts'
 import { toApiError } from '@/services/apiError'
 import { formatUsd, toCents } from '@/utils/money'
 import { confirmImport, rejectImport, suggestPrices } from '../api/products'
-import { cleanNumber, costFor, MAX_PHOTOS, photosOf, priceRows, variantNames } from '../review'
+import { cleanNumber, costFor, defaultPhotos, MAX_PHOTOS, photosOf, priceRows, variantDrafts, variantsToSend } from '../review'
 import type { Pricing, ProductImport } from '../types'
 import { PhotoPicker } from './PhotoPicker'
 
@@ -30,7 +30,7 @@ const schema = z.object({
   description: z.string().trim().max(20_000, 'Description trop longue.'),
   weight_kg: z.string().transform(cleanNumber).pipe(z.string().regex(/^((?=.*[1-9])\d{1,7}(\.\d{1,3})?)?$/, 'Poids invalide.')),
   tiers: z.array(z.object({ min_quantity: z.string().regex(/^[1-9]\d{0,8}$/, 'Quantité invalide.'), unit_price: price.or(z.literal('')) })),
-  variants: z.array(z.object({ name: z.string().trim().min(1, 'Indiquez le nom.').max(160, '160 caractères au plus.') })),
+  variants: z.array(z.object({ name: z.string().trim().min(1, 'Indiquez le nom.').max(160, '160 caractères au plus.'), image_url: z.string() })),
   attributes: z.array(z.object({ name: z.string().trim().min(1, 'À remplir.').max(100, 'Trop long.'), value: z.string().trim().min(1, 'À remplir.').max(255, 'Trop long.') })),
 })
 
@@ -72,7 +72,7 @@ export function ImportReview({ job, suggested, categories, canPublish }: ImportR
   const client = useQueryClient()
   const navigate = useNavigate()
   const allPhotos = photosOf(page)
-  const [photos, setPhotos] = useState(() => (page.images ?? []).slice(0, 8).map(({ url }) => url))
+  const [photos, setPhotos] = useState(() => defaultPhotos(page))
   const [pricing, setPricing] = useState(suggested)
   const [margin, setMargin] = useState(suggested.margin_percent)
   const [rejecting, setRejecting] = useState(false)
@@ -87,7 +87,7 @@ export function ImportReview({ job, suggested, categories, canPublish }: ImportR
       description: page.description ?? '',
       weight_kg: page.weight_kg ?? '',
       tiers: priceRows(suggested, page.minimum_order_quantity),
-      variants: variantNames(page.options).map((name) => ({ name })),
+      variants: variantDrafts(page.options),
       attributes: (page.attributes ?? []).map(({ name, value }) => ({ name, value })),
     },
   })
@@ -139,6 +139,7 @@ export function ImportReview({ job, suggested, categories, canPublish }: ImportR
           ...(empty === 0 && { minimum_order_quantity: rows[0]!.min_quantity }),
           tiers: empty === 0 ? [] : rows,
           images: photos.map((url) => ({ url })),
+          variants: variantsToSend(values.variants, photos),
         })
         const missing = photos.length - product.images.length
         const text = `« ${product.name} » est ${publish ? 'publié' : 'enregistré en brouillon'}.${missing > 0 ? ` ${missing} photo${missing > 1 ? 's n’ont' : ' n’a'} pas pu être copiée${missing > 1 ? 's' : ''}.` : ''}`
@@ -244,10 +245,11 @@ export function ImportReview({ job, suggested, categories, canPublish }: ImportR
           <PhotoPicker photos={allPhotos} selected={photos.slice(0, MAX_PHOTOS)} onChange={setPhotos} />
         </Block>
 
-        <Block title="Variantes" help="Elles ont toutes les mêmes prix. Sans variante, le produit a un modèle unique.">
+        <Block title="Variantes" help="Elles ont toutes les mêmes prix. Sans variante, le produit a un modèle unique. Une variante garde sa photo si celle-ci est choisie plus haut.">
           <ul className="grid gap-gutter-sm sm:grid-cols-2 lg:grid-cols-3">
-            {variants.fields.map(({ id }, index) => (
+            {variants.fields.map(({ id, image_url }, index) => (
               <li key={id} className="flex items-end gap-gutter-xs">
+                {photos.includes(image_url) && <img src={image_url} alt="" loading="lazy" referrerPolicy="no-referrer" className="size-11 shrink-0 rounded border border-border-subtle object-cover" />}
                 <div className="min-w-0 flex-1">
                   <TextField label={`Variante ${index + 1}`} error={errors.variants?.[index]?.name?.message} {...form.register(`variants.${index}.name`)} />
                 </div>
@@ -256,7 +258,7 @@ export function ImportReview({ job, suggested, categories, canPublish }: ImportR
             ))}
           </ul>
           <div className="mt-gutter-lg flex flex-wrap items-end gap-gutter-lg">
-            <Button variant="outline" className="min-h-11" onClick={() => variants.append({ name: '' })}>
+            <Button variant="outline" className="min-h-11" onClick={() => variants.append({ name: '', image_url: '' })}>
               <Plus className="size-4" aria-hidden="true" />
               Ajouter une variante
             </Button>

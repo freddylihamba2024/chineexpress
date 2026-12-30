@@ -18,6 +18,7 @@ $routes->put('admin/products/(:num)', [ProductController::class, 'update'], $upd
 $routes->put('admin/products/(:num)/status', [ProductController::class, 'changeStatus'], $update);
 $routes->put('admin/products/(:num)/attributes', [ProductController::class, 'attributes'], $update);
 $routes->post('admin/products/(:num)/variants', [ProductController::class, 'addVariant'], $update);
+$routes->put('admin/products/(:num)/variant-image', [ProductController::class, 'variantImage'], $update);
 $routes->post('admin/products/(:num)/images', [ProductController::class, 'addImage'], $update);
 $routes->post('admin/products/(:num)/sources', [ProductController::class, 'addSource'], $update);
 $routes->delete('admin/products/(:num)/sources/(:num)', [ProductController::class, 'removeSource'], $update);

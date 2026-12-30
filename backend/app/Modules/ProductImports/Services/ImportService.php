@@ -107,9 +107,9 @@ final class ImportService
         try {
             return $this->jobs->atomic(function () use ($id, $job, $page, $data, $images, $user): int {
                 $productId = $this->products->add($data, $user->id);
-                $this->products->attachImages($productId, $images, $data['name']);
+                $imageIds  = $this->products->attachImages($productId, $images, $data['name']);
                 $this->products->setAttributes($productId, $data['attributes']);
-                $this->addVariants($productId, $data);
+                $this->addVariants($productId, $data, $imageIds);
                 $this->products->addSource($productId, self::source($job['source_url'], $page));
 
                 if ($data['publish']) {
@@ -175,7 +175,7 @@ final class ImportService
      * @param list<string>         $urls
      * @param array<string, mixed> $page
      *
-     * @return list<string> Adresses publiques, dans l'ordre choisi
+     * @return array<string, string> Adresse d'origine => adresse publique, dans l'ordre choisi
      */
     private function saveImages(array $urls, array $page): array
     {
@@ -194,7 +194,7 @@ final class ImportService
 
         foreach (array_unique($urls) as $url) {
             try {
-                $saved[] = FileStore::savePublicImageContent($contents[$url] ?? '', 'products');
+                $saved[$url] = FileStore::savePublicImageContent($contents[$url] ?? '', 'products');
             } catch (ApiException) {
                 log_message('warning', "Import : photo ignorée {url}", ['url' => $url]);
             }
@@ -207,14 +207,16 @@ final class ImportService
      * Toutes les variantes ont les mêmes prix ; la première ligne donne le prix de base et le minimum.
      *
      * @param array<string, mixed> $data
+     * @param array<string, int>   $imageIds Adresse d'origine => photo enregistrée
      */
-    private function addVariants(int $productId, array $data): void
+    private function addVariants(int $productId, array $data, array $imageIds): void
     {
-        $base  = $data['tiers'][0] ?? null;
-        $names = array_unique(array_map(trim(...), array_column($data['variants'], 'name'))) ?: ['Standard'];
+        $base    = $data['tiers'][0] ?? null;
+        $names   = array_unique(array_map(trim(...), array_column($data['variants'], 'name'))) ?: ['Standard'];
+        $byImage = [];
 
-        foreach ($names as $name) {
-            $this->products->addVariant($productId, [
+        foreach ($names as $index => $name) {
+            $variantId = $this->products->addVariant($productId, [
                 'name'                   => $name,
                 'sku'                    => null,
                 'attributes'             => null,
@@ -222,6 +224,15 @@ final class ImportService
                 'minimum_order_quantity' => $base['min_quantity'] ?? $data['minimum_order_quantity'],
                 'weight_kg'              => $data['weight_kg'],
             ], array_diff_key($data['tiers'], [0 => true]));
+
+            // Une photo non choisie, ou qui n'a pas pu être copiée, laisse la variante sans photo.
+            if (($imageId = $imageIds[$data['variants'][$index]['image_url'] ?? ''] ?? null) !== null) {
+                $byImage[$imageId][] = $variantId;
+            }
+        }
+
+        foreach ($byImage as $imageId => $variantIds) {
+            $this->products->setVariantImage($productId, $variantIds, $imageId);
         }
     }
 

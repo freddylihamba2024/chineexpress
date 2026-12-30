@@ -15,12 +15,22 @@ export const isPrice = (value: string) => /^(?=.*[1-9])\d{1,10}(\.\d{1,2})?$/.te
 /** Prix du fournisseur, tel que lu sur sa page. */
 export const sourcePrice = (tier: SourceTier | undefined) => (tier ? `${String(tier.price).replace('.', ',')} ${tier.currency ?? '(devise inconnue)'}` : 'Prix non trouvé')
 
-/** Une variante par combinaison : « Noir / M ». Au-delà de 50, la première option seulement. */
-export function variantNames(options: CapturedPage['options'] = []): string[] {
-  const groups = new Map<string, string[]>()
-  options.forEach(({ name, value }) => groups.set(name, [...(groups.get(name) ?? []), value]))
+export interface VariantDraft {
+  name: string
+  /** Photo du fournisseur pour cette variante ; vide si aucune. */
+  image_url: string
+}
+
+/** Une variante par combinaison : « Noir / M », avec la photo de sa couleur. Au-delà de 50, la première option seulement. */
+export function variantDrafts(options: CapturedPage['options'] = []): VariantDraft[] {
+  const groups = new Map<string, VariantDraft[]>()
+  options.forEach(({ name, value, image_url }) => groups.set(name, [...(groups.get(name) ?? []), { name: value, image_url: image_url ?? '' }]))
   const lists = [...groups.values()]
-  const combine = (parts: string[][]) => parts.reduce<string[]>((names, values) => (names.length === 0 ? values : names.flatMap((name) => values.map((value) => `${name} / ${value}`))), [])
+  const combine = (parts: VariantDraft[][]) =>
+    parts.reduce<VariantDraft[]>(
+      (drafts, values) => (drafts.length === 0 ? values : drafts.flatMap((draft) => values.map((value) => ({ name: `${draft.name} / ${value.name}`, image_url: draft.image_url || value.image_url })))),
+      [],
+    )
   const count = lists.reduce((total, values) => total * values.length, 1)
   return combine(count > MAX_VARIANTS ? lists.slice(0, 1) : lists).slice(0, MAX_VARIANTS)
 }
@@ -29,6 +39,17 @@ export function variantNames(options: CapturedPage['options'] = []): string[] {
 export const photosOf = ({ images = [], options = [] }: CapturedPage): string[] => [
   ...new Set([...images.map(({ url }) => url), ...options.flatMap(({ image_url }) => image_url ?? [])]),
 ]
+
+/** Photos proposées au départ : jusqu'à 8 photos du produit, puis celles des variantes, dans la limite de l'API. */
+export function defaultPhotos({ images = [], options = [] }: CapturedPage): string[] {
+  const variants = new Set(options.flatMap(({ image_url }) => image_url || []))
+  const product = images.map(({ url }) => url).slice(0, Math.max(1, Math.min(8, MAX_PHOTOS - variants.size)))
+  return [...new Set([...product, ...variants])].slice(0, MAX_PHOTOS)
+}
+
+/** Variantes à envoyer : la photo n'est gardée que si elle est choisie. */
+export const variantsToSend = (drafts: VariantDraft[], photos: string[]) =>
+  drafts.map(({ name, image_url }) => ({ name, ...(photos.includes(image_url) && { image_url }) }))
 
 /** Lignes de prix acceptées par le catalogue : la quantité augmente et le prix baisse à chaque ligne. */
 export function priceRows({ tiers }: Pricing, minimum: number | null | undefined): { min_quantity: string; unit_price: string }[] {

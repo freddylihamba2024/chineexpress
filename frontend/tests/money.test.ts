@@ -6,7 +6,7 @@ import { toCents } from '@/utils/money'
 const variant: ProductVariant = {
   id: 1,
   name: 'Standard',
-  sku: null,
+  sku: null, image_id: null, attributes: null, weight_kg: null,
   indicative_price: '14.50',
   minimum_order_quantity: 5,
   price_tiers: [

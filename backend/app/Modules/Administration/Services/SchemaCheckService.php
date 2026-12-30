@@ -8,7 +8,7 @@ use App\Modules\Administration\Models\DatabaseSchemaModel;
 final class SchemaCheckService
 {
     /** Schéma initial puis migrations. */
-    private const REFERENCES = ['schema.sql', 'migrations-lot1.sql', 'migrations-lot2.sql', 'migrations-lot3.sql', 'migrations-lot4.sql', 'migrations-lot5.sql'];
+    private const REFERENCES = ['schema.sql', 'migrations-lot1.sql', 'migrations-lot2.sql', 'migrations-lot3.sql', 'migrations-lot4.sql', 'migrations-lot5.sql', 'migrations-lot6.sql'];
 
     /** Suivi des migrations de CodeIgniter. */
     private const IGNORED_TABLES = ['migrations' => true];

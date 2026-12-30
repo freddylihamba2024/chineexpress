@@ -16,7 +16,7 @@ import { usePageMeta } from '@/hooks/usePageMeta'
 import { toApiError } from '@/services/apiError'
 import { formatUsd, toCents } from '@/utils/money'
 import { confirmImport, getImport, listCategories, suggestPrices } from '../api/products'
-import { cleanNumber, costFor, isPrice, priceRows, variantNames } from '../review'
+import { cleanNumber, costFor, defaultPhotos, isPrice, priceRows, variantDrafts, variantsToSend } from '../review'
 import { readSelection } from '../selection'
 import type { Pricing, ProductImport } from '../types'
 
@@ -64,6 +64,7 @@ function confirm({ job, pricing, name, category, summary, price }: Draft, publis
   const [first, ...others] = priceRows(pricing, page.minimum_order_quantity)
   const base = cleanNumber(price)
   const description = page.description ?? ''
+  const photos = defaultPhotos(page)
 
   return confirmImport(job.id, {
     name: name.trim(),
@@ -76,8 +77,8 @@ function confirm({ job, pricing, name, category, summary, price }: Draft, publis
     publish,
     ...(base === '' && { minimum_order_quantity: first!.min_quantity }),
     tiers: base === '' ? [] : [{ min_quantity: first!.min_quantity, unit_price: base }, ...others.filter(({ unit_price }) => toCents(unit_price) < toCents(base))],
-    images: (page.images ?? []).slice(0, 8).map(({ url }) => ({ url })),
-    variants: variantNames(page.options).map((variant) => ({ name: variant })),
+    images: photos.map((url) => ({ url })),
+    variants: variantsToSend(variantDrafts(page.options), photos),
     attributes: (page.attributes ?? []).map(({ name: label, value }) => ({ name: label, value })),
   })
 }

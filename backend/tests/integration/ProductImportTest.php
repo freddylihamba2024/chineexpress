@@ -115,6 +115,45 @@ final class ProductImportTest extends CIUnitTestCase
         $this->assertSame(['5.25', null], array_column(PricingService::create()->suggest($tiers, '50')['tiers'], 'unit_price'));
     }
 
+    public function testVariantsKeepTheirPhotoUntilItIsRemoved(): void
+    {
+        $service   = ProductService::create();
+        $productId = ImportService::create()->confirm($this->capture()['id'], self::REVIEWED, $this->buyer);
+        $images    = $service->attachImages($productId, ['noir' => '/media/products/zztest-1.png', 'blanc' => '/media/products/zztest-2.png'], null);
+        [$black, $white] = array_column($service->details($productId, $this->buyer)['variants'], 'id');
+
+        $service->setVariantImage($productId, [$black], $images['noir']);
+        $service->setVariantImage($productId, [$white], $images['blanc']);
+        $this->assertSame([$images['noir'], $images['blanc']], $this->variantImages($productId));
+
+        $this->assertRefused(422, fn () => $service->setVariantImage($productId, [$black], $images['blanc'] + 1000));
+        $this->assertRefused(422, fn () => $service->setVariantImage($productId, [$white + 1000], $images['blanc']));
+
+        $service->removeImage($images['noir']);
+        $service->setVariantImage($productId, [$white], null);
+        $this->assertSame([null, null], $this->variantImages($productId));
+    }
+
+    /** Les photos sont copiées avant : ici, seul le lien avec les variantes est vérifié. */
+    public function testImportLinksPhotosToVariants(): void
+    {
+        $service   = ImportService::create();
+        $productId = ImportService::create()->confirm($this->capture()['id'], ['variants' => [['name' => 'Provisoire']]] + self::REVIEWED, $this->buyer);
+        $images    = ProductService::create()->attachImages($productId, ['https://exemple.cn/rouge.jpg' => '/media/products/zztest-3.png'], null);
+
+        $variants = [['name' => 'Rouge / M', 'image_url' => 'https://exemple.cn/rouge.jpg'], ['name' => 'Rouge / L', 'image_url' => 'https://exemple.cn/rouge.jpg'], ['name' => 'Vert / M', 'image_url' => 'https://exemple.cn/absente.jpg'], ['name' => 'Gris / M']];
+        self::getPrivateMethodInvoker($service, 'addVariants')($productId, ['variants' => $variants] + self::REVIEWED, $images);
+
+        $red = $images['https://exemple.cn/rouge.jpg'];
+        $this->assertSame([null, $red, $red, null, null], $this->variantImages($productId));
+    }
+
+    /** @return list<int|null> */
+    private function variantImages(int $productId): array
+    {
+        return array_column(ProductService::create()->details($productId, $this->buyer)['variants'], 'image_id');
+    }
+
     /** @return array<string, mixed> */
     private function capture(string $url = self::URL): array
     {
