@@ -2030,6 +2030,81 @@
                 ]
             }
         },
+        "/me/email/code": {
+            "post": {
+                "tags": [
+                    "Mon compte"
+                ],
+                "summary": "Recevoir un code de vérification par e-mail",
+                "operationId": "sendEmailCode",
+                "responses": {
+                    "204": {
+                        "description": "Fait"
+                    },
+                    "default": {
+                        "$ref": "#/components/responses/Error"
+                    }
+                },
+                "security": [
+                    {
+                        "bearerAuth": []
+                    }
+                ]
+            }
+        },
+        "/me/email/verify": {
+            "post": {
+                "tags": [
+                    "Mon compte"
+                ],
+                "summary": "Vérifier son e-mail avec le code reçu",
+                "operationId": "verifyEmail",
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "required": [
+                                    "code"
+                                ],
+                                "properties": {
+                                    "code": {
+                                        "description": "code",
+                                        "type": "string"
+                                    }
+                                },
+                                "type": "object"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "200": {
+                        "description": "Succès",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "properties": {
+                                        "data": {
+                                            "$ref": "#/components/schemas/Me"
+                                        }
+                                    },
+                                    "type": "object"
+                                }
+                            }
+                        }
+                    },
+                    "default": {
+                        "$ref": "#/components/responses/Error"
+                    }
+                },
+                "security": [
+                    {
+                        "bearerAuth": []
+                    }
+                ]
+            }
+        },
         "/me/phone/code": {
             "post": {
                 "tags": [
@@ -15276,6 +15351,9 @@
                                     "closed"
                                 ]
                             },
+                            "email_verified": {
+                                "type": "boolean"
+                            },
                             "phone_verified": {
                                 "type": "boolean"
                             },
@@ -15310,6 +15388,10 @@
                             "company_name": {
                                 "type": "string",
                                 "nullable": true
+                            },
+                            "needs_contact": {
+                                "description": "E-mail ou téléphone à confirmer avant une demande de devis",
+                                "type": "boolean"
                             },
                             "permissions": {
                                 "type": "array",

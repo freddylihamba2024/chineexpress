@@ -31,7 +31,7 @@ const code = z.string().trim().regex(/^\d{6}$/, 'Le code contient 6 chiffres.')
 
 export const resetSchema = z.object({ code, password })
 
-export const phoneCodeSchema = z.object({ code })
+export const contactCodeSchema = z.object({ code })
 
 export const identitySchema = z.object({
   first_name: required('Indiquez votre prénom.').max(100, 'Prénom trop long.'),

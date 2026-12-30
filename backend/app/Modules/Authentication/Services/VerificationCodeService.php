@@ -50,6 +50,11 @@ final class VerificationCodeService
         });
     }
 
+    public function cancel(int $userId, string $purpose): void
+    {
+        $this->codes->consumeAll($userId, $purpose);
+    }
+
     public static function refused(): ApiException
     {
         return ApiException::validation(['code' => 'Code incorrect ou expiré.']);

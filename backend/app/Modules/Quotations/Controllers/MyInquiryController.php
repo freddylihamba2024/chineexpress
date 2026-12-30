@@ -3,6 +3,7 @@
 namespace App\Modules\Quotations\Controllers;
 
 use App\Controllers\Api\V1\ApiController;
+use App\Modules\Authentication\Services\EmailService;
 use App\Modules\Quotations\Enums\InquiryStatus;
 use App\Modules\Quotations\Services\InquiryService;
 use App\Modules\Quotations\Validation\InquiryRules;
@@ -28,6 +29,8 @@ final class MyInquiryController extends ApiController
     #[Reply('Inquiry', 201)]
     public function create(): ResponseInterface
     {
+        EmailService::create()->assertContactVerified($this->user()->id);
+
         $data    = $this->validated(InquiryRules::SUBMIT, ['items' => InquiryRules::ITEM]);
         $service = InquiryService::create();
         $id      = $service->submit($this->user()->id, $data, $data['items']);

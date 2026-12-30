@@ -20,7 +20,7 @@
 | Codes par e-mail | Écrits dans les logs jusqu'à la configuration du serveur SMTP |
 | Demande de devis | Compte obligatoire à l'envoi ; catalogue et panier accessibles sans compte |
 | Promesses publiques | Pas de taux de frais, de délai de devis ni de dédouanement inclus affichés |
-| Compte client | Actif dès l'inscription, même si le numéro n'est pas encore vérifié |
+| Compte client | Actif dès l'inscription. E-mail ou téléphone à confirmer avant la première demande de devis, sauf comptes créés avant `auth.contactCheckSince` |
 
 ## Choix faits pendant le développement, à confirmer
 

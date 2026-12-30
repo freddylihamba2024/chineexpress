@@ -14,6 +14,8 @@ $routes->post('auth/password/reset', [AuthController::class, 'resetPassword']);
 
 $routes->get('me', [MeController::class, 'show'], ['filter' => 'auth']);
 $routes->put('me', [MeController::class, 'update'], ['filter' => 'auth']);
+$routes->post('me/email/code', [MeController::class, 'sendEmailCode'], ['filter' => 'auth']);
+$routes->post('me/email/verify', [MeController::class, 'verifyEmail'], ['filter' => 'auth']);
 $routes->post('me/phone/code', [MeController::class, 'sendPhoneCode'], ['filter' => 'auth']);
 $routes->post('me/phone/verify', [MeController::class, 'verifyPhone'], ['filter' => 'auth']);
 $routes->put('me/password', [MeController::class, 'changePassword'], ['filter' => 'auth']);

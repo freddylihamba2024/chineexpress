@@ -10,7 +10,7 @@ const verbs: Record<string, string> = {
   sent: 'envoi', accepted: 'acceptation', rejected: 'refus', withdrawn: 'retrait', cancelled: 'annulation', confirmed: 'confirmation', declared: 'déclaration', requested: 'demande',
   recorded: 'saisie', closed: 'clôture', planned: 'planification', captured: 'capture', submitted: 'ajout', decided: 'décision', issue_reported: 'difficulté signalée',
   shipping_priced: 'prix du transport', attributes_changed: 'caractéristiques', source_added: 'lien ajouté', source_removed: 'lien retiré', price_tiers_changed: 'paliers de prix',
-  permissions_changed: 'changement de permissions', roles_changed: 'changement de rôles', password_changed: 'nouveau mot de passe', phone_verified: 'téléphone vérifié',
+  permissions_changed: 'changement de permissions', roles_changed: 'changement de rôles', password_changed: 'nouveau mot de passe', phone_verified: 'téléphone vérifié', email_verified: 'e-mail vérifié',
   shipment_added: 'expédition ajoutée', shipment_removed: 'expédition retirée', product_linked: 'produit lié', verification_changed: 'vérification',
   cost_recorded: 'coût ajouté', cost_removed: 'coût retiré', login: 'connexion', refresh_token_reused: 'session suspecte fermée',
 }

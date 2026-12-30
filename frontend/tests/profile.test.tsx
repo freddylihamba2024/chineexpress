@@ -11,7 +11,7 @@ import { targetUrl } from '@/features/notifications/target'
 vi.mock('@/features/auth/api/profile')
 
 const user: CurrentUser = {
-  id: 1, first_name: 'Test', last_name: 'Client', email: null, phone: '+243', phone_verified: false, account_type: 'individual', company_name: null,
+  id: 1, first_name: 'Test', last_name: 'Client', email: null, email_verified: false, phone: '+243', phone_verified: false, needs_contact: false, account_type: 'individual', company_name: null,
   roles: ['CUSTOMER'], permissions: [],
 }
 let client: QueryClient

@@ -21,6 +21,7 @@ final class UserData
             'phone'          => $row['phone'],
             'account_type'   => $row['account_type'],
             'status'         => $row['status'],
+            'email_verified' => $row['email_verified_at'] !== null,
             'phone_verified' => $row['phone_verified_at'] !== null,
             'roles'          => $roles,
             'last_login_at'  => $row['last_login_at'],

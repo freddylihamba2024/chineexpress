@@ -7,7 +7,7 @@ use CodeIgniter\Database\Exceptions\DatabaseException;
 
 class UserModel extends BaseModel
 {
-    private const PUBLIC_COLUMNS = 'u.id, u.first_name, u.last_name, u.email, u.phone, u.account_type, u.status, u.phone_verified_at, u.last_login_at, u.created_at';
+    private const PUBLIC_COLUMNS = 'u.id, u.first_name, u.last_name, u.email, u.phone, u.account_type, u.status, u.email_verified_at, u.phone_verified_at, u.last_login_at, u.created_at';
 
     private const DUPLICATE_KEY = 1062;
 
