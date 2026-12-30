@@ -14,3 +14,4 @@
 - Le panier (`src/store/cart.ts`) reste dans le navigateur, sans prix : ils sont relus dans le catalogue à chaque affichage.
 - Dans `index.html`, garder les repères `meta:start` et `meta:end` : le backend y écrit les informations du produit.
 - Les réponses de l'API ne sont pas mises en cache par la PWA (prix, devis, paiements).
+- Une nouvelle version s'installe seule ; si une saisie est en cours, au changement de page suivant (`AutoUpdate`).

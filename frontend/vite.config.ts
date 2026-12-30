@@ -9,6 +9,7 @@ export default defineConfig({
     react(),
     tailwindcss(),
     VitePWA({
+      // « prompt » laisse AutoUpdate choisir le moment ; l'utilisateur ne voit aucune question.
       registerType: 'prompt',
       includeAssets: ['favicon.svg'],
       manifest: {
