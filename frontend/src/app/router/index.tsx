@@ -25,8 +25,10 @@ import { CataloguePage } from '@/features/storefront/pages/CataloguePage'
 import { FreightPage } from '@/features/storefront/pages/FreightPage'
 import { HelpPage } from '@/features/storefront/pages/HelpPage'
 import { HomePage } from '@/features/storefront/pages/HomePage'
+import { PrivacyPage } from '@/features/storefront/pages/PrivacyPage'
 import { ProductPage } from '@/features/storefront/pages/ProductPage'
 import { SendInquiryPage } from '@/features/storefront/pages/SendInquiryPage'
+import { TermsPage } from '@/features/storefront/pages/TermsPage'
 import { WholesalePage } from '@/features/storefront/pages/WholesalePage'
 import { MyConversationPage } from '@/features/support/pages/MyConversationPage'
 import { MyConversationsPage } from '@/features/support/pages/MyConversationsPage'
@@ -86,6 +88,8 @@ export const router = createBrowserRouter([
           { path: 'grossistes', element: <WholesalePage /> },
           { path: 'calculateur-fret', element: <FreightPage /> },
           { path: 'aide', element: <HelpPage /> },
+          { path: 'conditions', element: <TermsPage /> },
+          { path: 'confidentialite', element: <PrivacyPage /> },
         ],
       },
       ...workspaceRoutes,
