@@ -6,6 +6,7 @@ use App\Exceptions\ApiException;
 use App\Libraries\Cast;
 use App\Libraries\CurrentUser;
 use App\Libraries\Dates;
+use App\Libraries\Money;
 use App\Modules\Administration\Services\AuditService;
 use App\Modules\Attachments\Enums\AttachedTo;
 use App\Modules\Attachments\Enums\Visibility;
@@ -14,6 +15,7 @@ use App\Modules\Customers\Services\AddressService;
 use App\Modules\Notifications\Enums\EmailTemplate;
 use App\Modules\Notifications\Services\NotificationService;
 use App\Modules\Products\Services\CatalogService;
+use App\Modules\Products\Services\VariantService;
 use App\Modules\Quotations\DTO\InquiryData;
 use App\Modules\Quotations\Enums\InquiryStatus;
 use App\Modules\Quotations\Models\InquiryModel;
@@ -81,7 +83,7 @@ final class InquiryService
     {
         $row = $this->find($id);
 
-        return InquiryData::staffRow($row) + $this->content($row) + [
+        return InquiryData::staffRow($row) + ['items' => array_map($this->staffItem(...), $this->inquiries->items($id))] + $this->content($row) + [
             'files'           => $this->files->forStaff(AttachedTo::Inquiry, $id),
             'supplier_quotes' => $viewer->can('supplier_quotes.view') ? SourcingService::create()->quotesOf($id) : null,
         ];
@@ -100,6 +102,7 @@ final class InquiryService
         }
 
         $rows = array_map($this->item(...), $items, array_keys($items));
+        self::assertMinimum($rows);
 
         return $this->inquiries->atomic(function () use ($customerId, $data, $rows, $addressId): int {
             $id = $this->inquiries->submit([
@@ -116,6 +119,25 @@ final class InquiryService
 
             return $id;
         });
+    }
+
+    /**
+     * Une demande avec un article sans prix passe : son montant n'est connu qu'au devis, où le contrôle se refait.
+     *
+     * @param list<array<string, mixed>> $rows
+     */
+    private static function assertMinimum(array $rows): void
+    {
+        if (in_array(null, array_column($rows, 'unit_price_snapshot'), true)) {
+            return;
+        }
+
+        $minimum = OrderMinimumService::create();
+        $total   = Money::add(...array_map(static fn (array $row): string => Money::mul($row['unit_price_snapshot'], (int) $row['requested_quantity']), $rows));
+
+        if ($minimum->isMissed($total)) {
+            throw ApiException::conflict("Le minimum par commande est de {$minimum->amount()} USD de marchandise. Votre demande est de {$total} USD.");
+        }
     }
 
     /** @return array<string, mixed> */
@@ -253,7 +275,22 @@ final class InquiryService
             'requested_quantity'       => $quantity,
             'requested_specifications' => $item['specifications'],
             'customer_note'            => Cast::text($item['note']),
+            'unit_price_snapshot'      => $product['unit_price'] ?? null,
         ];
+    }
+
+    /**
+     * @param array<string, mixed> $row
+     *
+     * @return array<string, mixed>
+     */
+    private function staffItem(array $row): array
+    {
+        $price = $row['product_id'] === null || $row['variant_id'] === null
+            ? null
+            : VariantService::create()->priceFor((int) $row['product_id'], (int) $row['variant_id'], (int) $row['requested_quantity']);
+
+        return InquiryData::staffItem($row, $price);
     }
 
     /**

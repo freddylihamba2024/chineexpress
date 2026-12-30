@@ -58,7 +58,7 @@ class QuoteModel extends BaseModel
     public function items(int $id): array
     {
         return $this->db->query(
-            'SELECT qi.*, it.variant_id, it.requested_specifications, v.sku, s.name AS supplier_name, sq.unit_price AS supplier_unit_price, sq.currency_code AS supplier_currency
+            'SELECT qi.*, it.variant_id, it.requested_specifications, it.requested_quantity, it.unit_price_snapshot, v.sku, s.name AS supplier_name, sq.unit_price AS supplier_unit_price, sq.currency_code AS supplier_currency
                FROM customer_quote_items qi
                LEFT JOIN inquiry_items it ON it.id = qi.inquiry_item_id
                LEFT JOIN product_variants v ON v.id = it.variant_id
@@ -101,6 +101,31 @@ class QuoteModel extends BaseModel
     public function overdue(): array
     {
         return $this->db->query("SELECT id, quote_number, customer_id FROM customer_quotes WHERE status = 'sent' AND valid_until < UTC_TIMESTAMP() ORDER BY id LIMIT 500")->getResultArray();
+    }
+
+    /**
+     * Devis à rappeler. Un devis envoyé depuis moins longtemps que ce délai attend, pour ne pas suivre de trop près son envoi.
+     *
+     * @return list<array<string, mixed>>
+     */
+    public function expiringWithin(int $hours): array
+    {
+        return $this->db->query(
+            "SELECT id, quote_number, customer_id, total_amount, currency_code, valid_until FROM customer_quotes
+              WHERE status = 'sent' AND reminded_at IS NULL
+                AND valid_until > UTC_TIMESTAMP() AND valid_until <= UTC_TIMESTAMP() + INTERVAL ? HOUR
+                AND sent_at <= UTC_TIMESTAMP() - INTERVAL ? HOUR
+              ORDER BY valid_until LIMIT 500",
+            [$hours, $hours],
+        )->getResultArray();
+    }
+
+    /** @return bool Faux si le client vient de répondre, ou si le rappel est déjà parti */
+    public function markReminded(int $id): bool
+    {
+        $this->db->query("UPDATE customer_quotes SET reminded_at = UTC_TIMESTAMP() WHERE id = ? AND status = 'sent' AND reminded_at IS NULL", [$id]);
+
+        return $this->db->affectedRows() === 1;
     }
 
     /** @return bool Faux si le client vient de répondre */

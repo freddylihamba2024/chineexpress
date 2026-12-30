@@ -5,11 +5,13 @@ import { Price } from './Price'
 interface CartSummaryProps {
   subtotal: number
   isPartial: boolean
+  /** En centimes ; 0 : aucune règle. */
+  orderMinimum: number
   children?: ReactNode
 }
 
 /** Aucun total « à payer » ici : les frais et le transport ne sont pas encore connus. */
-export function CartSummary({ subtotal, isPartial, children }: CartSummaryProps) {
+export function CartSummary({ subtotal, isPartial, orderMinimum, children }: CartSummaryProps) {
   return (
     <Card className="flex flex-col gap-gutter-lg p-gutter-xl">
       <h2 className="font-headline text-headline-sm text-primary-navy">Estimation</h2>
@@ -18,6 +20,12 @@ export function CartSummary({ subtotal, isPartial, children }: CartSummaryProps)
           <dt>Marchandise</dt>
           <dd>{subtotal > 0 ? <Price cents={subtotal} /> : 'Sur devis'}</dd>
         </div>
+        {orderMinimum > 0 && (
+          <div className="flex justify-between gap-gutter-lg text-light-on-surface-variant">
+            <dt>Minimum par commande</dt>
+            <dd><Price cents={orderMinimum} /></dd>
+          </div>
+        )}
         <div className="flex justify-between gap-gutter-lg text-light-on-surface-variant">
           <dt>Frais de service</dt>
           <dd>Dans le devis</dd>

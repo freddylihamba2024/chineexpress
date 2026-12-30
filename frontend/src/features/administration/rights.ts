@@ -9,7 +9,7 @@ export const areas = [
   { name: 'Achats en Chine', short: 'Achats', modules: ['supplier_quotes', 'purchases', 'suppliers'] },
   { name: 'Expéditions et groupages', short: 'Transport', modules: ['shipments'] },
   { name: 'Produits', short: 'Produits', modules: ['products'] },
-  { name: 'Équipe, marges et réglages', short: 'Gestion', modules: ['users', 'roles', 'settings', 'audit'] },
+  { name: 'Équipe, marges et réglages', short: 'Gestion', modules: ['users', 'roles', 'settings', 'audit', 'profits'] },
 ]
 
 const isAssigned = (code: string) => code.endsWith('_assigned')

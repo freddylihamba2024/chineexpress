@@ -86,11 +86,12 @@ class PaymentModel extends BaseModel
     private function listing(): BaseBuilder
     {
         return $this->db->table('payments p')
-            ->select('p.*, m.code AS method_code, m.name AS method_name, o.order_number, u.first_name, u.last_name, v.first_name AS verifier_first_name, v.last_name AS verifier_last_name')
+            ->select('p.*, m.code AS method_code, m.name AS method_name, o.order_number, u.first_name, u.last_name, v.first_name AS verifier_first_name, v.last_name AS verifier_last_name, w.first_name AS recorder_first_name, w.last_name AS recorder_last_name')
             ->select("(SELECT COALESCE(SUM(r.amount), 0) FROM refunds r WHERE r.payment_id = p.id AND r.status = 'completed') AS refunded_amount", false)
             ->join('payment_methods m', 'm.id = p.payment_method_id')
             ->join('orders o', 'o.id = p.order_id')
             ->join('users u', 'u.id = p.customer_id')
-            ->join('users v', 'v.id = p.verified_by', 'left');
+            ->join('users v', 'v.id = p.verified_by', 'left')
+            ->join('users w', 'w.id = p.recorded_by', 'left');
     }
 }

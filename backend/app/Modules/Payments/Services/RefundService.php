@@ -83,6 +83,11 @@ final class RefundService
             throw ApiException::validation(['external_reference' => 'Indiquez la référence du versement au client.']);
         }
 
+        // Deux personnes pour l'argent. Le demandeur peut encore refuser sa propre demande.
+        if ($next === RefundStatus::Approved && (int) $refund['requested_by'] === $actorId) {
+            throw ApiException::forbidden('Vous avez demandé ce remboursement : une autre personne doit l’approuver.');
+        }
+
         $this->refunds->atomic(function () use ($id, $next, $reference, $actorId, $refund): void {
             $this->orders->lock((int) $refund['order_id']);
             $payment = $this->payments->lock((int) $refund['payment_id']);

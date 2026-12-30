@@ -485,6 +485,35 @@
                 }
             }
         },
+        "/reference/order-minimum": {
+            "get": {
+                "tags": [
+                    "Référentiels"
+                ],
+                "summary": "Montant minimum de marchandise par commande, en USD ; 0 : aucun",
+                "operationId": "getOrderMinimum",
+                "responses": {
+                    "200": {
+                        "description": "Succès",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "properties": {
+                                        "data": {
+                                            "$ref": "#/components/schemas/OrderMinimum"
+                                        }
+                                    },
+                                    "type": "object"
+                                }
+                            }
+                        }
+                    },
+                    "default": {
+                        "$ref": "#/components/responses/Error"
+                    }
+                }
+            }
+        },
         "/admin/provinces": {
             "post": {
                 "tags": [
@@ -694,6 +723,79 @@
                 ]
             }
         },
+        "/admin/settings/legal": {
+            "put": {
+                "tags": [
+                    "Paramètres"
+                ],
+                "summary": "Mentions légales des devis, factures et reçus",
+                "operationId": "setCompanyLegal",
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "properties": {
+                                    "name": {
+                                        "description": "nom officiel",
+                                        "type": "string",
+                                        "nullable": true,
+                                        "maxLength": 150
+                                    },
+                                    "rccm": {
+                                        "description": "RCCM",
+                                        "type": "string",
+                                        "nullable": true,
+                                        "maxLength": 60
+                                    },
+                                    "national_id": {
+                                        "description": "identification nationale",
+                                        "type": "string",
+                                        "nullable": true,
+                                        "maxLength": 60
+                                    },
+                                    "tax_number": {
+                                        "description": "numéro impôt",
+                                        "type": "string",
+                                        "nullable": true,
+                                        "maxLength": 60
+                                    }
+                                },
+                                "type": "object"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "200": {
+                        "description": "Succès",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "properties": {
+                                        "data": {
+                                            "type": "array",
+                                            "items": {
+                                                "$ref": "#/components/schemas/Setting"
+                                            }
+                                        }
+                                    },
+                                    "type": "object"
+                                }
+                            }
+                        }
+                    },
+                    "default": {
+                        "$ref": "#/components/responses/Error"
+                    }
+                },
+                "security": [
+                    {
+                        "bearerAuth": []
+                    }
+                ]
+            }
+        },
         "/admin/settings/payment-instructions": {
             "put": {
                 "tags": [
@@ -862,6 +964,126 @@
                                     "days": {
                                         "description": "jours",
                                         "type": "integer"
+                                    }
+                                },
+                                "type": "object"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "200": {
+                        "description": "Succès",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "properties": {
+                                        "data": {
+                                            "type": "array",
+                                            "items": {
+                                                "$ref": "#/components/schemas/Setting"
+                                            }
+                                        }
+                                    },
+                                    "type": "object"
+                                }
+                            }
+                        }
+                    },
+                    "default": {
+                        "$ref": "#/components/responses/Error"
+                    }
+                },
+                "security": [
+                    {
+                        "bearerAuth": []
+                    }
+                ]
+            }
+        },
+        "/admin/settings/service-fee": {
+            "put": {
+                "tags": [
+                    "Paramètres"
+                ],
+                "summary": "Frais de service prévus dans un devis",
+                "operationId": "setServiceFee",
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "required": [
+                                    "percent",
+                                    "minimum"
+                                ],
+                                "properties": {
+                                    "percent": {
+                                        "description": "pourcentage de la marchandise",
+                                        "type": "string",
+                                        "example": "480.00"
+                                    },
+                                    "minimum": {
+                                        "description": "minimum (USD)",
+                                        "type": "string",
+                                        "example": "480.00"
+                                    }
+                                },
+                                "type": "object"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "200": {
+                        "description": "Succès",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "properties": {
+                                        "data": {
+                                            "type": "array",
+                                            "items": {
+                                                "$ref": "#/components/schemas/Setting"
+                                            }
+                                        }
+                                    },
+                                    "type": "object"
+                                }
+                            }
+                        }
+                    },
+                    "default": {
+                        "$ref": "#/components/responses/Error"
+                    }
+                },
+                "security": [
+                    {
+                        "bearerAuth": []
+                    }
+                ]
+            }
+        },
+        "/admin/settings/order-minimum": {
+            "put": {
+                "tags": [
+                    "Paramètres"
+                ],
+                "summary": "Montant minimum de marchandise par commande ; 0 : aucun",
+                "operationId": "setOrderMinimum",
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "required": [
+                                    "amount"
+                                ],
+                                "properties": {
+                                    "amount": {
+                                        "description": "minimum de marchandise (USD)",
+                                        "type": "string",
+                                        "example": "480.00"
                                     }
                                 },
                                 "type": "object"
@@ -2802,6 +3024,246 @@
                                         }
                                     },
                                     "type": "object"
+                                }
+                            }
+                        }
+                    },
+                    "default": {
+                        "$ref": "#/components/responses/Error"
+                    }
+                },
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "integer"
+                        }
+                    }
+                ],
+                "security": [
+                    {
+                        "bearerAuth": []
+                    }
+                ]
+            }
+        },
+        "/me/quotes/{id}/pdf": {
+            "get": {
+                "tags": [
+                    "Documents"
+                ],
+                "summary": "Mon devis en PDF",
+                "operationId": "myQuotePdf",
+                "responses": {
+                    "200": {
+                        "description": "Document PDF",
+                        "content": {
+                            "application/pdf": {
+                                "schema": {
+                                    "type": "string",
+                                    "format": "binary"
+                                }
+                            }
+                        }
+                    },
+                    "default": {
+                        "$ref": "#/components/responses/Error"
+                    }
+                },
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "integer"
+                        }
+                    }
+                ],
+                "security": [
+                    {
+                        "bearerAuth": []
+                    }
+                ]
+            }
+        },
+        "/me/orders/{id}/pdf": {
+            "get": {
+                "tags": [
+                    "Documents"
+                ],
+                "summary": "La facture de ma commande en PDF",
+                "operationId": "myInvoicePdf",
+                "responses": {
+                    "200": {
+                        "description": "Document PDF",
+                        "content": {
+                            "application/pdf": {
+                                "schema": {
+                                    "type": "string",
+                                    "format": "binary"
+                                }
+                            }
+                        }
+                    },
+                    "default": {
+                        "$ref": "#/components/responses/Error"
+                    }
+                },
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "integer"
+                        }
+                    }
+                ],
+                "security": [
+                    {
+                        "bearerAuth": []
+                    }
+                ]
+            }
+        },
+        "/me/payments/{id}/pdf": {
+            "get": {
+                "tags": [
+                    "Documents"
+                ],
+                "summary": "Le reçu de mon paiement confirmé en PDF",
+                "operationId": "myReceiptPdf",
+                "responses": {
+                    "200": {
+                        "description": "Document PDF",
+                        "content": {
+                            "application/pdf": {
+                                "schema": {
+                                    "type": "string",
+                                    "format": "binary"
+                                }
+                            }
+                        }
+                    },
+                    "default": {
+                        "$ref": "#/components/responses/Error"
+                    }
+                },
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "integer"
+                        }
+                    }
+                ],
+                "security": [
+                    {
+                        "bearerAuth": []
+                    }
+                ]
+            }
+        },
+        "/admin/quotes/{id}/pdf": {
+            "get": {
+                "tags": [
+                    "Documents"
+                ],
+                "summary": "Devis envoyé, en PDF, tel que le client l'a",
+                "operationId": "quotePdf",
+                "responses": {
+                    "200": {
+                        "description": "Document PDF",
+                        "content": {
+                            "application/pdf": {
+                                "schema": {
+                                    "type": "string",
+                                    "format": "binary"
+                                }
+                            }
+                        }
+                    },
+                    "default": {
+                        "$ref": "#/components/responses/Error"
+                    }
+                },
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "integer"
+                        }
+                    }
+                ],
+                "security": [
+                    {
+                        "bearerAuth": []
+                    }
+                ]
+            }
+        },
+        "/admin/orders/{id}/pdf": {
+            "get": {
+                "tags": [
+                    "Documents"
+                ],
+                "summary": "Facture d'une commande en PDF",
+                "operationId": "invoicePdf",
+                "responses": {
+                    "200": {
+                        "description": "Document PDF",
+                        "content": {
+                            "application/pdf": {
+                                "schema": {
+                                    "type": "string",
+                                    "format": "binary"
+                                }
+                            }
+                        }
+                    },
+                    "default": {
+                        "$ref": "#/components/responses/Error"
+                    }
+                },
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "integer"
+                        }
+                    }
+                ],
+                "security": [
+                    {
+                        "bearerAuth": []
+                    }
+                ]
+            }
+        },
+        "/admin/payments/{id}/pdf": {
+            "get": {
+                "tags": [
+                    "Documents"
+                ],
+                "summary": "Reçu d'un paiement confirmé en PDF",
+                "operationId": "receiptPdf",
+                "responses": {
+                    "200": {
+                        "description": "Document PDF",
+                        "content": {
+                            "application/pdf": {
+                                "schema": {
+                                    "type": "string",
+                                    "format": "binary"
                                 }
                             }
                         }
@@ -5550,6 +6012,239 @@
                 "parameters": [
                     {
                         "name": "id",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "integer"
+                        }
+                    }
+                ],
+                "security": [
+                    {
+                        "bearerAuth": []
+                    }
+                ]
+            }
+        },
+        "/admin/reports/profits": {
+            "get": {
+                "tags": [
+                    "Tableaux de bord"
+                ],
+                "summary": "Gain réel des commandes terminées ou annulées, en USD",
+                "operationId": "profitReport",
+                "parameters": [
+                    {
+                        "name": "from",
+                        "in": "query",
+                        "description": "30 derniers jours par défaut",
+                        "schema": {
+                            "type": "string",
+                            "example": "2027-01-01"
+                        }
+                    },
+                    {
+                        "name": "to",
+                        "in": "query",
+                        "schema": {
+                            "type": "string",
+                            "example": "2027-01-31"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Succès",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "properties": {
+                                        "data": {
+                                            "$ref": "#/components/schemas/ProfitReport"
+                                        }
+                                    },
+                                    "type": "object"
+                                }
+                            }
+                        }
+                    },
+                    "default": {
+                        "$ref": "#/components/responses/Error"
+                    }
+                },
+                "security": [
+                    {
+                        "bearerAuth": []
+                    }
+                ]
+            }
+        },
+        "/admin/orders/{id}/profit": {
+            "get": {
+                "tags": [
+                    "Commandes"
+                ],
+                "summary": "Gain réel d'une commande, en USD",
+                "operationId": "orderProfit",
+                "responses": {
+                    "200": {
+                        "description": "Succès",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "properties": {
+                                        "data": {
+                                            "$ref": "#/components/schemas/OrderProfit"
+                                        }
+                                    },
+                                    "type": "object"
+                                }
+                            }
+                        }
+                    },
+                    "default": {
+                        "$ref": "#/components/responses/Error"
+                    }
+                },
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "integer"
+                        }
+                    }
+                ],
+                "security": [
+                    {
+                        "bearerAuth": []
+                    }
+                ]
+            }
+        },
+        "/admin/orders/{id}/costs": {
+            "post": {
+                "tags": [
+                    "Commandes"
+                ],
+                "summary": "Ajouter un coût, en USD",
+                "operationId": "addOrderCost",
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "required": [
+                                    "category",
+                                    "amount"
+                                ],
+                                "properties": {
+                                    "category": {
+                                        "description": "type de coût",
+                                        "type": "string",
+                                        "enum": [
+                                            "payment_fee",
+                                            "partner_commission",
+                                            "local_delivery",
+                                            "transport",
+                                            "customs",
+                                            "loss",
+                                            "other"
+                                        ]
+                                    },
+                                    "amount": {
+                                        "description": "montant en USD",
+                                        "type": "string",
+                                        "example": "480.00"
+                                    },
+                                    "note": {
+                                        "description": "note",
+                                        "type": "string",
+                                        "nullable": true,
+                                        "maxLength": 255
+                                    }
+                                },
+                                "type": "object"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "200": {
+                        "description": "Succès",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "properties": {
+                                        "data": {
+                                            "$ref": "#/components/schemas/OrderProfit"
+                                        }
+                                    },
+                                    "type": "object"
+                                }
+                            }
+                        }
+                    },
+                    "default": {
+                        "$ref": "#/components/responses/Error"
+                    }
+                },
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "integer"
+                        }
+                    }
+                ],
+                "security": [
+                    {
+                        "bearerAuth": []
+                    }
+                ]
+            }
+        },
+        "/admin/orders/{id}/costs/{costId}": {
+            "delete": {
+                "tags": [
+                    "Commandes"
+                ],
+                "summary": "Retirer un coût saisi par erreur",
+                "operationId": "removeOrderCost",
+                "responses": {
+                    "200": {
+                        "description": "Succès",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "properties": {
+                                        "data": {
+                                            "$ref": "#/components/schemas/OrderProfit"
+                                        }
+                                    },
+                                    "type": "object"
+                                }
+                            }
+                        }
+                    },
+                    "default": {
+                        "$ref": "#/components/responses/Error"
+                    }
+                },
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "integer"
+                        }
+                    },
+                    {
+                        "name": "costId",
                         "in": "path",
                         "required": true,
                         "schema": {
@@ -11311,6 +12006,12 @@
                                         "example": "480.00",
                                         "nullable": true
                                     },
+                                    "fee_reason": {
+                                        "description": "motif de la réduction",
+                                        "type": "string",
+                                        "nullable": true,
+                                        "maxLength": 500
+                                    },
                                     "other_fees": {
                                         "description": "frais complémentaires",
                                         "type": "string",
@@ -11416,6 +12117,40 @@
                 ]
             }
         },
+        "/admin/quotes/service-fee": {
+            "get": {
+                "tags": [
+                    "Devis"
+                ],
+                "summary": "Règle des frais de service",
+                "operationId": "getServiceFeeRule",
+                "responses": {
+                    "200": {
+                        "description": "Succès",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "properties": {
+                                        "data": {
+                                            "$ref": "#/components/schemas/ServiceFeeRule"
+                                        }
+                                    },
+                                    "type": "object"
+                                }
+                            }
+                        }
+                    },
+                    "default": {
+                        "$ref": "#/components/responses/Error"
+                    }
+                },
+                "security": [
+                    {
+                        "bearerAuth": []
+                    }
+                ]
+            }
+        },
         "/admin/quotes/{id}": {
             "get": {
                 "tags": [
@@ -11479,6 +12214,12 @@
                                         "type": "string",
                                         "example": "480.00",
                                         "nullable": true
+                                    },
+                                    "fee_reason": {
+                                        "description": "motif de la réduction",
+                                        "type": "string",
+                                        "nullable": true,
+                                        "maxLength": 500
                                     },
                                     "other_fees": {
                                         "description": "frais complémentaires",
@@ -11600,7 +12341,7 @@
                 "tags": [
                     "Devis"
                 ],
-                "summary": "Valider et envoyer au client",
+                "summary": "Valider et envoyer au client ; une réduction ou une commande sous le minimum exige la permission quotes.discount",
                 "operationId": "sendQuote",
                 "responses": {
                     "200": {
@@ -14355,6 +15096,26 @@
                     }
                 ]
             },
+            "OrderMinimum": {
+                "required": [
+                    "amount"
+                ],
+                "type": "object",
+                "allOf": [
+                    {
+                        "$ref": "#/components/schemas/Error"
+                    },
+                    {
+                        "properties": {
+                            "amount": {
+                                "type": "string",
+                                "example": "480.00"
+                            }
+                        },
+                        "type": "object"
+                    }
+                ]
+            },
             "Setting": {
                 "required": [
                     "key",
@@ -16103,6 +16864,224 @@
                     }
                 ]
             },
+            "OrderCost": {
+                "required": [
+                    "id",
+                    "category",
+                    "amount",
+                    "note",
+                    "created_by",
+                    "created_at"
+                ],
+                "properties": {
+                    "id": {
+                        "type": "integer"
+                    },
+                    "category": {
+                        "type": "string",
+                        "enum": [
+                            "payment_fee",
+                            "partner_commission",
+                            "local_delivery",
+                            "transport",
+                            "customs",
+                            "loss",
+                            "other"
+                        ]
+                    },
+                    "amount": {
+                        "type": "string",
+                        "example": "480.00"
+                    },
+                    "note": {
+                        "type": "string",
+                        "nullable": true
+                    },
+                    "created_by": {
+                        "type": "string",
+                        "nullable": true
+                    },
+                    "created_at": {
+                        "description": "UTC",
+                        "type": "string",
+                        "example": "2026-12-28 14:30:00"
+                    }
+                },
+                "type": "object"
+            },
+            "OrderProfit": {
+                "required": [
+                    "received",
+                    "supplier_cost",
+                    "shipping_cost",
+                    "other_costs",
+                    "total_costs",
+                    "profit",
+                    "is_final",
+                    "missing",
+                    "costs"
+                ],
+                "properties": {
+                    "received": {
+                        "type": "string",
+                        "example": "480.00"
+                    },
+                    "supplier_cost": {
+                        "type": "string",
+                        "example": "480.00",
+                        "nullable": true
+                    },
+                    "shipping_cost": {
+                        "type": "string",
+                        "example": "480.00",
+                        "nullable": true
+                    },
+                    "other_costs": {
+                        "type": "string",
+                        "example": "480.00"
+                    },
+                    "total_costs": {
+                        "type": "string",
+                        "example": "480.00",
+                        "nullable": true
+                    },
+                    "profit": {
+                        "type": "string",
+                        "example": "480.00",
+                        "nullable": true
+                    },
+                    "is_final": {
+                        "type": "boolean"
+                    },
+                    "missing": {
+                        "type": "array",
+                        "items": {
+                            "type": "string"
+                        }
+                    },
+                    "costs": {
+                        "type": "array",
+                        "items": {
+                            "$ref": "#/components/schemas/OrderCost"
+                        }
+                    }
+                },
+                "type": "object"
+            },
+            "ProfitRow": {
+                "required": [
+                    "order_id",
+                    "order_number",
+                    "customer_name",
+                    "status",
+                    "closed_at",
+                    "received",
+                    "total_costs",
+                    "profit",
+                    "is_final"
+                ],
+                "properties": {
+                    "order_id": {
+                        "type": "integer"
+                    },
+                    "order_number": {
+                        "type": "string"
+                    },
+                    "customer_name": {
+                        "type": "string"
+                    },
+                    "status": {
+                        "type": "string",
+                        "enum": [
+                            "awaiting_payment",
+                            "confirmed",
+                            "procurement",
+                            "in_production",
+                            "ready_to_ship",
+                            "shipping",
+                            "arrived",
+                            "delivery",
+                            "completed",
+                            "on_hold",
+                            "cancelled"
+                        ]
+                    },
+                    "closed_at": {
+                        "description": "UTC",
+                        "type": "string",
+                        "example": "2026-12-28 14:30:00"
+                    },
+                    "received": {
+                        "type": "string",
+                        "example": "480.00"
+                    },
+                    "total_costs": {
+                        "type": "string",
+                        "example": "480.00",
+                        "nullable": true
+                    },
+                    "profit": {
+                        "type": "string",
+                        "example": "480.00",
+                        "nullable": true
+                    },
+                    "is_final": {
+                        "type": "boolean"
+                    }
+                },
+                "type": "object"
+            },
+            "ProfitReport": {
+                "required": [
+                    "from",
+                    "to",
+                    "orders",
+                    "incomplete",
+                    "received",
+                    "total_costs",
+                    "profit",
+                    "average",
+                    "rows"
+                ],
+                "properties": {
+                    "from": {
+                        "type": "string"
+                    },
+                    "to": {
+                        "type": "string"
+                    },
+                    "orders": {
+                        "type": "integer"
+                    },
+                    "incomplete": {
+                        "type": "integer"
+                    },
+                    "received": {
+                        "type": "string",
+                        "example": "480.00"
+                    },
+                    "total_costs": {
+                        "type": "string",
+                        "example": "480.00"
+                    },
+                    "profit": {
+                        "type": "string",
+                        "example": "480.00"
+                    },
+                    "average": {
+                        "type": "string",
+                        "example": "480.00",
+                        "nullable": true
+                    },
+                    "rows": {
+                        "type": "array",
+                        "items": {
+                            "$ref": "#/components/schemas/ProfitRow"
+                        }
+                    }
+                },
+                "type": "object"
+            },
             "PaymentInstruction": {
                 "required": [
                     "payment_method",
@@ -16264,7 +17243,9 @@
                         "required": [
                             "customer_id",
                             "customer_name",
-                            "verified_by"
+                            "verified_by",
+                            "recorded_by",
+                            "recorded_by_id"
                         ],
                         "properties": {
                             "customer_id": {
@@ -16275,6 +17256,14 @@
                             },
                             "verified_by": {
                                 "type": "string",
+                                "nullable": true
+                            },
+                            "recorded_by": {
+                                "type": "string",
+                                "nullable": true
+                            },
+                            "recorded_by_id": {
+                                "type": "integer",
                                 "nullable": true
                             }
                         },
@@ -16324,6 +17313,7 @@
                     "status",
                     "external_reference",
                     "requested_by",
+                    "requested_by_id",
                     "processed_by",
                     "processed_at",
                     "created_at"
@@ -16371,6 +17361,9 @@
                     },
                     "requested_by": {
                         "type": "string"
+                    },
+                    "requested_by_id": {
+                        "type": "integer"
                     },
                     "processed_by": {
                         "type": "string",
@@ -17436,6 +18429,33 @@
                 },
                 "type": "object"
             },
+            "StaffInquiryItem": {
+                "type": "object",
+                "allOf": [
+                    {
+                        "$ref": "#/components/schemas/InquiryItem"
+                    },
+                    {
+                        "required": [
+                            "shown_price",
+                            "catalog_price"
+                        ],
+                        "properties": {
+                            "shown_price": {
+                                "type": "string",
+                                "example": "480.00",
+                                "nullable": true
+                            },
+                            "catalog_price": {
+                                "type": "string",
+                                "example": "480.00",
+                                "nullable": true
+                            }
+                        },
+                        "type": "object"
+                    }
+                ]
+            },
             "InquiryRow": {
                 "required": [
                     "id",
@@ -17616,7 +18636,7 @@
                             "items": {
                                 "type": "array",
                                 "items": {
-                                    "$ref": "#/components/schemas/InquiryItem"
+                                    "$ref": "#/components/schemas/StaffInquiryItem"
                                 }
                             },
                             "files": {
@@ -17716,6 +18736,21 @@
                         "type": "object"
                     }
                 ]
+            },
+            "ServiceFeeRule": {
+                "required": [
+                    "percent",
+                    "minimum"
+                ],
+                "properties": {
+                    "percent": {
+                        "type": "string"
+                    },
+                    "minimum": {
+                        "type": "string"
+                    }
+                },
+                "type": "object"
             },
             "QuoteItem": {
                 "required": [
@@ -17934,7 +18969,9 @@
                             "supplier_quote_id",
                             "supplier_name",
                             "supplier_unit_price",
-                            "supplier_currency"
+                            "supplier_currency",
+                            "shown_price",
+                            "requested_quantity"
                         ],
                         "properties": {
                             "supplier_quote_id": {
@@ -17952,6 +18989,15 @@
                             },
                             "supplier_currency": {
                                 "type": "string",
+                                "nullable": true
+                            },
+                            "shown_price": {
+                                "type": "string",
+                                "example": "480.00",
+                                "nullable": true
+                            },
+                            "requested_quantity": {
+                                "type": "integer",
                                 "nullable": true
                             }
                         },
@@ -17971,7 +19017,10 @@
                             "terms",
                             "payment_terms",
                             "estimated_delay_days",
-                            "items"
+                            "items",
+                            "fee_reason",
+                            "expected_service_fee",
+                            "order_minimum"
                         ],
                         "properties": {
                             "exchange_rate": {
@@ -17995,6 +19044,20 @@
                                 "items": {
                                     "$ref": "#/components/schemas/StaffQuoteItem"
                                 }
+                            },
+                            "fee_reason": {
+                                "type": "string",
+                                "nullable": true
+                            },
+                            "expected_service_fee": {
+                                "type": "string",
+                                "example": "480.00",
+                                "nullable": true
+                            },
+                            "order_minimum": {
+                                "type": "string",
+                                "example": "480.00",
+                                "nullable": true
                             }
                         },
                         "type": "object"
@@ -18620,6 +19683,10 @@
         {
             "name": "Clients",
             "description": "Clients"
+        },
+        {
+            "name": "Documents",
+            "description": "Documents"
         },
         {
             "name": "Logistique",

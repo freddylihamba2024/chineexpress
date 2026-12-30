@@ -26,10 +26,14 @@ export function NewQuotePage() {
                   supplier_quote_id: String(selected.find(({ inquiry_item_id }) => inquiry_item_id === item.id)?.id ?? ''),
                   description: item.product_name,
                   quantity: String(item.quantity),
-                  unit_price: '',
+                  unit_price: item.shown_price ?? item.catalog_price ?? '',
                 }))}
                 costs={Object.fromEntries(selected.map((quote) => [String(quote.id), { price: quote.unit_price, currency: quote.currency_code, supplier: quote.supplier_name }]))}
                 names={Object.fromEntries(inquiry.items.map((item) => [String(item.id), item.product_name]))}
+                references={Object.fromEntries(inquiry.items.flatMap(({ id, quantity, shown_price, catalog_price }) => {
+                  const price = shown_price ?? catalog_price
+                  return price === null ? [] : [[String(id), { price, quantity, shown: shown_price !== null }]]
+                }))}
                 submit={(body) => post<StaffQuote>('/admin/quotes', { ...body, inquiry_id: inquiry.id })}
                 onDone={(quote) => navigate(`/admin/devis/${quote.id}`)}
               />

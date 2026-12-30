@@ -5,6 +5,7 @@ namespace App\Modules\Quotations\Controllers;
 use App\Controllers\Api\V1\ApiController;
 use App\Modules\Quotations\Enums\QuoteStatus;
 use App\Modules\Quotations\Services\QuoteService;
+use App\Modules\Quotations\Services\ServiceFeeService;
 use App\Modules\Quotations\Validation\QuoteRules;
 use App\OpenApi\Body;
 use App\OpenApi\Reply;
@@ -28,6 +29,13 @@ final class QuoteController extends ApiController
             'customer_id' => null,
             'inquiry_id'  => $this->queryId('inquiry_id'),
         ], $page, $perPage));
+    }
+
+    #[OA\Get(path: '/admin/quotes/service-fee', operationId: 'getServiceFeeRule', summary: 'Règle des frais de service', tags: ['Devis'])]
+    #[Reply('ServiceFeeRule')]
+    public function serviceFee(): ResponseInterface
+    {
+        return $this->respond(ServiceFeeService::create()->rule());
     }
 
     #[OA\Get(path: '/admin/quotes/{id}', operationId: 'getQuote', summary: "Détail d'un devis, avec les coûts fournisseurs", tags: ['Devis'])]
@@ -60,11 +68,11 @@ final class QuoteController extends ApiController
         return $this->show($id);
     }
 
-    #[OA\Post(path: '/admin/quotes/{id}/send', operationId: 'sendQuote', summary: 'Valider et envoyer au client', tags: ['Devis'])]
+    #[OA\Post(path: '/admin/quotes/{id}/send', operationId: 'sendQuote', summary: 'Valider et envoyer au client ; une réduction ou une commande sous le minimum exige la permission quotes.discount', tags: ['Devis'])]
     #[Reply('StaffQuote')]
     public function send(string $id): ResponseInterface
     {
-        QuoteService::create()->send((int) $id);
+        QuoteService::create()->send((int) $id, $this->user()->can('quotes.discount'));
 
         return $this->show($id);
     }

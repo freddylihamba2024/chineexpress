@@ -14,6 +14,7 @@ use App\Modules\Customers\Services\AddressService;
 use App\Modules\Customers\Services\CustomerProfileService;
 use App\Modules\Products\DTO\ProductData;
 use App\Modules\Products\Services\ProductService;
+use App\Modules\Products\Services\VariantService;
 use App\Modules\Quotations\DTO\InquiryData;
 use App\Modules\Quotations\Models\InquiryModel;
 use App\Modules\Users\Services\AccountService;
@@ -117,7 +118,8 @@ final class InquiryEmailService
         $product  = $item['product_id'] === null ? null : $this->products->sheet($item['product_id']);
         $variants = $product['variants'] ?? [];
         $variant  = array_values(array_filter($variants, static fn (array $v): bool => $v['id'] === $item['variant_id']))[0] ?? null;
-        $price    = $variant === null ? null : self::unitPrice($variant, $item['quantity']);
+        // Le prix gardé avec la demande est celui que le client a vu.
+        $price    = $row['unit_price_snapshot'] ?? ($variant === null ? null : VariantService::priceOf($variant, $item['quantity']));
 
         return $item + [
             'product'     => $product,
@@ -128,25 +130,6 @@ final class InquiryEmailService
             'currency'    => $variant['currency_code'] ?? ProductData::CURRENCY,
             'weight'      => ($variant['weight_kg'] ?? null) === null ? null : bcmul($variant['weight_kg'], (string) $item['quantity'], 3),
         ];
-    }
-
-    /**
-     * Prix indicatif du palier atteint par cette quantité.
-     *
-     * @param array<string, mixed> $variant
-     */
-    private static function unitPrice(array $variant, int $quantity): ?string
-    {
-        $price = $variant['indicative_price'];
-
-        // Les paliers sont rangés par quantité croissante.
-        foreach ($price === null ? [] : $variant['price_tiers'] as $tier) {
-            if ($tier['min_quantity'] <= $quantity) {
-                $price = $tier['unit_price'];
-            }
-        }
-
-        return $price;
     }
 
     /**

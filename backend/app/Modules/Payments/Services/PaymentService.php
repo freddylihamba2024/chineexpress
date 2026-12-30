@@ -12,6 +12,7 @@ use App\Modules\Administration\Services\ReferenceService;
 use App\Modules\Attachments\Enums\AttachedTo;
 use App\Modules\Attachments\Enums\Visibility;
 use App\Modules\Attachments\Services\AttachmentService;
+use App\Modules\Notifications\Enums\EmailTemplate;
 use App\Modules\Notifications\Services\NotificationService;
 use App\Modules\Orders\Enums\OrderStatus;
 use App\Modules\Orders\Services\OrderProgressService;
@@ -117,7 +118,7 @@ final class PaymentService
             ?? throw ApiException::validation(['currency_code' => "Aucun taux de change n'est enregistré pour cette date. Payez en USD ou contactez-nous."]);
         $value = Money::div($data['amount'], $rate);
 
-        return $this->payments->atomic(function () use ($orderId, $data, $proof, $actorId, $method, $reference, $paidAt, $rate, $value): int {
+        return $this->payments->atomic(function () use ($orderId, $data, $proof, $actorId, $customerId, $method, $reference, $paidAt, $rate, $value): int {
             $order   = $this->orders->lock($orderId);
             $purpose = PaymentPurpose::from($data['purpose'] ?? PaymentPurpose::Merchandise->value);
             $this->assertPayable($order, $purpose, $value);
@@ -138,6 +139,7 @@ final class PaymentService
                 'transaction_reference'  => $reference,
                 'paid_at'                => $paidAt,
                 'status'                 => PaymentState::Pending->value,
+                'recorded_by'            => $customerId === null ? $actorId : null,
             ]);
 
             if ($proof !== null) {
@@ -179,6 +181,11 @@ final class PaymentService
     {
         $payment = $this->find($id);
 
+        // Deux personnes pour l'argent : celle qui saisit ne confirme pas.
+        if (in_array($verifierId, [Cast::int($payment['recorded_by']), (int) $payment['customer_id']], true)) {
+            throw ApiException::forbidden('Vous avez saisi ce paiement : une autre personne doit le confirmer.');
+        }
+
         $this->payments->atomic(function () use ($id, $verifierId, $payment): void {
             $orderId = (int) $payment['order_id'];
             $order   = $this->orders->lock($orderId);
@@ -191,7 +198,7 @@ final class PaymentService
             $this->payments->change($id, ['status' => PaymentState::Successful->value, 'verified_by' => $verifierId, 'verified_at' => Dates::now()]);
             $this->payments->addTransaction($id, 'confirmation', $payment['amount'], $payment['currency_code'], $payment['transaction_reference']);
             $this->audit->record('payment.confirmed', 'payment', $id, ['status' => 'pending'], ['status' => 'successful', 'amount' => $payment['amount'], 'currency' => $payment['currency_code']]);
-            $this->notifications->notify((int) $payment['customer_id'], 'Paiement reçu', "Nous avons bien reçu {$payment['amount']} {$payment['currency_code']} pour la commande {$payment['order_number']}.", 'payment', $id);
+            $this->notifications->notify((int) $payment['customer_id'], 'Paiement reçu', "Nous avons bien reçu {$payment['amount']} {$payment['currency_code']} pour la commande {$payment['order_number']}.", 'payment', $id, EmailTemplate::PaymentReceipt);
             $this->orders->refreshPayments($orderId);
         });
     }

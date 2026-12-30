@@ -99,3 +99,26 @@ export interface Setting {
   key: string
   value: unknown
 }
+
+/** Commandes terminées ou annulées sur la période, en USD. */
+export interface ProfitReport {
+  from: string
+  to: string
+  orders: number
+  incomplete: number
+  received: string
+  total_costs: string
+  profit: string
+  average: string | null
+  rows: {
+    order_id: number
+    order_number: string
+    customer_name: string
+    status: string
+    closed_at: string
+    received: string
+    total_costs: string | null
+    profit: string | null
+    is_final: boolean
+  }[]
+}

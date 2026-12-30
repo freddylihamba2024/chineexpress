@@ -63,7 +63,7 @@ final class CatalogService
     /**
      * Vérifie qu'un client peut demander ce produit dans cette quantité.
      *
-     * @return array{product_id: int, variant_id: ?int, name: string}
+     * @return array{product_id: int, variant_id: ?int, name: string, unit_price: ?string}
      */
     public function requestable(int $productId, ?int $variantId, int $quantity, string $field): array
     {
@@ -81,6 +81,7 @@ final class CatalogService
             'product_id' => $productId,
             'variant_id' => $variantId,
             'name'       => $row['variant_name'] === null ? $row['name'] : "{$row['name']} — {$row['variant_name']}",
+            'unit_price' => $variantId === null ? null : $this->variants->priceFor($productId, $variantId, $quantity),
         ];
     }
 }

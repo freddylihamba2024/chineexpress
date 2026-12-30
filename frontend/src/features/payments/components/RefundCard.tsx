@@ -3,6 +3,7 @@ import { RowCard, StatusBadge } from '@/components/workspace/parts'
 import type { ButtonVariant } from '@/components/ui/buttonClass'
 import { refundStatuses } from '@/constants/statuses'
 import { useCan } from '@/features/auth/hooks/useCan'
+import { useSession } from '@/features/auth/hooks/useSession'
 import { put } from '@/services/request'
 import { formatDate } from '@/utils/date'
 import { formatMoney } from '@/utils/money'
@@ -16,6 +17,8 @@ const actions: Record<string, { open: string; status: string; variant?: ButtonVa
 
 export function RefundCard({ refund, linked = false }: { refund: Refund; linked?: boolean }) {
   const can = useCan()
+  const { data: user } = useSession()
+  const mine = refund.status === 'requested' && refund.requested_by_id === user?.id
 
   return (
     <RowCard
@@ -25,7 +28,8 @@ export function RefundCard({ refund, linked = false }: { refund: Refund; linked?
       lines={[linked && refund.payment_number, `Motif : ${refund.reason}`, `Demandeur : ${refund.requested_by}`, formatDate(refund.created_at), refund.external_reference && `Référence du versement : ${refund.external_reference}`]}
       badges={<StatusBadge of={refundStatuses} value={refund.status} />}
     >
-      {can('payments.validate') && actions[refund.status] && actions[refund.status]!.map(({ open, status, variant = 'secondary', main }) => (
+      {can('payments.validate') && mine && <p>Une autre personne doit approuver votre demande.</p>}
+      {can('payments.validate') && (actions[refund.status] ?? []).filter(({ status }) => !(mine && status === 'approved')).map(({ open, status, variant = 'secondary', main }) => (
         <Action
           key={status}
           open={open}

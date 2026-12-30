@@ -2,10 +2,10 @@
 
 namespace App\Modules\Administration\Services;
 
-use App\Exceptions\ApiException;
 use App\Libraries\CurrentUser;
 use App\Libraries\Dates;
 use App\Libraries\Money;
+use App\Libraries\Period;
 use App\Modules\Administration\Models\DashboardModel;
 use App\Modules\Notifications\Services\NotificationService;
 use App\Modules\Orders\Services\OrderService;
@@ -13,8 +13,6 @@ use App\Modules\Orders\Services\OrderService;
 /** Tableaux de bord et rapports. Chaque section de l'administration suit les permissions du lecteur. */
 final class DashboardService
 {
-    private const MAX_DAYS = 731;
-
     public function __construct(private readonly DashboardModel $figures)
     {
     }
@@ -81,28 +79,15 @@ final class DashboardService
      */
     public function sales(?string $from, ?string $to, CurrentUser $viewer): array
     {
-        foreach (['from' => $from, 'to' => $to] as $field => $date) {
-            if ($date !== null && (strlen($date) !== 10 || ! Dates::isValid($date))) {
-                throw ApiException::validation([$field => 'Date invalide. Exemple : 2027-01-15.']);
-            }
-        }
-
-        $to ??= gmdate('Y-m-d');
-        $from ??= gmdate('Y-m-d', strtotime($to . ' -29 days'));
-        $days   = intdiv(strtotime($to) - strtotime($from), 86400) + 1;
-
-        if ($days < 1 || $days > self::MAX_DAYS) {
-            throw ApiException::validation(['from' => 'La période doit aller de 1 jour à 2 ans.']);
-        }
-
-        $period   = [$from . ' 00:00:00', $to . ' 23:59:59'];
+        $range    = Period::of($from, $to);
+        $period   = $range->bounds();
         $sales    = $this->figures->sales(...$period);
         $received = $this->figures->received(...$period);
         $refunded = $this->figures->refunded(...$period);
 
         return [
-            'from'                 => $from,
-            'to'                   => $to,
+            'from'                 => $range->from,
+            'to'                   => $range->to,
             'confirmed_orders'     => (int) $sales['orders'],
             'merchandise'          => $sales['merchandise'],
             'service_fees'         => $sales['service_fees'],
@@ -114,7 +99,7 @@ final class DashboardService
             'net_received'         => Money::sub(Money::add(...array_values($received)), $refunded),
             'series'               => array_map(
                 static fn (array $row): array => ['period' => $row['period'], 'amount' => $row['amount'], 'payments' => (int) $row['payments']],
-                $this->figures->receivedSeries($period[0], $period[1], $days > 92),
+                $this->figures->receivedSeries($period[0], $period[1], $range->days > 92),
             ),
             'top_products' => array_map(
                 static fn (array $row): array => ['quantity' => (int) $row['quantity']] + $row,

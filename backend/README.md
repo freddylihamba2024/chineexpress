@@ -9,7 +9,7 @@ API REST CodeIgniter 4. Voir les [règles d'architecture](../docs/architecture/R
 | `php spark schema:check` | Compare la base réelle au schéma de référence (lecture seule) |
 | `php spark migrate` | Applique les migrations à la base du `.env` (sauvegarder avant) |
 | `php spark user:create-admin` | Crée un super administrateur |
-| `php spark tasks:run` | Fait expirer les devis, suit le taux du yuan et envoie les messages en attente (voir ci-dessous) |
+| `php spark tasks:run` | Rappelle puis fait expirer les devis, suit le taux du yuan et envoie les messages en attente (voir ci-dessous) |
 | `php spark messaging:test <e-mail ou numéro>` | Vérifie les identifiants SMTP ou WhatsApp |
 | `composer openapi` | Régénère `docs/api/openapi.json` |
 | `php spark db:seed DemoCatalogSeeder` | Crée 12 produits fictifs (SKU `TEST-…`) pour essayer le site ; refusé en production |
@@ -48,7 +48,28 @@ le détail : produits, photos, variantes, prix indicatifs, message, client et li
 récapitulatif, si son compte a une adresse e-mail. L'envoi passe par `tasks:run` (voir ci-dessous).
 Les boutons des e-mails utilisent `storefront.publicUrl` ; en développement, mettre `http://localhost:5173`.
 
-Contenu : `InquiryEmailService`. Mise en page : `app/Views/emails/`. Pour un autre e-mail mis en forme, ajouter un cas à `EmailTemplate`.
+### Devis envoyé
+
+Quand l'équipe envoie un devis, le client reçoit un e-mail avec le détail, le bouton pour accepter et le devis en PDF joint.
+L'e-mail part au prochain passage de `tasks:run`. Il est abandonné si le devis est retiré, ou déjà accepté ou refusé, avant ce passage.
+
+### Rappel avant l'expiration d'un devis
+
+Le client reçoit un seul rappel, dans les 24 heures avant l'expiration : dans son espace, par e-mail et par WhatsApp si le modèle est configuré.
+Il part entre 8 h et 20 h, heure de Kinshasa, et jamais moins de 24 heures après l'envoi du devis : un devis valable un jour n'est donc pas rappelé.
+Délai et heures : constantes de `QuoteService`.
+
+### Paiement confirmé
+
+Quand l'équipe confirme un paiement, le client reçoit un e-mail avec le montant, le reste à payer et le reçu en PDF joint.
+
+Contenu : `InquiryEmailService`, `QuoteEmailService` et `PaymentEmailService`. Mise en page : `app/Views/emails/`. Pour un autre e-mail mis en forme, ajouter un cas à `EmailTemplate`.
+
+## Devis, facture et reçu en PDF
+
+`GET /me|admin/quotes/{id}/pdf`, `orders/{id}/pdf` (facture) et `payments/{id}/pdf` (reçu), avec les mêmes droits que la fiche. Le PDF est composé
+à chaque téléchargement par `DocumentService` (dompdf), rien n'est enregistré sur le disque. Mise en page : `app/Views/pdf/document.php`.
+Pas de PDF pour un devis en brouillon, une commande annulée ou un paiement non confirmé. Le dossier `writable/cache` doit être accessible en écriture.
 
 ## Tâches planifiées
 
@@ -59,6 +80,8 @@ Sur le serveur, une ligne de cron chaque minute :
 ```
 
 Sans elle, les notifications par e-mail et WhatsApp restent en attente. Les codes de vérification partent immédiatement.
+
+Un message refusé est renvoyé après 5 minutes, 30 minutes, 2 heures puis 12 heures. Après 5 essais, il est abandonné (`failed`) et noté dans les journaux.
 
 ## Taux du yuan
 

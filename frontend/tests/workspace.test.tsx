@@ -6,7 +6,7 @@ import { RecordForm, type Field } from '@/components/workspace/RecordForm'
 import { niceMax, salesBars } from '@/features/administration/salesSeries'
 import { withRoles } from '@/features/administration/staffRoles'
 import { homeOf } from '@/features/auth/home'
-import { quoteTotals } from '@/features/quotations/quoteTotals'
+import { describeRule, quoteTotals } from '@/features/quotations/quoteTotals'
 import { ApiError } from '@/services/apiError'
 import { toCents } from '@/utils/money'
 
@@ -56,7 +56,14 @@ describe('totaux d’un devis', () => {
 
   it('ne compte jamais le transport et estime le coût en dollars', () => {
     const values = { service_fee: '4.50', other_fees: '', shipping_estimate: '90' }
-    expect(quoteTotals(values, items, { 7: { price: '14.40', currency: 'CNY' } }, 7.2)).toEqual({ merchandise: 5000, total: 5450, cost: 2000 })
+    expect(quoteTotals(values, items, { 7: { price: '14.40', currency: 'CNY' } }, 7.2)).toEqual({ merchandise: 5000, fee: 450, expected: 0, total: 5450, cost: 2000 })
+  })
+
+  it('applique la règle des frais quand le champ est vide, jamais quand il vaut zéro', () => {
+    const rule = { percent: '8', minimum: '10' }
+    expect(quoteTotals({}, items, {}, null, rule)).toMatchObject({ fee: 1000, total: 6000 })
+    expect(quoteTotals({ service_fee: '0' }, items, {}, null, rule)).toMatchObject({ fee: 0, expected: 1000 })
+    expect(describeRule({ percent: '0', minimum: '0' })).toBeNull()
   })
 
   it('laisse le coût inconnu sans taux ou sans proposition', () => {

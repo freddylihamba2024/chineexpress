@@ -40,6 +40,14 @@ final class SettingController extends ApiController
         return $this->change(Setting::CompanyContact, $this->validated(AdministrationRules::CONTACT));
     }
 
+    #[OA\Put(path: '/admin/settings/legal', operationId: 'setCompanyLegal', summary: "Mentions légales des devis, factures et reçus", tags: ['Paramètres'])]
+    #[Body(AdministrationRules::LEGAL)]
+    #[Reply('Setting[]')]
+    public function legal(): ResponseInterface
+    {
+        return $this->change(Setting::CompanyLegal, $this->validated(AdministrationRules::LEGAL));
+    }
+
     #[OA\Put(path: '/admin/settings/payment-instructions', operationId: 'setPaymentInstructions', summary: 'Où envoyer les paiements', tags: ['Paramètres'])]
     #[Body(lists: ['instructions?' => AdministrationRules::PAYMENT_INSTRUCTION])]
     #[Reply('Setting[]')]
@@ -64,6 +72,22 @@ final class SettingController extends ApiController
     public function quoteValidity(): ResponseInterface
     {
         return $this->change(Setting::QuoteValidityDays, (int) $this->validated(AdministrationRules::VALIDITY_DAYS)['days']);
+    }
+
+    #[OA\Put(path: '/admin/settings/service-fee', operationId: 'setServiceFee', summary: 'Frais de service prévus dans un devis', tags: ['Paramètres'])]
+    #[Body(AdministrationRules::SERVICE_FEE)]
+    #[Reply('Setting[]')]
+    public function serviceFee(): ResponseInterface
+    {
+        return $this->change(Setting::ServiceFee, array_map(strval(...), $this->validated(AdministrationRules::SERVICE_FEE)));
+    }
+
+    #[OA\Put(path: '/admin/settings/order-minimum', operationId: 'setOrderMinimum', summary: 'Montant minimum de marchandise par commande ; 0 : aucun', tags: ['Paramètres'])]
+    #[Body(AdministrationRules::ORDER_MINIMUM)]
+    #[Reply('Setting[]')]
+    public function orderMinimum(): ResponseInterface
+    {
+        return $this->change(Setting::OrderMinimum, Money::of($this->validated(AdministrationRules::ORDER_MINIMUM)['amount']));
     }
 
     #[OA\Put(path: '/admin/settings/transport-payment', operationId: 'setTransportPayment', summary: 'Exiger ou non le paiement du transport avant la remise', tags: ['Paramètres'])]

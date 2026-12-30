@@ -4,6 +4,7 @@ import { BackLink } from '@/components/shared/BackLink'
 import { ConfirmAction } from '@/components/shared/ConfirmAction'
 import { FilesCard } from '@/components/shared/FilesCard'
 import { PageState } from '@/components/shared/PageState'
+import { PdfButton } from '@/components/shared/PdfButton'
 import { Badge } from '@/components/ui/Badge'
 import { buttonClass } from '@/components/ui/buttonClass'
 import { Card } from '@/components/ui/Card'
@@ -69,6 +70,7 @@ export function MyPaymentPage() {
           ))}
         </dl>
       </Card>
+      {(payment.status === 'successful' || payment.status === 'refunded') && <div className="w-fit"><PdfButton url={`/me/payments/${id}/pdf`} name={`recu-${payment.payment_number}`}>Télécharger le reçu en PDF</PdfButton></div>}
       <FilesCard title="Preuve de paiement" files={payment.files} onAttach={isPending ? attach : undefined} />
       {isPending && (
         <ConfirmAction label="Retirer cette déclaration" question="Retirer ce paiement déclaré par erreur ?" confirm="Oui, retirer" action={() => cancelPayment(id)} />

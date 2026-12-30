@@ -1,5 +1,6 @@
 import { useQuery } from '@tanstack/react-query'
 import { Link, useParams } from 'react-router'
+import { PdfButton } from '@/components/shared/PdfButton'
 import { ProductImage } from '@/components/shared/ProductImage'
 import { Badge } from '@/components/ui/Badge'
 import { buttonClass } from '@/components/ui/buttonClass'
@@ -14,6 +15,7 @@ import { get, post, put } from '@/services/request'
 import type { Address } from '@/types/address'
 import { formatDateTime } from '@/utils/date'
 import { formatMoney, toCents } from '@/utils/money'
+import { ProfitPanel } from '../components/ProfitPanel'
 import type { StaffOrder } from '../types/staff'
 
 const back = { to: '/admin/commandes', label: 'Commandes' }
@@ -152,6 +154,7 @@ export function OrderPage() {
               }
             >
               {order.quote_id && can('quotes.view') && <Link to={`/admin/devis/${order.quote_id}`} className={buttonClass('outline', 'min-h-11')}>Devis {order.quote_number}</Link>}
+              {order.status !== 'cancelled' && <PdfButton url={`/admin/orders/${order.id}/pdf`} name={`facture-${order.order_number}`}>Facture en PDF</PdfButton>}
             </PageHead>
             <Columns
               summary={
@@ -179,6 +182,7 @@ export function OrderPage() {
                 <>
                   <Panel title="Livraison"><AddressText address={order.delivery_address} /></Panel>
                   {active && (can('orders.update') || can('orders.validate')) && <Actions order={order} />}
+                  {can('profits.view') && <ProfitPanel orderId={order.id} />}
                   <Related order={order} active={active && order.status !== 'on_hold'} />
                 </>
               }

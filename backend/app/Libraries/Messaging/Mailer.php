@@ -49,6 +49,10 @@ final class Mailer
             $html = str_replace('"cid:' . $name . '"', '"cid:' . $mail->setAttachmentCID($name) . '"', $html);
         }
 
+        foreach ($message->pdfs as $name => $content) {
+            $mail->attach($content, 'attachment', $name, 'application/pdf');
+        }
+
         $mail->setMessage($html);
         $mail->setAltMessage($message->text . self::SIGNATURE);
 

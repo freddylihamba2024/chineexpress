@@ -27,6 +27,13 @@ final class AdministrationRules
         'address'  => ['label' => 'adresse', 'rules' => 'permit_empty|string|max_length[255]'],
     ];
 
+    public const LEGAL = [
+        'name'        => ['label' => 'nom officiel', 'rules' => 'permit_empty|string|max_length[150]'],
+        'rccm'        => ['label' => 'RCCM', 'rules' => 'permit_empty|string|max_length[60]'],
+        'national_id' => ['label' => 'identification nationale', 'rules' => 'permit_empty|string|max_length[60]'],
+        'tax_number'  => ['label' => 'numéro impôt', 'rules' => 'permit_empty|string|max_length[60]'],
+    ];
+
     public const PAYMENT_INSTRUCTION = [
         'payment_method' => ['label' => 'moyen de paiement', 'rules' => 'required|string|in_list[MOBILE_MONEY,BANK_TRANSFER,CASH,OTHER]'],
         'label'          => ['label' => 'libellé', 'rules' => 'required|string|max_length[100]'],
@@ -41,6 +48,15 @@ final class AdministrationRules
         'enabled' => ['label' => "accepter un acompte", 'rules' => 'required|boolean'],
         'percent' => ['label' => 'acompte minimum (%)', 'rules' => 'required|is_natural_no_zero|less_than_equal_to[99]'],
         'message' => ['label' => 'message affiché au client', 'rules' => 'permit_empty|string|max_length[500]'],
+    ];
+
+    public const SERVICE_FEE = [
+        'percent' => ['label' => 'pourcentage de la marchandise', 'rules' => 'required|money|less_than_equal_to[100]'],
+        'minimum' => ['label' => 'minimum (USD)', 'rules' => 'required|money'],
+    ];
+
+    public const ORDER_MINIMUM = [
+        'amount' => ['label' => 'minimum de marchandise (USD)', 'rules' => 'required|money'],
     ];
 
     public const TRANSPORT_FIRST = [

@@ -42,6 +42,12 @@ final class Dates
         return gmdate('Y-m-d H:i:s');
     }
 
+    /** Date UTC de la base, telle qu'on l'écrit à un client : 30/12/2026 à 14:00 */
+    public static function inKinshasa(string $sql): string
+    {
+        return (new DateTimeImmutable($sql, new DateTimeZone('UTC')))->setTimezone(new DateTimeZone('Africa/Kinshasa'))->format('d/m/Y à H:i');
+    }
+
     public static function inDays(int $days): string
     {
         return gmdate('Y-m-d H:i:s', time() + $days * 86400);

@@ -20,3 +20,18 @@ export interface StaffOrder extends StaffOrderRow {
   items: { id: number; image_url: string | null; product_name: string; quantity: number; unit_price: string; line_total: string }[]
   history: { status: OrderStatus; note: string | null; changed_at: string; changed_by: string | null }[]
 }
+
+/** Montants en USD ; null si un taux de change manque. */
+export interface OrderProfit {
+  received: string
+  supplier_cost: string | null
+  shipping_cost: string | null
+  other_costs: string
+  total_costs: string | null
+  profit: string | null
+  /** Commande close, rien ne manque. */
+  is_final: boolean
+  /** Ce qui peut encore changer le gain. */
+  missing: string[]
+  costs: { id: number; category: string; amount: string; note: string | null; created_by: string | null; created_at: string }[]
+}

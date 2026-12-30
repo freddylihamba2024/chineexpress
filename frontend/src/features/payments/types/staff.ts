@@ -7,6 +7,9 @@ export interface StaffPaymentRow extends PaymentRow {
   exchange_rate: string | null
   verified_at: string | null
   verified_by: string | null
+  /** Null si le client l'a déclaré lui-même. */
+  recorded_by: string | null
+  recorded_by_id: number | null
 }
 
 export interface Refund {
@@ -21,6 +24,7 @@ export interface Refund {
   status: string
   external_reference: string | null
   requested_by: string
+  requested_by_id: number
   processed_by: string | null
   created_at: string
 }

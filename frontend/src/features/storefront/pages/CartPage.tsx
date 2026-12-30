@@ -79,7 +79,7 @@ function Line({ line, state }: PricedLine) {
 export function CartPage() {
   usePageMeta({ title: 'Panier', noindex: true })
   const cart = useCartLines()
-  const blocked = cart.hasProblem || cart.isLoading
+  const blocked = cart.hasProblem || cart.isLoading || cart.missing > 0
 
   return (
     <PageContainer className="py-gutter-xl md:py-gutter-2xl">
@@ -96,7 +96,8 @@ export function CartPage() {
               {cart.lines.map((priced) => <Line key={priced.line.id} {...priced} />)}
             </ul>
           </Card>
-          <CartSummary subtotal={cart.subtotal} isPartial={cart.isPartial}>
+          <CartSummary subtotal={cart.subtotal} isPartial={cart.isPartial} orderMinimum={cart.orderMinimum}>
+            {cart.missing > 0 && !cart.hasProblem && <p role="status" className="rounded-md bg-gold-container p-gutter-md text-on-gold-container">Ajoutez encore <Price cents={cart.missing} className="font-semibold" /> de marchandise pour demander un devis.</p>}
             {cart.hasProblem && <p className="text-error">Corrigez ou supprimez les articles signalés pour continuer.</p>}
             {blocked ? (
               <Button disabled className="min-h-12 w-full">Demander un devis</Button>

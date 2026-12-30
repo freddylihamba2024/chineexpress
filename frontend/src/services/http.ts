@@ -24,5 +24,10 @@ http.interceptors.response.use(undefined, async (error: unknown) => {
     return http(request)
   }
 
+  // Un téléchargement refusé arrive en blob : relire le message de l'API.
+  if (isAxiosError(error) && error.response?.data instanceof Blob) {
+    error.response.data = await error.response.data.text().then(JSON.parse).catch(() => null)
+  }
+
   throw toApiError(error)
 })

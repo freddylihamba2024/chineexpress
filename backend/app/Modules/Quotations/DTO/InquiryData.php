@@ -10,6 +10,7 @@ use App\OpenApi\Shape;
     'id' => 'int', 'product_id' => 'int?', 'product_slug' => 'string?', 'variant_id' => 'int?', 'image_url' => 'string?', 'product_name' => 'string',
     'reference_url' => 'string?', 'quantity' => 'int', 'specifications' => 'object?', 'note' => 'string?',
 ])]
+#[Shape('StaffInquiryItem', ['shown_price' => 'money?', 'catalog_price' => 'money?'], extends: 'InquiryItem')]
 #[Shape('InquiryRow', [
     'id' => 'int', 'inquiry_number' => 'string', 'status' => InquiryStatus::class, 'title' => 'string?', 'first_item' => 'string?', 'item_count' => 'int',
     'submitted_at' => 'datetime', 'closed_at' => 'datetime?',
@@ -21,7 +22,7 @@ use App\OpenApi\Shape;
     'customer_id' => 'int', 'customer_name' => 'string', 'assigned_to' => 'int?', 'assigned_name' => 'string?', 'partner_id' => 'int?', 'partner_name' => 'string?',
 ], extends: 'InquiryRow')]
 #[Shape('StaffInquiry', [
-    'message' => 'string?', 'preferred_currency' => 'string', 'destination_address' => 'Address?', 'items' => 'InquiryItem[]', 'files' => 'File[]',
+    'message' => 'string?', 'preferred_currency' => 'string', 'destination_address' => 'Address?', 'items' => 'StaffInquiryItem[]', 'files' => 'File[]',
     'supplier_quotes' => 'SupplierQuote[]?',
 ], extends: 'StaffInquiryRow')]
 #[Shape('PartnerInquiryRow', [
@@ -95,5 +96,18 @@ final class InquiryData
             'specifications' => Cast::json($row['requested_specifications']),
             'note'           => $row['customer_note'],
         ];
+    }
+
+    /**
+     * Avec les prix de vente, que le partenaire en Chine ne doit pas voir.
+     *
+     * @param array<string, mixed> $row
+     * @param string|null          $catalogPrice Prix du catalogue aujourd'hui, pour la même quantité
+     *
+     * @return array<string, mixed>
+     */
+    public static function staffItem(array $row, ?string $catalogPrice): array
+    {
+        return self::item($row) + ['shown_price' => $row['unit_price_snapshot'], 'catalog_price' => $catalogPrice];
     }
 }

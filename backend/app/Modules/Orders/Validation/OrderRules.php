@@ -23,6 +23,12 @@ final class OrderRules
         'reason' => ['label' => 'motif', 'rules' => 'required|string|max_length[1000]'],
     ];
 
+    public const COST = [
+        'category' => ['label' => 'type de coût', 'rules' => 'required|string|in_list[payment_fee,partner_commission,local_delivery,transport,customs,loss,other]'],
+        'amount'   => ['label' => 'montant en USD', 'rules' => 'required|money'],
+        'note'     => ['label' => 'note', 'rules' => 'permit_empty|string|max_length[255]'],
+    ];
+
     public const SHIPPING = [
         'shipping_amount' => ['label' => 'prix du transport en USD', 'rules' => 'required|money'],
     ];

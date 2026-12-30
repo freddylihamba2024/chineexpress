@@ -5,10 +5,12 @@ import { LoadError } from '@/components/shared/Notice'
 import { Button } from '@/components/ui/Button'
 import { Card } from '@/components/ui/Card'
 import { Columns, Facts, PageHead, Panel } from '@/components/workspace/parts'
+import { useCan } from '@/features/auth/hooks/useCan'
 import { usePageMeta } from '@/hooks/usePageMeta'
 import { get } from '@/services/request'
 import { cn } from '@/utils/cn'
 import { formatMoney, toCents } from '@/utils/money'
+import { ProfitSection } from '../components/ProfitSection'
 import { SalesChart } from '../components/SalesChart'
 import { salesBars } from '../salesSeries'
 import type { SalesReport } from '../types'
@@ -18,6 +20,7 @@ const usd = (amount: string) => formatMoney(amount, 'USD')
 
 export function SalesReportPage() {
   usePageMeta({ title: 'Rapport des ventes', noindex: true })
+  const can = useCan()
   const [params, setParams] = useSearchParams()
   const query = { from: params.get('du') || undefined, to: params.get('au') || undefined }
   const { data, error, refetch } = useQuery({ queryKey: ['/admin/reports/sales', query], queryFn: () => get<SalesReport>('/admin/reports/sales', query), placeholderData: keepPreviousData })
@@ -63,6 +66,7 @@ export function SalesReportPage() {
             <Panel title={bars[0]?.period.length === 7 ? 'Encaissé par mois' : 'Encaissé par jour'}>
               {data.series.length === 0 ? <p>Aucun paiement confirmé sur cette période.</p> : <SalesChart bars={bars} />}
             </Panel>
+            {can('profits.view') && <ProfitSection query={query} />}
             <Panel title="Produits les plus vendus">
               {data.top_products.length === 0 ? <p>Aucune vente sur cette période.</p> : (
                 <table className="w-full">

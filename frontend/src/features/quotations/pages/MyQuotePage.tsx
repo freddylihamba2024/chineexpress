@@ -2,6 +2,7 @@ import { useQuery } from '@tanstack/react-query'
 import { useState } from 'react'
 import { Link, useParams } from 'react-router'
 import { PageState } from '@/components/shared/PageState'
+import { PdfButton } from '@/components/shared/PdfButton'
 import { Badge } from '@/components/ui/Badge'
 import { buttonClass } from '@/components/ui/buttonClass'
 import { Card } from '@/components/ui/Card'
@@ -110,6 +111,7 @@ function Details({ quote }: { quote: Quote }) {
         </div>
         <div className="flex min-w-0 flex-col gap-gutter-xl">
           <Totals quote={quote} />
+          <PdfButton url={`/me/quotes/${quote.id}/pdf`} name={`devis-${quote.quote_number}`}>Télécharger le devis en PDF</PdfButton>
           {quote.status === 'sent' && !answer && <QuoteAnswer quote={quote} onAnswered={setAnswer} />}
         </div>
       </div>

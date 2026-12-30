@@ -77,6 +77,19 @@ export function SettingsPage() {
             submit={(body) => put(`${URL}/contact`, body)}
           />
         </Panel>
+        <Panel title="Mentions légales" help="Imprimées en bas des devis, factures et reçus. Un champ vide n’apparaît pas.">
+          <RecordForm
+            label="Enregistrer"
+            fields={[
+              { name: 'name', label: 'Nom officiel de l’entreprise' },
+              { name: 'rccm', label: 'RCCM' },
+              { name: 'national_id', label: 'Identification nationale' },
+              { name: 'tax_number', label: 'Numéro impôt' },
+            ]}
+            initial={toRow(value<object>('company.legal'), ['name', 'rccm', 'national_id', 'tax_number'])}
+            submit={(body) => put(`${URL}/legal`, body)}
+          />
+        </Panel>
         <Panel title="Taux du franc congolais" help="L’ancien taux reste dans l’historique. Un paiement garde le taux de son jour.">
           <FrancRate />
         </Panel>
@@ -110,6 +123,25 @@ export function SettingsPage() {
             ]}
             rows={{ instructions: value<object[]>('payments.instructions').map((row) => toRow(row, ['payment_method', 'label', 'details'])) }}
             submit={(body) => put(`${URL}/payment-instructions`, body)}
+          />
+        </Panel>
+        <Panel title="Frais de service" help="Calculés dans chaque devis. En dessous, un motif est demandé et seul un super administrateur peut envoyer le devis. À zéro : aucune règle." className="xl:col-span-2">
+          <RecordForm
+            label="Enregistrer"
+            fields={[
+              { name: 'percent', label: 'Pourcentage de la marchandise (%)', type: 'amount', required: true },
+              { name: 'minimum', label: 'Minimum par devis (USD)', type: 'amount', required: true },
+            ]}
+            initial={toRow(value<object>('quotes.service_fee'), ['percent', 'minimum'])}
+            submit={(body) => put(`${URL}/service-fee`, body)}
+          />
+        </Panel>
+        <Panel title="Minimum par commande" help="Marchandise seule, sans les frais ni le transport. En dessous, le client ne peut pas envoyer son panier, et un devis demande un motif et l’envoi par un super administrateur. À zéro : aucune règle." className="xl:col-span-2">
+          <RecordForm
+            label="Enregistrer"
+            fields={[{ name: 'amount', label: 'Minimum de marchandise (USD)', type: 'amount', required: true }]}
+            initial={{ amount: String(value('orders.minimum')) }}
+            submit={(body) => put(`${URL}/order-minimum`, body)}
           />
         </Panel>
         <Panel title="Durée des devis" help="Proposée quand un devis n’a pas de date de fin.">
