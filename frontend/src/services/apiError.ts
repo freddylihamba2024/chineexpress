@@ -49,7 +49,8 @@ export function toApiError(error: unknown): ApiError {
       return new ApiError({ status, code, message, fields, requestId })
     }
 
-    return new ApiError({ status, code: 'http_error', message: 'Le service est momentanément indisponible.' })
+    // Réponse de l'hébergeur, pas de l'API : le code dit s'il bloque (403, 429) ou s'il est en panne (5xx).
+    return new ApiError({ status, code: 'http_error', message: `Le service est momentanément indisponible (code ${status}).` })
   }
 
   return new ApiError({ status: null, code: 'unexpected_error', message: 'Une erreur inattendue est survenue.' })
