@@ -42,6 +42,16 @@ class VariantModel extends BaseModel
         $this->updateRow($id, self::row($data));
     }
 
+    /**
+     * Seules les variantes de ce produit sont modifiées.
+     *
+     * @param list<int> $ids
+     */
+    public function setImage(int $productId, array $ids, ?int $imageId): void
+    {
+        $this->db->query('UPDATE product_variants SET image_id = ? WHERE product_id = ? AND id IN ?', [$imageId, $productId, $ids]);
+    }
+
     /** La table des prix dégressifs dépend d'une migration à approuver. */
     public function hasTierTable(): bool
     {

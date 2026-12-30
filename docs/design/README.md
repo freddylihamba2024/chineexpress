@@ -56,6 +56,11 @@ Chaque fichier s'ouvre dans un navigateur. Ce sont des références visuelles : 
 | Droits résumés par rôle | Repris, calculés depuis les vraies permissions ; le détail s'ouvre avec « Modifier les permissions » |
 | Champs modifiables dans l'extension Chrome | Non repris : la relecture se fait sur la plateforme |
 | Recherche dans les imports et le journal | Reprise ; dans le journal, elle remplace le filtre « Utilisateur » |
+| Fiche produit : couleur et taille | Reprises : tirées du nom des variantes (« Noir / M ») ou de leurs options (`utils/variantOptions.ts`) ; la vignette vient de la photo liée aux variantes (`image_id`) |
+| Fiche produit : guide des tailles | Non repris : la base ne stocke pas de mesures |
+| Fiche produit : points clés | Les quatre premières caractéristiques du produit |
+| Fiche produit : « panacher les couleurs et tailles pour atteindre le minimum » | Non repris : le minimum s'applique à chaque variante |
+| Fiche produit : contrôle en entrepôt, poids volumétrique, confirmation écrite | Non repris : aucune décision métier ne le promet |
 | Créer une expédition, préparer un achat | En cartes comme les maquettes ; devise du coût et description pour le fournisseur ajoutées, car utiles |
 
 Le panier peut rester dans le navigateur puis devenir une demande (`inquiries`), sans nouvelle table.

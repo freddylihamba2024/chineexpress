@@ -66,7 +66,7 @@ export interface ConfirmInput {
   minimum_order_quantity?: string
   publish: boolean
   images: { url: string }[]
-  variants: { name: string }[]
+  variants: { name: string; image_url?: string }[]
   tiers: { min_quantity: string; unit_price: string }[]
   attributes: { name: string; value: string }[]
 }
@@ -88,6 +88,7 @@ export interface AdminProductRow {
 export interface Variant {
   id: number
   name: string
+  image_id: number | null
   sku: string | null
   attributes: Record<string, string> | null
   indicative_price: string | null

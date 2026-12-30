@@ -13,6 +13,7 @@ import { formatMoney } from '@/utils/money'
 import { listCategories } from '../api/products'
 import { PhotosPanel } from '../components/PhotosPanel'
 import { StatusActions } from '../components/StatusActions'
+import { VariantPhotos } from '../components/VariantPhotos'
 import { identityFields, variantFields } from '../productFields'
 import { productStatus } from '../status'
 import type { AdminProduct, Variant } from '../types'
@@ -138,6 +139,7 @@ export function ProductEditPage() {
                   />
                 </Panel>
                 <PhotosPanel product={product} canEdit={canEdit} />
+                <VariantPhotos product={product} />
                 <Panel
                   title="Variantes et prix"
                   action={canEdit && <Action open="Ajouter une variante" label="Ajouter" fields={variantFields} initial={{ is_active: '1', minimum_order_quantity: '1' }} submit={(body) => post(`/admin/products/${product.id}/variants`, body)} />}

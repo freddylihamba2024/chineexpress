@@ -16,7 +16,7 @@ use App\OpenApi\Shape;
 #[Shape('ProductAttribute', ['name' => 'string', 'value' => 'string'])]
 #[Shape('PriceTier', ['min_quantity' => 'int', 'unit_price' => 'money'])]
 #[Shape('ProductVariant', [
-    'id' => 'int', 'name' => 'string', 'sku' => 'string?', 'attributes' => 'object?', 'indicative_price' => 'money?', 'currency_code' => 'string',
+    'id' => 'int', 'name' => 'string', 'image_id' => 'int?', 'sku' => 'string?', 'attributes' => 'object?', 'indicative_price' => 'money?', 'currency_code' => 'string',
     'minimum_order_quantity' => 'int', 'weight_kg' => 'string?', 'is_active' => 'bool', 'price_tiers' => 'PriceTier[]',
 ])]
 #[Shape('Product', [
@@ -107,6 +107,7 @@ final class ProductData
         return [
             'id'                     => (int) $row['id'],
             'name'                   => $row['variant_name'],
+            'image_id'               => Cast::int($row['image_id'] ?? null),
             'sku'                    => $row['sku'],
             'attributes'             => Cast::json($row['attributes_json']),
             'indicative_price'       => $row['indicative_price'],

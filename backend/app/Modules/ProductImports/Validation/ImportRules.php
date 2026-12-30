@@ -54,7 +54,7 @@ final class ImportRules
 
     public const CONFIRM_LISTS = [
         'images?'     => self::IMAGE,
-        'variants?'   => ['name' => ProductRules::VARIANT['name']],
+        'variants?'   => ['name' => ProductRules::VARIANT['name'], 'image_url' => self::OPTION['image_url']],
         'tiers?'      => ProductRules::PRICE_TIER,
         'attributes?' => ProductRules::ATTRIBUTE,
     ];

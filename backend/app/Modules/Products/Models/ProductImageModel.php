@@ -21,13 +21,15 @@ class ProductImageModel extends BaseModel
     }
 
     /** La première image devient l'image principale. */
-    public function add(int $productId, string $url, ?string $altText): void
+    public function add(int $productId, string $url, ?string $altText): int
     {
         $this->db->query(
             'INSERT INTO product_images (product_id, image_url, alt_text, sort_order, is_primary)
              SELECT ?, ?, ?, COALESCE(MAX(sort_order), 0) + 1, COUNT(*) = 0 FROM product_images WHERE product_id = ?',
             [$productId, $url, $altText, $productId],
         );
+
+        return (int) $this->db->insertID();
     }
 
     public function describe(int $id, ?string $altText, int $sortOrder): void

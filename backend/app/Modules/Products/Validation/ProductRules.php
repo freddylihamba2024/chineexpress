@@ -32,6 +32,15 @@ final class ProductRules
         'is_active'              => ['label' => 'disponible', 'rules' => 'permit_empty|boolean'],
     ];
 
+    /** Sans photo : retire celle des variantes. */
+    public const VARIANT_IMAGE = [
+        'image_id' => ['label' => 'photo', 'rules' => 'permit_empty|is_natural_no_zero'],
+    ];
+
+    public const VARIANT_ID = [
+        'id' => ['label' => 'variante', 'rules' => 'required|is_natural_no_zero'],
+    ];
+
     public const PRICE_TIER = [
         'min_quantity' => ['label' => 'à partir de', 'rules' => 'required|is_natural_no_zero|less_than_equal_to[4000000000]'],
         'unit_price'   => ['label' => 'prix unitaire (USD)', 'rules' => 'required|positive_money'],

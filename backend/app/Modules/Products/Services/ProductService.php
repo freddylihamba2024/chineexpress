@@ -150,8 +150,10 @@ final class ProductService
     /**
      * @param array<string, mixed>             $data
      * @param array<int, array<string, mixed>> $tiers Prix dégressifs, voir VariantService::setPriceTiers()
+     *
+     * @return int Variante créée
      */
-    public function addVariant(int $id, array $data, array $tiers = []): void
+    public function addVariant(int $id, array $data, array $tiers = []): int
     {
         $this->find($id);
         $variantId = $this->variants->add($id, $data);
@@ -159,6 +161,28 @@ final class ProductService
         if ($tiers !== []) {
             $this->variants->setPriceTiers($variantId, $tiers);
         }
+
+        return $variantId;
+    }
+
+    /**
+     * Photo montrée quand le client choisit l'une de ces variantes ; null la retire.
+     *
+     * @param list<int> $variantIds
+     */
+    public function setVariantImage(int $id, array $variantIds, ?int $imageId): void
+    {
+        $this->find($id);
+
+        if ($imageId !== null && ! in_array($imageId, array_map(intval(...), array_column($this->images->listOf($id), 'id')), true)) {
+            throw ApiException::validation(['image_id' => "Cette photo n'est pas celle du produit."]);
+        }
+
+        if (array_diff($variantIds, array_column($this->variants->listFor($id), 'id')) !== []) {
+            throw ApiException::validation(['variants' => 'Variante introuvable pour ce produit.']);
+        }
+
+        $this->variants->setImage($id, $variantIds, $imageId);
     }
 
     public function addImage(int $id, UploadedFile $file, ?string $altText): void
@@ -172,12 +196,14 @@ final class ProductService
         $this->images->add($id, FileStore::savePublicImage($file, 'products'), Cast::text($altText));
     }
 
-    /** @param list<string> $urls Images déjà enregistrées par FileStore ; la première devient la principale */
-    public function attachImages(int $id, array $urls, ?string $altText): void
+    /**
+     * @param array<string, string> $urls Images déjà enregistrées par FileStore ; la première devient la principale
+     *
+     * @return array<string, int> Identifiants, avec les mêmes clés
+     */
+    public function attachImages(int $id, array $urls, ?string $altText): array
     {
-        foreach ($urls as $url) {
-            $this->images->add($id, $url, $altText);
-        }
+        return array_map(fn (string $url): int => $this->images->add($id, $url, $altText), $urls);
     }
 
     /**

@@ -22,6 +22,7 @@ export function PhotosPanel({ product, canEdit }: { product: AdminProduct; canEd
           <li key={image.id} className="flex flex-col gap-gutter-sm rounded-md border border-border-subtle p-gutter-sm">
             <div className="relative overflow-hidden rounded">
               <ProductImage url={image.url} alt={image.alt_text ?? `Photo ${index + 1}`} />
+              <span aria-hidden="true" className="absolute right-1 bottom-1 rounded bg-pure-white px-gutter-sm text-body-sm font-semibold">Photo {index + 1}</span>
               {image.is_primary && <span className="absolute top-1 left-1"><Badge tone="success">Principale</Badge></span>}
             </div>
             {canEdit && (
